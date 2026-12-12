@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 1-A 곱셈·나눗셈을 먼저 하는 까닭과 괄호가 하는 일</title>
+<meta name="claude:search" content="초등 5학년 자연수의 혼합 계산에서 곱셈·나눗셈을 덧셈·뺄셈보다 먼저 하는 까닭을 사과 봉지 장면으로 보여 주는 시뮬레이션. 식 3 + 4 × 2, (3 + 4) × 2, 앞에서부터 계산한 장면을 견주고, 수를 바꿔 식이 말하는 장면과 값이 어떻게 달라지는지 확인한다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+</head><body style="--u:#3c8ddb">
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 1단원 자연수의 혼합 계산 · 끝까지 파기</p>
+<h1>곱셈·나눗셈을 먼저 하는 까닭과 괄호가 하는 일</h1>
+<p>식은 하나의 장면을 말합니다. 곱셈은 '같은 묶음 여러 개'라는 덩어리라서 먼저 셉니다. 괄호는 다른 덩어리를 먼저 세라는 표시입니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d1a-1"><b>1-A-1</b>식이 말하는 장면</a>
+<a href="#d1a-2"><b>1-A-2</b>장면 보고 식 쓰기</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="d1a-1">
+<h2>식이 말하는 장면</h2>
+<p class="book">책 1단원 개념 03 · 끝까지 파기 1-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 470" role="img" aria-label="사과와 봉지 장면"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row" id="k1"></div>
+<div class="row"><b>낱개</b><input type="range" id="a1" min="1" max="4" value="3"><output id="oa1">3</output></div>
+<div class="row"><b>한 봉지에</b><input type="range" id="b1" min="2" max="5" value="4"><output id="ob1">4</output></div>
+<div class="row"><b>봉지 수</b><input type="range" id="c1" min="2" max="3" value="2"><output id="oc1">2</output></div>
+<div class="row"><button class="btn go" id="n1">계산 한 단계씩 보기</button><button class="btn" id="r1">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>'3 + 4 × 2'를 눌러 봉지와 낱개가 어떻게 세어지는지 보세요.</li><li>'앞에서부터'를 눌러 낱개가 어디로 가는지 확인하세요.</li><li>'(3 + 4) × 2'와 '앞에서부터'의 장면을 견주어 보세요. 무엇이 같나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-01">성취기준 웹앱 [6수01-01]로 가기</a>
+</section>
+
+<section class="sim" id="d1a-2">
+<h2>장면 보고 식 쓰기</h2>
+<p class="book">책 1단원 끝까지 파기 1-A ⑨ 이해 확인</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 300" role="img" aria-label="장면 문제"></svg></div>
+<div class="pn">
+<h4>어떤 식일까요?</h4>
+<p class="note">장면을 보고 맞는 식을 고르세요. 새 문제를 누르면 장면이 바뀝니다.</p>
+<div class="row" id="k2" style="flex-direction:column;align-items:stretch"></div>
+<div class="row"><button class="btn" id="x2">새 문제</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>봉지마다 낱개가 함께 들어 있으면 식에 무엇이 필요한가요?</li><li>틀린 식을 골랐을 때 장면이 어떻게 다른지 말해 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-01">성취기준 웹앱 [6수01-01]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실 · 끝까지 파기 1-A.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const RED = '#e06a4f', RED_E = '#a8432e', BAGC = '#3c8ddb', HOT = '#e0412b';
+function apple(v, cx, cy, r, cls, dl) { const g = S('g', { class: cls || '' }, v); if (dl) g.style.animationDelay = dl + 's'; S('circle', { cx, cy: cy + 2, r, fill: '#0002' }, g); S('circle', { cx, cy, r, fill: RED, stroke: RED_E, 'stroke-width': 2 }, g); S('line', { x1: cx, y1: cy - r, x2: cx + 4, y2: cy - r - 9, stroke: '#6b4a2a', 'stroke-width': 3 }, g); S('circle', { cx: cx - r * .35, cy: cy - r * .35, r: r * .25, fill: '#fff', opacity: .4 }, g); return g; }
+function bagG(v, x, y, n, r, col, cls, dl) { const w = n * r * 2.3 + r; const g = S('g', { class: cls || '' }, v); if (dl) g.style.animationDelay = dl + 's'; S('rect', { x, y, width: w, height: r * 3, rx: 14, fill: '#eef5fd', stroke: col, 'stroke-width': 3 }, g); for (let i = 0; i < n; i++) apple(g, x + r * 1.65 + i * r * 2.3, y + r * 1.55, r); return w; }
+
+/* ---------- d1a-1 ---------- */
+let k1 = 'a', st1 = 0;
+function d1() {
+  const a = +$('#a1').value, b = +$('#b1').value, c = +$('#c1').value; ['a1', 'b1', 'c1'].forEach(id => $('#o' + id).value = $('#' + id).value);
+  sel($('#k1'), [['a', `${a} + ${b} × ${c}`], ['p', `(${a} + ${b}) × ${c}`], ['f', '앞에서부터']], k1, x => { k1 = x; st1 = 0; d1(); });
+  const v = $('#v1'); v.innerHTML = ''; const r = Math.min(34, k1 == 'a' ? (900 - 14 * c) / (a * 2.3 + c * (b * 2.3 + 1)) : (930 - 14 * c) / (c * ((a + b) * 2.3 + 1)));
+  T(v, 30, 40, k1 == 'a' ? `식 ${a} + ${b} × ${c}가 말하는 장면` : k1 == 'p' ? `식 (${a} + ${b}) × ${c}가 말하는 장면` : `앞에서부터 계산하면 생기는 장면`, { 'font-size': 26, 'text-anchor': 'start', fill: k1 == 'f' ? RED_E : '#3a2a1c' });
+  let x = 30; const y = 90;
+  if (k1 == 'a') {
+    for (let i = 0; i < a; i++) apple(v, x + r + i * r * 2.3, y + r * 1.55, r, 'drop', i * .03); const lx = x; x += a * r * 2.3 + 10;
+    T(v, (lx + x) / 2, y + r * 3 + 36, `낱개 ${a}`, { 'font-size': 22, fill: '#3a2a1c' });
+    T(v, x + 16, y + r * 1.55 + 10, '+', { 'font-size': 34 }); x += 40; const bx = x;
+    for (let i = 0; i < c; i++) { x += bagG(v, x, y, b, r, BAGC, 'drop', .2 + i * .1) + 14; }
+    if (st1 >= 1) { S('rect', { x: bx - 8, y: y - 10, width: x - bx + 2, height: r * 3 + 20, rx: 18, fill: 'none', stroke: HOT, 'stroke-width': 4, 'stroke-dasharray': '10 6', class: 'pop' }, v); T(v, (bx + x) / 2, y + r * 3 + 36, `① 봉지 먼저: ${b} × ${c} = ${b * c}`, { 'font-size': 22, fill: HOT }); }
+  } else {
+    const n = a + b;
+    for (let i = 0; i < c; i++) { const g = S('g', {}, v); const w = n * r * 2.3 + r; S('rect', { x, y, width: w, height: r * 3, rx: 14, fill: k1 == 'f' ? '#fdeeea' : '#eef5fd', stroke: k1 == 'f' ? RED_E : BAGC, 'stroke-width': 3, class: 'drop', style: `animation-delay:${i * .1}s` }, g);
+      for (let j = 0; j < n; j++) { const ap = apple(g, x + r * 1.65 + j * r * 2.3, y + r * 1.55, r, 'drop', i * .1 + j * .02); if (j < a) ap.querySelector('circle:nth-child(2)').setAttribute('fill', '#f2a541'); }
+      x += w + 14; }
+    if (st1 >= 1) T(v, 30, y + r * 3 + 36, `① 한 봉지: ${a} + ${b} = ${n}`, { 'font-size': 22, fill: HOT, 'text-anchor': 'start' });
+  }
+  const val = k1 == 'a' ? a + b * c : (a + b) * c;
+  if (st1 >= 2) T(v, 500, 400, `= ${val}개`, { 'font-size': 48, fill: k1 == 'f' ? RED_E : HOT, class: 'pop' });
+  const legend = k1 == 'a' ? '' : `주황 사과는 처음 낱개 ${a}개에서 온 사과예요.`;
+  const msgs = {
+    a: [`낱개 ${a}개와 ${b}개씩 든 봉지 ${c}개예요. '계산 한 단계씩 보기'를 눌러 보세요.`, `봉지 ${c}개는 '${b}개씩 ${c}묶음'이라는 한 덩어리라 먼저 셉니다: ${b} × ${c} = ${b * c}.`, `② 낱개를 더해 ${a} + ${b * c} = <b>${a + b * c}</b>. 사과를 하나씩 세어도 ${a + b * c}개예요.`],
+    p: [`괄호가 '${a} + ${b}를 먼저 한 봉지에 담아라'라고 알려 줘요. ${legend}`, `① 괄호 안 먼저: 한 봉지에 ${a + b}개.`, `② ${a + b}개씩 ${c}봉지 = <b>${(a + b) * c}</b>. 괄호가 있으니 다른 장면이 되었어요.`],
+    f: [`괄호가 없는데 ${a} + ${b}를 먼저 하면, 낱개 ${a}개가 봉지마다 들어가 버려요. ${legend}`, `${a} + ${b} = ${a + b}를 먼저 하면 ${a + b}개씩 ${c}봉지가 돼요.`, `<span class="ng">${(a + b) * c}개</span>는 식 ${a} + ${b} × ${c}의 장면(${a + b * c}개)과 달라요. 낱개 ${a}개가 ${c}번 세어졌어요. 이 장면을 원하면 괄호를 써야 해요.`]};
+  $('#m1').innerHTML = msgs[k1][st1];
+}
+['a1', 'b1', 'c1'].forEach(id => $('#' + id).oninput = () => { st1 = 0; d1(); });
+$('#n1').onclick = () => { st1 = Math.min(2, st1 + 1); d1(); }; $('#r1').onclick = () => { st1 = 0; d1(); };
+
+/* ---------- d1a-2 ---------- */
+let P2 = null;
+function newQ() { const a = 1 + Math.floor(Math.random() * 4), b = 2 + Math.floor(Math.random() * 4), c = 2 + Math.floor(Math.random() * 2), inBag = Math.random() < .5; P2 = { a, b, c, inBag, picked: null }; }
+function d2() {
+  if (!P2) newQ(); const { a, b, c, inBag, picked } = P2, v = $('#v2'); v.innerHTML = ''; const r = Math.min(30, inBag ? (930 - 12 * c) / (c * ((a + b) * 2.3 + 1)) : (900 - 12 * c) / (a * 2.3 + c * (b * 2.3 + 1)));
+  let x = 30; const y = 80;
+  if (!inBag) { for (let i = 0; i < a; i++) apple(v, x + r + i * r * 2.3, y + r * 1.55, r); x += a * r * 2.3 + 30; T(v, x - 14, y + r * 1.55 + 10, '+', { 'font-size': 30 }); for (let i = 0; i < c; i++) x += bagG(v, x, y, b, r, BAGC) + 12; }
+  else for (let i = 0; i < c; i++) { const w = (a + b) * r * 2.3 + r; S('rect', { x, y, width: w, height: r * 3, rx: 14, fill: '#eef5fd', stroke: BAGC, 'stroke-width': 3 }, v); for (let j = 0; j < a + b; j++) apple(v, x + r * 1.65 + j * r * 2.3, y + r * 1.55, r); x += w + 12; }
+  T(v, 30, 40, inBag ? `봉지마다 사과가 ${a + b}개씩 ${c}봉지` : `낱개 ${a}개와 ${b}개씩 든 봉지 ${c}개`, { 'font-size': 24, 'text-anchor': 'start' });
+  const opts = [`${a} + ${b} × ${c}`, `(${a} + ${b}) × ${c}`];
+  const right = inBag ? 1 : 0;
+  $('#k2').innerHTML = opts.map((o, i) => `<button class="btn" data-i="${i}" aria-pressed="${picked === i}">${o}</button>`).join('');
+  $$('#k2 button').forEach(bt => bt.onclick = () => { P2.picked = +bt.dataset.i; d2(); });
+  if (picked == null) $('#m2').textContent = '두 식 가운데 하나를 고르세요.';
+  else if (picked == right) $('#m2').innerHTML = `<span class="ok">맞아요!</span> ${opts[right]} = <b>${inBag ? (a + b) * c : a + b * c}</b>. ${inBag ? '봉지 하나에 든 수를 먼저 세야 하니 괄호가 필요해요.' : '봉지 덩어리를 먼저 세니 괄호가 필요 없어요.'}`;
+  else $('#m2').innerHTML = `<span class="ng">다시 보세요.</span> ${opts[picked]}는 ${picked == 0 ? `낱개 ${a}개와 ${b}개씩 ${c}봉지` : `${a + b}개씩 ${c}봉지`}라는 장면이에요. 그림과 견주어 보세요.`;
+}
+$('#x2').onclick = () => { newQ(); d2(); };
+
+router({ 'd1a-1': d1, 'd1a-2': d2 });
+}
+</script>
+</body></html>

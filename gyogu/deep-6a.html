@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 6-A 분모는 그대로, 분자에만 곱하는 까닭</title>
+<meta name="claude:search" content="초등 5학년 분수의 곱셈 (진분수)×(자연수)에서 분자에만 자연수를 곱하는 까닭을 분수 막대 이어 붙이기, 수직선 뛰기, 잘못된 규칙 비교로 확인하는 시뮬레이션. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2c9db0}.big{font-family:Jua,sans-serif;font-size:26px}.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-family:Jua,sans-serif}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 6단원 분수의 곱셈 · 끝까지 파기</p>
+<h1>분모는 그대로, 분자에만 곱하는 까닭</h1>
+<p>분수 막대를 몇 번 이어 붙여 보면, 조각의 크기는 그대로이고 조각의 수만 늘어난다는 것을 볼 수 있습니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d6a-1"><b>6-1</b>분수 막대 이어 붙이기</a>
+<a href="#d6a-2"><b>6-2</b>이러면 안 될까?</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="d6a-1">
+<h2>분수 막대 이어 붙이기</h2>
+<p class="book">책 6단원 개념 01 · 끝까지 파기 6-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 560" role="img" aria-label="분수 막대를 이어 붙이는 판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>분자</b><input type="range" id="na" min="1" max="9" value="2"><output id="oa">2</output></div>
+<div class="row"><b>분모</b><input type="range" id="da" min="2" max="10" value="3"><output id="od">3</output></div>
+<div class="row"><b>곱하는 수</b><input type="range" id="ka" min="1" max="6" value="4"><output id="ok">4</output></div>
+<div class="row"><button class="btn go" id="step">한 번 이어 붙이기</button><button class="btn" id="all">모두 붙이기</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>분자 2, 분모 3, 곱하는 수 4로 놓고 끝까지 이어 붙여 보세요. 조각은 모두 몇 개인가요?</li><li>곱하는 수만 바꿔 보세요. 조각의 크기는 바뀌나요?</li><li>분모만 바꿔 보세요. 이번엔 무엇이 바뀌나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
+</section>
+
+<section class="sim" id="d6a-2">
+<h2>이러면 안 될까?</h2>
+<p class="book">책 6단원 끝까지 파기 6-A ④ 이러면 안 될까?</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 420" role="img" aria-label="세 가지 규칙으로 만든 막대 길이 비교"></svg></div>
+<div class="pn">
+<h4>규칙을 골라 보세요</h4>
+<p class="note"><span class="fr"><span>2</span><span>3</span></span> × 4를 어떻게 계산할까요? 4번 더한 길이(점선)와 같아야 맞는 규칙입니다.</p>
+<div class="row"><button class="btn" data-r="n">분자에만 곱하기</button><button class="btn" data-r="b">분모·분자 모두 곱하기</button><button class="btn" data-r="d">분모에만 곱하기</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>분모와 분자에 모두 곱하면 왜 처음 막대와 길이가 같을까요?</li><li>곱했는데 더 짧아지는 규칙은 어느 것인가요? 왜 그럴까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const FILL = '#f6b98a', NV = '#1f3a5f', OR = '#ef6b3b';
+const frS = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const jo = (n, p) => J(n, p).slice(String(n).length);
+const mixed = (n, d) => { const g = gcd(n, d), a = n / g, b = d / g, w = Math.floor(a / b), r = a % b;
+  if (b == 1) return `${a}`; return w ? `${w}${frS(r, b)}` : frS(a, b); };
+function cellBar(par, x, y, cw, h, parts, shaded, o = {}) {
+  const g = S('g', { class: o.cls || '' }, par); if (o.delay) g.style.animationDelay = o.delay + 's';
+  for (let i = 0; i < parts; i++) { S('rect', { x: x + i * cw, y, width: cw, height: h, fill: i < shaded ? (o.fill || FILL) : '#fff', stroke: NV, 'stroke-width': 1.5 }, g);
+    if (o.nums && i < shaded) T(g, x + i * cw + cw / 2, y + h / 2 + 8, o.start + i, { 'font-size': Math.min(26, cw * .5), fill: '#7a3a0c' }); }
+  S('rect', { x, y, width: parts * cw, height: h, fill: 'none', stroke: NV, 'stroke-width': 3, rx: 2 }, g); return g;
+}
+let st = { n: 2, d: 3, k: 4, done: 0 };
+const v1 = $('#v1');
+function draw1(anim) {
+  const { n, d, k, done } = st; v1.innerHTML = '';
+  T(v1, 20, 34, '붙일 막대', { 'text-anchor': 'start', 'font-size': 22, fill: '#7a6450' });
+  const per = Math.min(k, 4), cw = Math.min(72, (960 - (per - 1) * 26) / (per * d)), H = 54;
+  for (let i = 0; i < k; i++) { const r = Math.floor(i / per), c = i % per;
+    cellBar(v1, 20 + c * (d * cw + 26), 50 + r * (H + 14), cw, H, d, n, { fill: i < done ? '#e6dccb' : FILL }); }
+  const top = 50 + Math.ceil(k / per) * (H + 14) + 34;
+  T(v1, 20, top, '모은 조각 (막대 하나 = 1)', { 'text-anchor': 'start', 'font-size': 22, fill: '#7a6450' });
+  const tot = n * done, wholes = Math.max(1, Math.ceil(tot / d)), per2 = Math.min(wholes, 4), cw2 = Math.min(72, (960 - (per2 - 1) * 22) / (per2 * d));
+  for (let w = 0; w < wholes; w++) { const r = Math.floor(w / per2), c = w % per2, sh = Math.min(d, tot - w * d);
+    const g = cellBar(v1, 20 + c * (d * cw2 + 22), top + 16 + r * (H + 14), cw2, H, d, Math.max(0, sh), { nums: true, start: w * d + 1 });
+    if (anim && w == wholes - 1) g.classList.add('pop'); }
+  v1.setAttribute('viewBox', `0 0 1000 ${top + 16 + Math.ceil(wholes / per2) * (H + 14) + 10}`);
+  let msg;
+  if (!done) msg = `${frS(n, d)}${jo(n, '은는')} ${frS(1, d)} 조각이 <b>${n}개</b>입니다. 이어 붙이기를 눌러 보세요.`;
+  else msg = `${frS(n, d)}${jo(n, '을를')} ${done}번 → ${frS(1, d)} 조각이 ${n} × ${done} = <b>${tot}개</b> → ${frS(tot, d)}${tot % d || tot >= d ? ' = ' + mixed(tot, d) : ''}<br>조각 크기 ${frS(1, d)}은 <span class="ok">그대로</span>입니다.`;
+  if (done == k && done) msg += `<br><span class="ok">${frS(n, d)} × ${k} = ${frS(n + '×' + k, d)} = ${frS(tot, d)}</span>`;
+  $('#m1').innerHTML = msg;
+}
+function setv() { st.n = +$('#na').value; st.d = +$('#da').value; st.k = +$('#ka').value;
+  if (st.n > st.d) { st.n = st.d; $('#na').value = st.d; } $('#na').max = st.d;
+  $('#oa').textContent = st.n; $('#od').textContent = st.d; $('#ok').textContent = st.k; st.done = 0; draw1(); }
+['#na', '#da', '#ka'].forEach(q => $(q).oninput = setv);
+$('#step').onclick = () => { if (st.done < st.k) { st.done++; draw1(true); } };
+$('#all').onclick = () => { st.done = st.k; draw1(true); };
+$('#reset').onclick = () => { st.done = 0; draw1(); };
+
+const v2 = $('#v2');
+function draw2(r) {
+  v2.innerHTML = ''; const x0 = 200, U = 240;
+  S('line', { x1: x0, y1: 40, x2: x0 + 3 * U, y2: 40, stroke: '#8a94a3', 'stroke-width': 2 }, v2);
+  for (let i = 0; i <= 3; i++) { S('line', { x1: x0 + i * U, y1: 32, x2: x0 + i * U, y2: 48, stroke: '#8a94a3', 'stroke-width': 2 }, v2); T(v2, x0 + i * U, 26, i, { fill: '#8a94a3' }); }
+  const row = (y, lab, n, d, o = {}) => { T(v2, 20, y + 28, lab, { 'text-anchor': 'start', 'font-size': 22 });
+    for (let w = 0; w * d < Math.max(n, 1) || w == 0; w++) { const sh = Math.min(d, n - w * d); cellBar(v2, x0 + w * U, y, U / d, 40, d, Math.max(0, sh), o); if (n <= d) break; } };
+  row(70, '처음 2/3', 2, 3);
+  row(140, '4번 더하기', 8, 3, { fill: '#cfe7ee' });
+  S('line', { x1: x0 + 8 * U / 3, y1: 50, x2: x0 + 8 * U / 3, y2: 330, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v2);
+  if (!r) { $('#m2').innerHTML = '규칙 단추를 눌러 막대를 만들어 보세요.'; return; }
+  const R = { n: [8, 3, '분자에만 → 8/3'], b: [8, 12, '모두 → 8/12'], d: [2, 12, '분모에만 → 2/12'] }[r];
+  row(250, R[2], R[0], R[1]);
+  const ok = r == 'n';
+  $('#m2').innerHTML = ok ? '<span class="ok">맞습니다.</span> 4번 더한 길이(점선)와 똑같이 <b>8/3</b>입니다. 조각 크기 1/3은 그대로, 조각 수만 2개에서 8개가 됐습니다.'
+    : r == 'b' ? '<span class="ng">아닙니다.</span> 8/12는 조각을 4배 잘게 잘랐을 뿐, 길이는 처음 2/3와 같습니다. 4번 더했는데 그대로일 수는 없습니다.'
+    : '<span class="ng">아닙니다.</span> 2/12는 처음보다 짧습니다. 더했는데 줄어들 수는 없습니다.';
+  $$('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r == r));
+}
+$$('[data-r]').forEach(b => b.onclick = () => draw2(b.dataset.r));
+router({ 'd6a-1': () => draw1(), 'd6a-2': () => draw2() });
+}
+</script>
+</body></html>

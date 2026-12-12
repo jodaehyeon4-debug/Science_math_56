@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 2-A 약수와 배수는 곱셈식 하나의 두 얼굴</title>
+<meta name="claude:search" content="초등 5학년 약수와 배수: 약수가 곱셈 짝으로 나오는 까닭과 약수의 개수가 홀수인 수(제곱수)를 약수 짝 무지개와 바둑돌 직사각형 배열로 확인하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2fa67a}.arc{cursor:pointer}.arc:hover path{stroke-width:7}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 2단원 약수와 배수 · 끝까지 파기</p>
+<h1>약수와 배수는 곱셈식 하나의 두 얼굴</h1>
+<p>바둑돌을 직사각형으로 늘어놓으면 줄 수와 한 줄 개수가 짝을 이룹니다. 약수가 짝으로 나오는 까닭과, 짝 없는 약수가 생기는 때를 살펴봅니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d2a-1"><b>2-A</b>약수 짝 무지개</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d2a-1">
+<h2>약수 짝 무지개</h2>
+<p class="book">책 2단원 개념 03 · 끝까지 파기 2-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="약수 짝 무지개와 바둑돌 직사각형"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>수</b><button class="btn" id="dn" aria-label="1 작게">−</button><input type="range" id="n" min="2" max="60" value="12"><button class="btn" id="up" aria-label="1 크게">+</button><output id="on">12</output></div>
+<div class="row"><button class="btn go" id="next">다음 짝 보기</button></div>
+<p class="note">무지개를 누르면 그 짝으로 만든 직사각형이 아래에 나옵니다.</p>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>수를 12로 놓고 무지개를 하나씩 눌러 직사각형이 어떻게 바뀌는지 봅니다.</li><li>16, 25, 36으로 바꿔 보세요. 혼자 서 있는 무지개는 어떤 직사각형인가요?</li><li>약수가 2개뿐인 수를 세 개 찾아보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-04">성취기준 웹앱 [6수01-04]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#ef6b3b', GR = '#2fa67a';
+let n = 12, pick = 0;
+const v = $('#v1');
+function pairs(n) { const d = divs(n), r = []; for (let i = 0; i < Math.ceil(d.length / 2); i++) r.push([d[i], d[d.length - 1 - i]]); return r; }
+function draw(anim) {
+  v.innerHTML = ''; const d = divs(n), P = pairs(n), k = d.length;
+  const step = Math.min(110, 900 / Math.max(k - 1, 1)), x0 = 500 - step * (k - 1) / 2, ya = 270;
+  const pos = {}; d.forEach((x, i) => pos[x] = x0 + i * step);
+  P.forEach(([a, b], i) => {
+    const g = S('g', { class: 'arc' + (anim && i == pick ? ' pop' : ''), tabindex: 0, role: 'button', 'aria-label': `${a} × ${b} = ${n}` }, v);
+    const col = i == pick ? OR : '#e7b48f', sw = i == pick ? 5 : 3;
+    if (a == b) { const c = pos[a]; S('path', { d: `M${c - 16},${ya - 26} C${c - 40},${ya - 120} ${c + 40},${ya - 120} ${c + 16},${ya - 26}`, fill: 'none', stroke: col, 'stroke-width': sw }, g); }
+    else { const xa = pos[a], xb = pos[b], m = (xa + xb) / 2, h = Math.min(230, (xb - xa) * .45 + 20);
+      S('path', { d: `M${xa},${ya - 26} Q${m},${ya - 26 - 2 * h} ${xb},${ya - 26}`, fill: 'none', stroke: col, 'stroke-width': sw }, g); }
+    g.onclick = () => { pick = i; draw(true); }; g.onkeydown = e => { if (e.key == 'Enter') { pick = i; draw(true); } };
+  });
+  d.forEach(x => { S('circle', { cx: pos[x], cy: ya, r: 24, fill: '#fff', stroke: NV, 'stroke-width': 2.5 }, v); T(v, pos[x], ya + 9, x, { 'font-size': x > 9 ? 22 : 26, fill: NV }); });
+  const [a, b] = P[pick];
+  const gap = Math.min(42, 900 / Math.max(b, 1), 250 / a), r = gap * .36, w = (b - 1) * gap, top = 340;
+  for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) S('circle', { cx: 500 - w / 2 + j * gap, cy: top + i * gap, r, fill: a == b ? OR : NV, class: anim ? 'pop' : '' }, v);
+  T(v, 500, top + (a - 1) * gap + 50, `${a}줄 × 한 줄에 ${b}개 = ${n}`, { 'font-size': 26, fill: OR });
+  v.setAttribute('viewBox', `0 0 1000 ${top + (a - 1) * gap + 70}`);
+  const sq = P.find(([p, q]) => p == q);
+  let m = `${J(n, '의의')} 약수: ${d.join(', ')} → <b>${k}개</b><br>`;
+  m += `<b>${a} × ${b} = ${n}</b>: ${a}${J(a, '과와').slice(String(a).length)} ${b}${J(b, '은는').slice(String(b).length)} ${J(n, '의의')} 약수, ${J(n, '은는')} ${a}${J(a, '과와').slice(String(a).length)} ${b}의 배수입니다.<br>`;
+  if (k == 2) m += `약수가 1과 자기 자신뿐입니다. 직사각형이 한 줄로만 만들어집니다.`;
+  else if (sq) m += `<span class="ok">${sq[0]} × ${sq[0]}</span>처럼 같은 수를 곱한 식이 있어 ${sq[0]}${J(sq[0], '은는').slice(String(sq[0]).length)} 자기 자신과 짝입니다. 그래서 약수가 <b>홀수 개</b>입니다.`;
+  else m += `모든 약수가 둘씩 짝을 지으므로 약수가 <b>짝수 개</b>입니다.`;
+  $('#m1').innerHTML = m;
+}
+const setn = x => { n = Math.max(2, Math.min(60, x)); $('#n').value = n; $('#on').textContent = n; pick = 0; draw(true); };
+$('#n').oninput = () => setn(+$('#n').value);
+$('#dn').onclick = () => setn(n - 1); $('#up').onclick = () => setn(n + 1);
+$('#next').onclick = () => { pick = (pick + 1) % pairs(n).length; draw(true); };
+router({ 'd2a-1': () => draw() });
+}
+</script>
+</body></html>

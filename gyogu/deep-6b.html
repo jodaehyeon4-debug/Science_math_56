@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 6-B 분자는 분자끼리, 분모는 분모끼리 곱하는 까닭</title>
+<meta name="claude:search" content="초등 5학년 분수의 곱셈 (진분수)×(진분수)에서 분자끼리·분모끼리 곱하는 까닭을 넓이 그림 겹쳐 칠하기와 잘못된 규칙 비교로 확인하는 시뮬레이션. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2c9db0}.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-family:Jua,sans-serif}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 6단원 분수의 곱셈 · 끝까지 파기</p>
+<h1>분자는 분자끼리, 분모는 분모끼리 곱하는 까닭</h1>
+<p>넓이가 1인 정사각형을 가로·세로로 나누어 겹쳐 칠해 보면, 전체 칸은 분모끼리의 곱, 겹친 칸은 분자끼리의 곱이 됩니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d6b-1"><b>6-1</b>넓이 그림 겹쳐 칠하기</a>
+<a href="#d6b-2"><b>6-2</b>이러면 안 될까?</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="d6b-1">
+<h2>넓이 그림 겹쳐 칠하기</h2>
+<p class="book">책 6단원 개념 06 · 끝까지 파기 6-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="넓이가 1인 정사각형을 가로와 세로로 나누어 겹쳐 칠하는 판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<p class="note">앞의 분수(가로)</p>
+<div class="row"><b>분자</b><input type="range" id="a" min="1" max="9" value="2"><output id="oa">2</output></div>
+<div class="row"><b>분모</b><input type="range" id="b" min="2" max="10" value="3"><output id="ob">3</output></div>
+<p class="note">뒤의 분수(세로)</p>
+<div class="row"><b>분자</b><input type="range" id="c" min="1" max="9" value="3"><output id="oc">3</output></div>
+<div class="row"><b>분모</b><input type="range" id="d" min="2" max="10" value="4"><output id="od">4</output></div>
+<div class="row"><button class="btn go" id="step">다음 단계</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{2/3}}과 {{3/4}}으로 놓고 끝까지 칠해 보세요. 전체 칸과 겹친 칸은 몇 개인가요?</li><li>분모만 바꿔 보세요. 전체 칸 수는 어떻게 바뀌나요?</li><li>뒤의 분수를 {{4/4}}로 만들면 답은 무엇과 같아지나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
+</section>
+
+<section class="sim" id="d6b-2">
+<h2>이러면 안 될까?</h2>
+<p class="book">책 6단원 끝까지 파기 6-B ④ 이러면 안 될까?</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 360" role="img" aria-label="세 가지 규칙으로 만든 막대 길이 비교"></svg></div>
+<div class="pn">
+<h4>규칙을 골라 보세요</h4>
+<p class="note"><span class="fr"><span>2</span><span>3</span></span> × <span class="fr"><span>3</span><span>4</span></span>을 어떻게 계산할까요? <span class="fr"><span>2</span><span>3</span></span>의 일부를 고르는 것이므로 답은 점선보다 짧아야 합니다.</p>
+<div class="row"><button class="btn" data-r="m">분자끼리·분모끼리</button><button class="btn" data-r="c">통분하고 곱하기</button><button class="btn" data-r="x">엇갈려 곱하기</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>통분하고 곱하면 답이 같아지는데, 왜 굳이 통분하지 않아도 될까요?</li><li>엇갈려 곱하면 왜 점선보다 길어질까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const FILL = '#f6b98a', TEAL = '#cfe7ee', DARK = '#e8833a', NV = '#1f3a5f', OR = '#ef6b3b';
+const frS = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const jo = (n, p) => J(n, p).slice(String(n).length);
+let st = { a: 2, b: 3, c: 3, d: 4, k: 0 };
+const v1 = $('#v1');
+function draw1() {
+  const { a, b, c, d, k } = st; v1.innerHTML = '';
+  const X = 150, Y = 60, W = 480, H = 480, cw = W / b, ch = H / d;
+  for (let i = 0; i < b; i++) for (let j = 0; j < d; j++) {
+    const col = k >= 1 && i < a, row = k >= 2 && j < c;
+    const f = col && row ? DARK : col ? FILL : row ? TEAL : '#fff';
+    S('rect', { x: X + i * cw, y: Y + j * ch, width: cw, height: ch, fill: f, stroke: NV, 'stroke-width': k >= 2 ? 1.5 : 0 }, v1);
+    if (k >= 3 && col && row) T(v1, X + i * cw + cw / 2, Y + j * ch + ch / 2 + 9, j * a + i + 1, { fill: '#fff', 'font-size': Math.min(28, cw * .45, ch * .6) });
+  }
+  if (k >= 1) for (let i = 1; i < b; i++) S('line', { x1: X + i * cw, y1: Y, x2: X + i * cw, y2: Y + H, stroke: NV, 'stroke-width': 1.5 }, v1);
+  S('rect', { x: X, y: Y, width: W, height: H, fill: 'none', stroke: NV, 'stroke-width': 4 }, v1);
+  T(v1, X + W / 2, Y + H + 40, '가로 1', { fill: '#7a6450' }); T(v1, X - 50, Y + H / 2, '세로 1', { fill: '#7a6450' });
+  if (k >= 1) { S('line', { x1: X, y1: Y - 18, x2: X + a * cw, y2: Y - 18, stroke: OR, 'stroke-width': 3 }, v1); T(v1, X + a * cw / 2, Y - 28, `${a}/${b}`, { fill: OR, 'font-size': 26 }); }
+  if (k >= 2) { S('line', { x1: X + W + 18, y1: Y, x2: X + W + 18, y2: Y + c * ch, stroke: '#2c9db0', 'stroke-width': 3 }, v1); T(v1, X + W + 60, Y + c * ch / 2 + 8, `${c}/${d}`, { fill: '#2c9db0', 'font-size': 26 }); }
+  const g = gcd(a * c, b * d);
+  const msg = [
+    `넓이가 1인 정사각형입니다. <b>다음 단계</b>를 눌러 ${frS(a, b)} × ${frS(c, d)}${jo(c, '을를')} 그려 보세요.`,
+    `가로를 ${b}칸으로 나누어 ${a}칸을 칠했습니다. 칠한 부분이 ${frS(a, b)}입니다.`,
+    `세로를 ${d}칸으로 나누어 ${c}칸을 칠했습니다. 두 색이 겹친 부분이 ${frS(a, b)}의 ${frS(c, d)}입니다.`,
+    `전체는 ${b} × ${d} = <b>${b * d}칸</b> (분모끼리), 겹친 칸은 ${a} × ${c} = <b>${a * c}칸</b> (분자끼리).<br><span class="ok">${frS(a, b)} × ${frS(c, d)} = ${frS(a + '×' + c, b + '×' + d)} = ${frS(a * c, b * d)}${g > 1 ? ' = ' + frS(a * c / g, b * d / g) : ''}</span>`][k];
+  $('#m1').innerHTML = msg + (k == 3 && a * c < a * d ? `<br>${frS(a, b)}의 일부만 골랐으니 ${frS(a, b)}보다 작습니다.` : '');
+}
+function setv() { for (const [x, y] of [['a', 'b'], ['c', 'd']]) { st[y] = +$('#' + y).value; st[x] = Math.min(+$('#' + x).value, st[y]); $('#' + x).max = st[y]; $('#' + x).value = st[x]; $('#o' + x).textContent = st[x]; $('#o' + y).textContent = st[y]; } st.k = 0; draw1(); }
+['#a', '#b', '#c', '#d'].forEach(q => $(q).oninput = setv);
+$('#step').onclick = () => { if (st.k < 3) { st.k++; draw1(); } };
+$('#reset').onclick = () => { st.k = 0; draw1(); };
+
+const v2 = $('#v2');
+function bar(y, lab, n, d, fill) {
+  const x0 = 260, U = 660; T(v2, 20, y + 30, lab, { 'text-anchor': 'start', 'font-size': 22 });
+  const cw = U / d; for (let i = 0; i < d; i++) S('rect', { x: x0 + i * cw, y, width: cw, height: 40, fill: i < n ? fill : '#fff', stroke: NV, 'stroke-width': d > 40 ? .3 : 1.2 }, v2);
+  S('rect', { x: x0, y, width: U, height: 40, fill: 'none', stroke: NV, 'stroke-width': 3 }, v2);
+}
+function draw2(r) {
+  v2.innerHTML = ''; const x0 = 260, U = 660;
+  bar(30, '처음 2/3', 2, 3, FILL);
+  S('line', { x1: x0 + U * 2 / 3, y1: 20, x2: x0 + U * 2 / 3, y2: 330, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v2);
+  if (!r) { $('#m2').innerHTML = '규칙 단추를 눌러 막대를 만들어 보세요.'; return; }
+  const R = { m: [6, 12, '분자끼리 → 6/12'], c: [72, 144, '통분 → 72/144'], x: [8, 9, '엇갈려 → 8/9'] }[r];
+  bar(110, R[2], R[0], R[1], r == 'x' ? '#e9b0a2' : TEAL);
+  $('#m2').innerHTML = r == 'm' ? '<span class="ok">맞습니다.</span> 12칸 중 6칸, 곧 1/2입니다. 2/3(점선)보다 짧습니다.'
+    : r == 'c' ? '<span class="ok">답은 같습니다.</span> 8/12 × 9/12 = 72/144 = 1/2. 하지만 칸을 144개로 더 잘게 나눈 것뿐이라 계산만 길어집니다. 곱셈은 통분이 필요 없습니다.'
+    : '<span class="ng">아닙니다.</span> 2 × 4 / 3 × 3 = 8/9는 처음 2/3보다 깁니다. 2/3의 일부를 골랐는데 더 커질 수는 없습니다.';
+  $$('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r == r));
+}
+$$('[data-r]').forEach(b => b.onclick = () => draw2(b.dataset.r));
+qsFrac();
+router({ 'd6b-1': () => draw1(), 'd6b-2': () => draw2() });
+}
+</script>
+</body></html>
