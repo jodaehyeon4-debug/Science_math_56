@@ -56,3 +56,5 @@ footer{padding:20px max(5vw,16px) 36px;color:var(--mut);font-size:14px;border-to
 .flash{animation:fl 1s ease-in-out 2}@keyframes fl{50%{opacity:.25}}
 svg .pop,svg .drop,svg .flash{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fh{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 2px}
+.fh>span:last-child{border-top:1.6px solid currentColor;padding:0 3px}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교구실 4단원 분수의 덧셈과 뺄셈</title>
+<meta name="claude:search" content="초등 5학년 분모가 다른 분수의 덧셈과 뺄셈을 분수 막대와 분수 원판으로 해 보는 교구 시뮬레이션. 막대를 이어 붙이고 같은 조각으로 다시 잘라 더하고, 두 막대를 겹쳐 차이를 세고, 대분수 뺄셈에서 자연수 1을 조각으로 바꾸는 받아내림을 원판으로 본다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+</head><body style="--u:#7b6bd6">
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 1학기</p>
+<h1>4단원 분수의 덧셈과 뺄셈</h1>
+<p>분수 막대를 이어 붙이고 겹쳐 보며, 분모가 다를 때 왜 같은 조각으로 다시 잘라야 하는지 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#s4-1"><b>4-1</b>이어 붙여 더하기</a>
+<a href="#s4-2"><b>4-2</b>겹쳐서 빼기</a>
+<a href="#s4-3"><b>4-3</b>1을 쪼개 빼기</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="s4-1">
+<h2>막대를 이어 붙여 더하기</h2>
+<p class="book">책 4단원 개념 1·2 진분수의 덧셈 · 개념 3 대분수의 덧셈</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 330" role="img" aria-label="분수 막대 덧셈"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가 분자</b><input type="range" id="a1" min="1" max="7" value="1"><output id="oa1">1</output></div>
+<div class="row"><b>가 분모</b><input type="range" id="b1" min="2" max="8" value="2"><output id="ob1">2</output></div>
+<div class="row"><b>나 분자</b><input type="range" id="c1" min="1" max="7" value="2"><output id="oc1">2</output></div>
+<div class="row"><b>나 분모</b><input type="range" id="d1" min="2" max="8" value="3"><output id="od1">3</output></div>
+<div class="row"><button class="btn" id="j1">① 이어 붙이기</button><button class="btn go" id="k1">② 같은 조각으로 자르기</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{1/2}}과 {{1/3}}을 이어 붙이면 몇 칸짜리 조각으로 세어야 하나요?</li><li>합이 1보다 커지면 막대가 어떻게 보이나요?</li><li>분모끼리 더해 {{2/5}}라고 하면 왜 틀릴까요? 막대 길이로 설명해 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-08">성취기준 웹앱 [6수01-08]로 가기</a>
+</section>
+
+<section class="sim" id="s4-2">
+<h2>막대를 겹쳐서 빼기</h2>
+<p class="book">책 4단원 개념 4·5 진분수의 뺄셈</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 290" role="img" aria-label="분수 막대 뺄셈"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가 분자</b><input type="range" id="a2" min="1" max="11" value="5"><output id="oa2">5</output></div>
+<div class="row"><b>가 분모</b><input type="range" id="b2" min="2" max="12" value="6"><output id="ob2">6</output></div>
+<div class="row"><b>나 분자</b><input type="range" id="c2" min="1" max="11" value="1"><output id="oc2">1</output></div>
+<div class="row"><b>나 분모</b><input type="range" id="d2" min="2" max="12" value="4"><output id="od2">4</output></div>
+<div class="row"><button class="btn go" id="k2">같은 조각으로 자르기</button><button class="btn" id="r2">처음대로</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>두 막대가 겹치지 않는 부분이 왜 차가 될까요?</li><li>{{5/6}}－{{1/4}}에서 한 조각의 크기는 얼마로 맞추면 좋을까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-08">성취기준 웹앱 [6수01-08]로 가기</a>
+</section>
+
+<section class="sim" id="s4-3">
+<h2>1을 쪼개서 빼기 (받아내림)</h2>
+<p class="book">책 4단원 개념 6 받아내림이 있는 대분수의 뺄셈 · 개념 7 계산 방법 비교</p>
+<div class="grid">
+<div class="stage"><svg id="v3" viewBox="0 0 1000 340" role="img" aria-label="분수 원판 받아내림"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<p class="note">가 <b id="tA"></b> − 나 <b id="tB"></b> (분모는 같게 두고 연습해요. 분모가 다르면 먼저 통분해요.)</p>
+<div class="row"><b>분모</b><input type="range" id="d3" min="2" max="8" value="4"><output id="od3">4</output></div>
+<div class="row"><b>가 자연수</b><input type="range" id="w3" min="1" max="4" value="3"><output id="ow3">3</output></div>
+<div class="row"><b>가 분자</b><input type="range" id="n3" min="0" max="3" value="1"><output id="on3">1</output></div>
+<div class="row"><b>나 자연수</b><input type="range" id="x3" min="0" max="3" value="1"><output id="ox3">1</output></div>
+<div class="row"><b>나 분자</b><input type="range" id="y3" min="0" max="3" value="3"><output id="oy3">3</output></div>
+<div class="row"><button class="btn" id="b3">① 자연수 1을 쪼개기</button><button class="btn go" id="g3">② 빼기</button><button class="btn" id="r3">처음대로</button></div>
+<p class="msg" id="m3" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{3 1/4}}－{{1 3/4}}에서 {{1/4}}에서 {{3/4}}을 바로 뺄 수 없을 때 어떻게 하나요?</li><li>1을 쪼개면 원판 조각은 몇 개가 되나요?</li><li>두 수를 모두 가분수로 바꿔서 빼면 어떤가요? 원판 조각 수로 확인해 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-08">성취기준 웹앱 [6수01-08]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실. 분수 막대 색은 분모마다 정해 두었습니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+qsFrac();
+const X0 = 80, F = fracH;
+const fx = (id, lo, hi) => { const e = $('#' + id); e.min = lo; e.max = hi; if (+e.value > hi) e.value = hi; if (+e.value < lo) e.value = lo; $('#o' + id).value = e.value; return +e.value; };
+const mixedH = (n, d) => { const [a, b] = simplify(n, d), w = Math.floor(a / b), r = a % b; return w ? (r ? `${w}${F(r, b)}` : `${w}`) : F(r, b); };
+
+/* ---------- 4-1 덧셈 ---------- */
+let st1 = 0;
+function d1() {
+  const b = fx('b1', 2, 8), a = fx('a1', 1, b - 1), d = fx('d1', 2, 8), c = fx('c1', 1, d - 1);
+  const v = $('#v1'); v.innerHTML = ''; const U = 420, h = 60, D = lcm(b, d);
+  /* 0, 1, 2 눈금 */
+  S('line', { x1: X0, y1: 300, x2: X0 + 2 * U, y2: 300, stroke: '#3a2a1c', 'stroke-width': 3 }, v);
+  [0, 1, 2].forEach(k => { S('line', { x1: X0 + k * U, y1: 286, x2: X0 + k * U, y2: 300, stroke: '#3a2a1c', 'stroke-width': 3 }, v); T(v, X0 + k * U, 326, k, { 'font-size': 22 }); S('line', { x1: X0 + k * U, y1: 20, x2: X0 + k * U, y2: 286, stroke: '#b9a68c', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, v); });
+  const pa = U * a / b;
+  if (st1 == 0) {
+    for (let i = 0; i < a; i++) ftile(v, X0 + U * i / b, 40, b, U, h, { size: 20 });
+    for (let i = 0; i < c; i++) ftile(v, X0 + U * i / d, 130, d, U, h, { size: 20 });
+    T(v, X0 - 36, 78, '가', { 'font-size': 24, fill: '#7a6450' }); T(v, X0 - 36, 168, '나', { 'font-size': 24, fill: '#7a6450' });
+    $('#m1').innerHTML = `${F(a, b)}＋${F(c, d)}. 먼저 나 막대를 가 막대 뒤에 이어 붙여 보세요.`;
+  } else {
+    if (st1 == 1) { for (let i = 0; i < a; i++) ftile(v, X0 + U * i / b, 120, b, U, h, { size: 20 }); for (let i = 0; i < c; i++) ftile(v, X0 + pa + U * i / d, 120, d, U, h, { size: 20, cls: 'drop', delay: i * .05 }); }
+    else { const A = a * D / b, C = c * D / d;
+      for (let i = 0; i < A + C; i++) ftile(v, X0 + U * i / D, 120, D, U, h, { col: ftCol(i < A ? b : d), label: U / D > 26 ? String(i + 1) : false, size: 18, cls: 'pop', delay: i * .02 });
+      S('line', { x1: X0 + pa, y1: 108, x2: X0 + pa, y2: 192, stroke: '#3a2a1c', 'stroke-width': 4 }, v); }
+    const end = X0 + pa + U * c / d; S('line', { x1: end, y1: 100, x2: end, y2: 300, stroke: '#e0412b', 'stroke-width': 3 }, v); S('circle', { cx: end, cy: 300, r: 8, fill: '#e0412b' }, v);
+    if (st1 == 1) $('#m1').innerHTML = `조각 크기가 ${F(1, b)}과 ${F(1, d)}로 달라서 몇 개인지 한 번에 셀 수 없어요. 같은 조각으로 잘라 보세요.`;
+    else { const A = a * D / b, C = c * D / d; $('#m1').innerHTML = `${F(1, D)} 조각으로 자르면 ${F(A, D)}＋${F(C, D)}＝<b>${F(A + C, D)}</b>${A + C > D || gcd(A + C, D) > 1 ? ` ＝ <b>${mixedH(A + C, D)}</b>` : ''}. ${A + C > D ? '1을 넘어서 대분수로 나타냈어요.' : A + C == D ? '꼭 1이 되었어요.' : ''}`; }
+  }
+}
+['a1', 'b1', 'c1', 'd1'].forEach(id => $('#' + id).oninput = () => { st1 = 0; d1(); });
+$('#j1').onclick = () => { st1 = 1; d1(); }; $('#k1').onclick = () => { st1 = 2; d1(); };
+
+/* ---------- 4-2 뺄셈 ---------- */
+let st2 = 0;
+function d2() {
+  const b = fx('b2', 2, 12), a = fx('a2', 1, b - 1), d = fx('d2', 2, 12), c = fx('c2', 1, d - 1);
+  const v = $('#v2'); v.innerHTML = ''; const W = 820, h = 60, D = lcm(b, d), A = a * D / b, C = c * D / d;
+  T(v, X0 - 40, 89, '가', { 'font-size': 24, fill: '#7a6450' }); T(v, X0 - 40, 189, '나', { 'font-size': 24, fill: '#7a6450' });
+  [[a, b, 60], [c, d, 160]].forEach(([n, m, y]) => {
+    if (!st2) for (let i = 0; i < m; i++) ftile(v, X0 + W * i / m, y, m, W, h, { ghost: i >= n, size: 20 });
+    else for (let i = 0; i < D; i++) ftile(v, X0 + W * i / D, y, D, W, h, { col: ftCol(m), ghost: i >= n * D / m, label: false, cls: 'pop', delay: i * .01 });
+  });
+  const lo = Math.min(A, C), hi = Math.max(A, C);
+  if (A != C) { S('rect', { x: X0 + W * lo / D, y: 40, width: W * (hi - lo) / D, height: 200, rx: 8, fill: '#e0412b', opacity: .14 }, v);
+    S('line', { x1: X0 + W * lo / D, y1: 30, x2: X0 + W * lo / D, y2: 250, stroke: '#e0412b', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, v);
+    S('line', { x1: X0 + W * hi / D, y1: 30, x2: X0 + W * hi / D, y2: 250, stroke: '#e0412b', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, v);
+    T(v, X0 + W * (lo + hi) / 2 / D, 270, st2 ? `차: 조각 ${hi - lo}개` : '차', { 'font-size': 22, fill: '#e0412b' }); }
+  if (A < C) $('#m2').innerHTML = `가 막대가 나 막대보다 짧아서 뺄 수 없어요. 가를 더 크게 바꿔 보세요.`;
+  else if (A == C) $('#m2').innerHTML = `두 막대 길이가 같아요. 차는 0이에요.`;
+  else if (!st2) $('#m2').innerHTML = `${F(a, b)}－${F(c, d)}. 빨간 부분이 차인데, 조각 크기가 달라서 세기 어려워요.`;
+  else $('#m2').innerHTML = `${F(1, D)} 조각으로 자르면 ${F(A, D)}－${F(C, D)}＝<b>${F(A - C, D)}</b>${gcd(A - C, D) > 1 ? ` ＝ <b>${mixedH(A - C, D)}</b> (약분)` : ''}.`;
+}
+['a2', 'b2', 'c2', 'd2'].forEach(id => $('#' + id).oninput = () => { st2 = 0; d2(); });
+$('#k2').onclick = () => { st2 = 1; d2(); }; $('#r2').onclick = () => { st2 = 0; d2(); };
+
+/* ---------- 4-3 받아내림 ---------- */
+let st3 = 0;
+function d3() {
+  const d = fx('d3', 2, 8), w = fx('w3', 1, 4), n = fx('n3', 0, d - 1), x = fx('x3', 0, w), y = fx('y3', 0, d - 1);
+  $('#tA').innerHTML = mixH(w, n, d); $('#tB').innerHTML = mixH(x, y, d);
+  const v = $('#v3'); v.innerHTML = ''; const r = 70, big = w * d + n, sub = x * d + y;
+  if (sub > big) { $('#m3').innerHTML = '빼는 수가 더 커요. 빼는 수를 줄여 보세요.'; return; }
+  const broke = st3 >= 1 && n < y, W = broke ? w - 1 : w, N = broke ? n + d : n;
+  /* 원판 배치: 자연수 원판 W개 + 남은 조각 원판 */
+  const cells = []; for (let i = 0; i < W; i++) cells.push({ k: 'w' }); if (N > 0) for (let j = 0; j < Math.ceil(N / d); j++) cells.push({ k: 'p', f: Math.min(d, N - j * d) });
+  const gap = Math.min(190, 880 / Math.max(cells.length, 1)), R = Math.min(r, gap * .42);
+  let takeW = st3 == 2 ? x : 0, takeP = st3 == 2 ? y : 0;
+  cells.forEach((c, i) => { const cx = 90 + gap * i + (gap - 2 * R) / 2, cy = 150;
+    if (c.k == 'w') { const off = takeW > 0; if (off) takeW--; pie(v, cx, cy, R, d, true, { off: off ? () => true : null, cls: i == W - 1 && broke ? '' : '' });
+      T(v, cx, cy + R + 34, off ? '뺌' : '1', { 'font-size': 22, fill: off ? '#e0412b' : '#3a2a1c' }); }
+    else { const t = Math.min(takeP, c.f); takeP -= t; pie(v, cx, cy, R, d, c.f, { off: j => j < t, cls: broke ? 'pop' : '' });
+      T(v, cx, cy + R + 34, `조각 ${c.f}개`, { 'font-size': 20, fill: '#7a6450' }); }
+  });
+  if (broke) T(v, 500, 30, `자연수 1을 ${d}조각으로 쪼갰어요`, { 'font-size': 22, fill: '#e0412b' });
+  const R0 = big - sub, rw = Math.floor(R0 / d), rn = R0 % d;
+  if (st3 == 0) $('#m3').innerHTML = n < y ? `조각이 ${n}개뿐이라 ${y}개를 뺄 수 없어요. 자연수 1을 쪼개 보세요.` : `조각끼리, 자연수끼리 바로 뺄 수 있어요. 빼기를 눌러 보세요.`;
+  else if (st3 == 1) $('#m3').innerHTML = n < y ? `${mixH(w, n, d)} ＝ <b>${mixH(w - 1, n + d, d)}</b>. 1 ＝ ${F(d, d)}이니까 조각이 ${d}개 늘었어요.` : `쪼갤 필요가 없어요. 바로 빼 보세요.`;
+  else $('#m3').innerHTML = `${mixH(W, N, d)} － ${mixH(x, y, d)} ＝ <b>${mixH(rw, rn, d)}</b>${rn && gcd(rn, d) > 1 ? ` ＝ <b>${mixH(rw, ...simplify(rn, d))}</b>` : ''}. 점선 조각이 뺀 부분이에요.`;
+}
+['d3', 'w3', 'n3', 'x3', 'y3'].forEach(id => $('#' + id).oninput = () => { st3 = 0; d3(); });
+$('#b3').onclick = () => { st3 = 1; d3(); }; $('#g3').onclick = () => { st3 = 2; d3(); }; $('#r3').onclick = () => { st3 = 0; d3(); };
+
+router({ 's4-1': d1, 's4-2': d2, 's4-3': d3 });
+}
+</script>
+</body></html>

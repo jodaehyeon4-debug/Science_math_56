@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교구실 1단원 자연수의 혼합 계산</title>
+<meta name="claude:search" content="초등 5학년 자연수의 혼합 계산을 연결 큐브와 막대 모형으로 해 보는 교구 시뮬레이션. 식에서 어떤 계산을 먼저 하는지 한 단계씩 따라가고, 괄호 위치에 따라 큐브 묶음과 값이 어떻게 달라지는지 비교하며, 문장을 막대 모형으로 그려 하나의 식으로 세운다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>
+.expr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-family:Jua,sans-serif;font-size:clamp(28px,4vw,44px);min-height:90px;padding:14px;background:#fffdf7;border-radius:12px}
+.expr span{padding:2px 8px;border-radius:10px;transition:background .3s,color .3s}
+.expr .now{background:#e0412b;color:#fff}
+.expr .par{color:#7a6450}
+.steps{margin:10px 0 0;padding:0;list-style:none;font-family:Jua,sans-serif;font-size:22px}
+.steps li{padding:6px 12px;border-left:5px solid var(--u);margin:6px 0;background:#fffdf7;border-radius:0 10px 10px 0}
+</style>
+</head><body style="--u:#3c8ddb">
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 1학기</p>
+<h1>1단원 자연수의 혼합 계산</h1>
+<p>계산 순서를 한 단계씩 따라가고, 연결 큐브와 막대 모형으로 괄호가 왜 필요한지 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#s1-1"><b>1-1</b>계산 순서 따라가기</a>
+<a href="#s1-2"><b>1-2</b>괄호와 연결 큐브</a>
+<a href="#s1-3"><b>1-3</b>막대 모형으로 식 세우기</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="s1-1">
+<h2>계산 순서 한 단계씩 따라가기</h2>
+<p class="book">책 1단원 개념 1~5 덧셈·뺄셈·곱셈·나눗셈이 섞인 식, 괄호가 있는 식</p>
+<div class="grid">
+<div class="stage"><div class="expr" id="e1" aria-live="polite"></div><ol class="steps" id="l1"></ol></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row" id="k1" style="flex-direction:column;align-items:stretch"></div>
+<div class="row"><button class="btn go" id="n1">다음 계산</button><button class="btn" id="r1">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>( ) 안, 곱셈과 나눗셈, 덧셈과 뺄셈 가운데 무엇을 가장 먼저 하나요?</li><li>곱셈과 나눗셈이 함께 있으면 어떤 순서로 하나요?</li><li>36－12÷3×2를 앞에서부터 차례로 계산하면 답이 어떻게 달라지나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-01">성취기준 웹앱 [6수01-01]로 가기</a>
+</section>
+
+<section class="sim" id="s1-2">
+<h2>괄호 위치를 바꾸며 연결 큐브 세기</h2>
+<p class="book">책 1단원 개념 4 괄호가 있는 식 · 개념 6 괄호의 위치</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 440" role="img" aria-label="연결 큐브"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가</b><input type="range" id="a2" min="1" max="6" value="3"><output id="oa2">3</output></div>
+<div class="row"><b>나</b><input type="range" id="b2" min="1" max="6" value="4"><output id="ob2">4</output></div>
+<div class="row"><b>다 (줄 수)</b><input type="range" id="c2" min="2" max="5" value="3"><output id="oc2">3</output></div>
+<div class="row" id="k2"></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>가＋나×다와 (가＋나)×다는 큐브 모양이 어떻게 다른가요?</li><li>두 식의 값 차이는 큐브 몇 개인가요? 그 수는 어디에서 왔을까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-01">성취기준 웹앱 [6수01-01]로 가기</a>
+</section>
+
+<section class="sim" id="s1-3">
+<h2>막대 모형으로 하나의 식 세우기</h2>
+<p class="book">책 1단원 문장제 부수기 · 개념 7 하나의 식으로 나타내기</p>
+<div class="grid">
+<div class="stage"><svg id="v3" viewBox="0 0 1000 380" role="img" aria-label="막대 모형"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row" id="k3"></div>
+<p class="note" id="q3"></p>
+<div class="row"><button class="btn" id="s3">막대 하나씩 그리기</button><button class="btn go" id="f3">하나의 식 보기</button></div>
+<p class="msg" id="m3" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>막대 모형에서 먼저 구해야 하는 부분은 어디인가요? 식에서는 어떻게 나타내나요?</li><li>괄호를 빼면 식의 값이 달라지는 문제를 골라 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-01">성취기준 웹앱 [6수01-01]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실. 연결 큐브 색은 수 막대와 같은 규칙을 씁니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const HOT = '#e0412b';
+/* ---------- 1-1 계산 순서 ---------- */
+const EXS = ['36－12÷3×2', '24＋6×(7－3)', '(15＋9)÷4－2', '50－(8＋4)×3÷6', '7×8－36÷4＋5', '64÷(2×4)＋3×5'];
+let toks = [], hist = [], ex1 = 0;
+const tokenize = s => s.replace(/－/g, '-').replace(/＋/g, '+').match(/\d+|[+\-×÷()]/g).map(t => /\d/.test(t) ? +t : t);
+const show = t => t == '-' ? '－' : t == '+' ? '＋' : t;
+function nextOp(t) {
+  /* 가장 안쪽 괄호 범위 */
+  let lo = 0, hi = t.length, open = -1; for (let i = 0; i < t.length; i++) { if (t[i] == '(') open = i; if (t[i] == ')' && open >= 0) { lo = open + 1; hi = i; break; } }
+  for (const ops of [['×', '÷'], ['+', '-']]) for (let i = lo; i < hi; i++) if (ops.includes(t[i])) return { i, lo, hi };
+  return { i: -1, lo, hi };
+}
+function calc(a, op, b) { return op == '+' ? a + b : op == '-' ? a - b : op == '×' ? a * b : a / b; }
+function d1() {
+  sel($('#k1'), EXS.map((e, i) => [i, e]), ex1, x => { ex1 = +x; reset1(); });
+  const { i } = nextOp(toks), e = $('#e1'); e.innerHTML = '';
+  toks.forEach((t, j) => { const s = document.createElement('span'); s.textContent = show(t); if (i >= 0 && j >= i - 1 && j <= i + 1) s.className = 'now'; if (t == '(' || t == ')') s.className = 'par'; e.appendChild(s); });
+  $('#l1').innerHTML = hist.map((h, k) => `<li>${k + 1}단계: ${h}</li>`).join('');
+  if (toks.length == 1) $('#m1').innerHTML = `계산 끝! 답은 <b>${toks[0]}</b>`;
+  else { const { i, lo } = nextOp(toks), inP = lo > 0; const op = toks[i];
+    $('#m1').innerHTML = `${inP ? '( ) 안을 먼저 계산해요. ' : ''}${op == '×' || op == '÷' ? (inP ? '그 안에서 ' : '') + '곱셈·나눗셈을 덧셈·뺄셈보다 먼저, 앞에서부터.' : '덧셈·뺄셈은 앞에서부터 차례로.'} 빨간 부분을 계산할 차례예요.`; }
+}
+function step1() {
+  if (toks.length == 1) return; const { i } = nextOp(toks); if (i < 0) return;
+  const a = toks[i - 1], op = toks[i], b = toks[i + 1], r = calc(a, op, b);
+  hist.push(`${a} ${show(op)} ${b} ＝ ${r}`); toks.splice(i - 1, 3, r);
+  /* 괄호 안이 수 하나면 괄호 지우기 */
+  for (let j = 0; j < toks.length - 2; j++) if (toks[j] == '(' && toks[j + 2] == ')') toks.splice(j, 3, toks[j + 1]);
+  d1();
+}
+function reset1() { toks = tokenize(EXS[ex1]); hist = []; d1(); }
+$('#n1').onclick = step1; $('#r1').onclick = reset1;
+
+/* ---------- 1-2 연결 큐브 ---------- */
+let k2 = 'a';
+function cubeRow(v, x, y, n, k, s, cls, dl) { const [f, e] = rodCol(k); for (let i = 0; i < n; i++) { const g = S('g', { class: cls || '' }, v); g.style.animationDelay = (dl + i * .02) + 's'; S('rect', { x: x + i * s, y: y + 3, width: s - 2, height: s - 2, rx: 5, fill: '#0002' }, g); S('rect', { x: x + i * s, y, width: s - 2, height: s - 2, rx: 5, fill: f, stroke: e, 'stroke-width': 2 }, g); S('rect', { x: x + i * s + 4, y: y + 3, width: s - 10, height: (s - 2) * .2, rx: 2, fill: '#fff', opacity: .35 }, g); } }
+function d2() {
+  const a = +$('#a2').value, b = +$('#b2').value, c = +$('#c2').value; ['a2', 'b2', 'c2'].forEach(id => $('#o' + id).value = $('#' + id).value);
+  sel($('#k2'), [['a', '가＋나×다'], ['b', '(가＋나)×다']], k2, x => { k2 = x; d2(); });
+  const v = $('#v2'); v.innerHTML = ''; const s = 44, X = 60, A = '#d8463b', B = '#2f6fc9';
+  if (k2 == 'a') {
+    cubeRow(v, X, 40, a, 2, s, 'drop', 0); T(v, X + a * s + 30, 40 + s / 2 + 8, `가 ${a}개`, { 'font-size': 20, 'text-anchor': 'start', fill: '#7a6450' });
+    for (let r = 0; r < c; r++) cubeRow(v, X, 130 + r * (s + 8), b, 9, s, 'drop', .1 + r * .08);
+    S('rect', { x: X - 8, y: 122, width: b * s + 12, height: c * (s + 8) + 6, rx: 10, fill: 'none', stroke: B, 'stroke-width': 3, 'stroke-dasharray': '8 5' }, v);
+    T(v, X + b * s + 30, 130 + c * (s + 8) / 2, `나×다 ＝ ${b}×${c}`, { 'font-size': 20, 'text-anchor': 'start', fill: B });
+    $('#m2').innerHTML = `${a}＋${b}×${c}: 곱셈 먼저. 파란 ${b}개씩 ${c}줄 ＝ ${b * c}개, 빨간 ${a}개를 더하면 <b>${a + b * c}개</b>.`;
+  } else {
+    for (let r = 0; r < c; r++) { cubeRow(v, X, 40 + r * (s + 8), a, 2, s, 'drop', r * .08); cubeRow(v, X + a * s + 10, 40 + r * (s + 8), b, 9, s, 'drop', r * .08 + .05); }
+    S('rect', { x: X - 8, y: 32, width: (a + b) * s + 26, height: c * (s + 8) + 6, rx: 10, fill: 'none', stroke: HOT, 'stroke-width': 3, 'stroke-dasharray': '8 5' }, v);
+    T(v, X + (a + b) * s + 40, 40 + c * (s + 8) / 2, `(가＋나)×다 ＝ ${a + b}×${c}`, { 'font-size': 20, 'text-anchor': 'start', fill: HOT });
+    $('#m2').innerHTML = `(${a}＋${b})×${c}: 괄호 먼저. 빨강과 파랑을 합친 ${a + b}개씩 ${c}줄 ＝ <b>${(a + b) * c}개</b>. 가＋나×다보다 빨간 큐브가 ${a}×${c - 1}＝${a * (c - 1)}개 더 많아요.`;
+  }
+  T(v, 500, 420, `큐브 모두 ${k2 == 'a' ? a + b * c : (a + b) * c}개`, { 'font-size': 24 });
+}
+['a2', 'b2', 'c2'].forEach(id => $('#' + id).oninput = d2);
+
+/* ---------- 1-3 막대 모형 ---------- */
+const PB = [
+  { t: '사과 4상자에 12개씩 들어 있어요. 그중 15개를 먹었어요. 남은 사과는 몇 개일까요?', blocks: [[12, 4, '#8dc44a']], minus: 15, groups: 0, expr: '12×4－15', ans: 33, note: '먼저 전체(12×4)를 구하고 먹은 만큼 빼요. 괄호가 없어도 곱셈을 먼저 해요.' },
+  { t: '연필 30자루를 남학생 2명과 여학생 4명에게 똑같이 나눠 주면 한 명이 몇 자루를 받을까요?', blocks: [[30, 1, '#f1c93c']], minus: 0, groups: 6, expr: '30÷(2＋4)', ans: 5, note: '사람 수(2＋4)를 먼저 구해야 해서 괄호가 꼭 필요해요. 괄호가 없으면 30÷2＋4＝19가 되어 버려요.' },
+  { t: '한 봉지에 8개인 쿠키 4봉지와 낱개 4개를 6명이 똑같이 나눠요. 한 명이 몇 개를 받을까요?', blocks: [[8, 4, '#ee8a2c'], [4, 1, '#8a58a8']], minus: 0, groups: 6, expr: '(8×4＋4)÷6', ans: 6, note: '전체 쿠키(8×4＋4)를 먼저 구하고 6으로 나눠요. 괄호가 없으면 4÷6을 먼저 하게 돼요.' }];
+let p3 = 0, st3 = 0;
+function d3() {
+  sel($('#k3'), PB.map((p, i) => [i, `문제 ${i + 1}`]), p3, x => { p3 = +x; st3 = 0; d3(); });
+  const P = PB[p3]; $('#q3').textContent = P.t;
+  const v = $('#v3'); v.innerHTML = ''; const total = P.blocks.reduce((a, [n, c]) => a + n * c, 0), X = 60, W = 860, u = W / total, y = 70, h = 64;
+  if (st3 == 0) { T(v, 500, 190, '문제를 읽고 「막대 하나씩 그리기」를 눌러 보세요.', { 'font-size': 24, fill: '#7a6450' }); $('#m3').innerHTML = '어떤 양이 몇 번 되풀이되는지, 무엇을 빼거나 나누는지 찾아보세요.'; return; }
+  let x = X, k = 0;
+  P.blocks.forEach(([n, c, col]) => { for (let i = 0; i < c; i++, k++) { const g = S('g', { class: 'drop' }, v); g.style.animationDelay = k * .1 + 's'; S('rect', { x, y, width: n * u - 3, height: h, rx: 6, fill: col, stroke: '#0004', 'stroke-width': 2 }, g); T(g, x + n * u / 2, y + h / 2 + 9, n, { 'font-size': 26, fill: '#fff' }); x += n * u; } });
+  S('line', { x1: X, y1: y - 18, x2: X + W - 3, y2: y - 18, stroke: '#3a2a1c', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, v);
+  T(v, X + W / 2, y - 28, st3 >= 2 ? `전체 ${total}` : '전체 ?', { 'font-size': 22 });
+  const y2 = y + h + 30;
+  if (P.minus) { const e = P.minus;
+    S('rect', { x: X + (total - e) * u, y: y2, width: e * u - 3, height: 44, rx: 6, fill: '#fff', stroke: HOT, 'stroke-width': 3, 'stroke-dasharray': '8 5', class: 'pop' }, v); T(v, X + (total - e / 2) * u, y2 + 30, `먹은 ${e}`, { 'font-size': 22, fill: HOT });
+    S('rect', { x: X, y: y2, width: (total - e) * u - 6, height: 44, rx: 6, fill: '#eaf6df', stroke: '#2f7e4b', 'stroke-width': 2.5, class: 'pop' }, v); T(v, X + (total - e) * u / 2, y2 + 30, st3 >= 2 ? `남은 ${P.ans}` : '남은 ?', { 'font-size': 22, fill: '#2f7e4b' }); }
+  if (P.groups) { const pw = total / P.groups;
+    for (let i = 0; i < P.groups; i++) { S('rect', { x: X + i * pw * u, y: y2, width: pw * u - 3, height: 44, rx: 6, fill: '#fff', stroke: '#3c8ddb', 'stroke-width': 2.5, 'stroke-dasharray': '7 4', class: 'pop', style: `animation-delay:${.3 + i * .05}s` }, v); T(v, X + (i + .5) * pw * u, y2 + 30, st3 >= 2 ? P.ans : '?', { 'font-size': 22, fill: '#3c8ddb' }); }
+    T(v, X + W / 2, y2 + 80, `${P.groups}명이 똑같이 나눔`, { 'font-size': 20, fill: '#7a6450' }); }
+  if (st3 >= 2) T(v, 500, 350, `${P.expr} ＝ ${P.ans}`, { 'font-size': 38, fill: HOT, class: 'pop' });
+  $('#m3').innerHTML = st3 == 1 ? '무엇을 먼저 구해야 하는지 막대에서 찾아보세요.' : `하나의 식: <b>${P.expr} ＝ ${P.ans}</b>. ${P.note}`;
+}
+$('#s3').onclick = () => { st3 = Math.max(st3, 1); d3(); }; $('#f3').onclick = () => { st3 = 2; d3(); };
+
+router({ 's1-1': reset1, 's1-2': d2, 's1-3': d3 });
+}
+</script>
+</body></html>
