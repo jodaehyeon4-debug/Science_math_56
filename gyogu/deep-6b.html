@@ -34,7 +34,7 @@
 <div class="row"><button class="btn go" id="step">다음 단계</button><button class="btn" id="reset">처음부터</button></div>
 <p class="msg" id="m1" aria-live="polite"></p>
 </div></div>
-<ol class="qs"><li>{{2/3}}과 {{3/4}}으로 놓고 끝까지 칠해 보세요. 전체 칸과 겹친 칸은 몇 개인가요?</li><li>분모만 바꿔 보세요. 전체 칸 수는 어떻게 바뀌나요?</li><li>뒤의 분수를 {{4/4}}로 만들면 답은 무엇과 같아지나요?</li></ol>
+<ol class="qs"><li>{{2/3}}와 {{3/4}}으로 놓고 끝까지 칠해 보세요. 전체 칸과 겹친 칸은 몇 개인가요?</li><li>분모만 바꿔 보세요. 전체 칸 수는 어떻게 바뀌나요?</li><li>뒤의 분수를 {{4/4}}로 만들면 답은 무엇과 같아지나요?</li></ol>
 <a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
 </section>
 
@@ -42,7 +42,7 @@
 <h2>이러면 안 될까?</h2>
 <p class="book">책 6단원 끝까지 파기 6-B ④ 이러면 안 될까?</p>
 <div class="grid">
-<div class="stage"><svg id="v2" viewBox="0 0 1000 360" role="img" aria-label="세 가지 규칙으로 만든 막대 길이 비교"></svg></div>
+<div class="stage"><svg id="v2" viewBox="0 0 1000 180" role="img" aria-label="세 가지 규칙으로 만든 막대 길이 비교"></svg></div>
 <div class="pn">
 <h4>규칙을 골라 보세요</h4>
 <p class="note"><span class="fr"><span>2</span><span>3</span></span> × <span class="fr"><span>3</span><span>4</span></span>을 어떻게 계산할까요? <span class="fr"><span>2</span><span>3</span></span>의 일부를 고르는 것이므로 답은 점선보다 짧아야 합니다.</p>
@@ -98,7 +98,7 @@ function bar(y, lab, n, d, fill) {
 function draw2(r) {
   v2.innerHTML = ''; const x0 = 260, U = 660;
   bar(30, '처음 2/3', 2, 3, FILL);
-  S('line', { x1: x0 + U * 2 / 3, y1: 20, x2: x0 + U * 2 / 3, y2: 330, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v2);
+  S('line', { x1: x0 + U * 2 / 3, y1: 20, x2: x0 + U * 2 / 3, y2: 170, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v2);
   if (!r) { $('#m2').innerHTML = '규칙 단추를 눌러 막대를 만들어 보세요.'; return; }
   const R = { m: [6, 12, '분자끼리 → 6/12'], c: [72, 144, '통분 → 72/144'], x: [8, 9, '엇갈려 → 8/9'] }[r];
   bar(110, R[2], R[0], R[1], r == 'x' ? '#e9b0a2' : TEAL);

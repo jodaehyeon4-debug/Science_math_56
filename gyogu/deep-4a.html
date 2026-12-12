@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 4-A 분모끼리 더하면 안 되는 까닭</title>
+<meta name="claude:search" content="초등 5학년 분모가 다른 분수의 덧셈에서 분모끼리 더하면 안 되는 까닭을 분수 막대 길이 비교와 같은 조각으로 다시 자르기로 확인하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#7b6bd6}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 4단원 분수의 덧셈과 뺄셈 · 끝까지 파기</p>
+<h1>분모끼리 더하면 안 되는 까닭</h1>
+<p>두 분수 막대를 이어 붙인 길이와, 분모끼리·분자끼리 더해 만든 막대의 길이를 나란히 놓고 비교합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d4a-1"><b>4-1</b>분모끼리 더하기 함정 보기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d4a-1">
+<h2>분모끼리 더하기 함정 보기</h2>
+<p class="book">책 4단원 개념 01 · 끝까지 파기 4-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 350" role="img" aria-label="분수 막대 길이 비교 판"></svg></div>
+<div class="pn">
+<h4>두 분수 고르기</h4>
+<div class="row"><b>가 분자</b><input type="range" id="a" min="1" max="7" value="1"><output id="oa">1</output></div>
+<div class="row"><b>가 분모</b><input type="range" id="b" min="2" max="8" value="2"><output id="ob">2</output></div>
+<div class="row"><b>나 분자</b><input type="range" id="c" min="1" max="7" value="1"><output id="oc">1</output></div>
+<div class="row"><b>나 분모</b><input type="range" id="d" min="2" max="8" value="3"><output id="od">3</output></div>
+<div class="row"><button class="btn" id="bad">분모끼리 더하기</button><button class="btn go" id="good">같은 조각으로 자르기</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{1/2}}과 {{1/3}}로 놓고 '분모끼리 더하기'를 누르세요. 새 막대는 {{1/2}}보다 긴가요?</li><li>'같은 조각으로 자르기'를 눌러 조각 수를 세어 보세요.</li><li>분수를 바꿔 보며 '분모끼리 더하기' 막대가 큰 분수보다 길어지는 때가 있는지 찾아보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-08">성취기준 웹앱 [6수01-08]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const FILL = '#f6b98a', FILL2 = '#cfe7ee', NV = '#1f3a5f', OR = '#ef6b3b', RD = '#c0503a', GR = '#2e8b57';
+const jo = (n, p) => J(n, p).slice(String(n).length);
+const st = { a: 1, b: 2, c: 1, d: 3, mode: '' };
+const v1 = $('#v1'), X0 = 190, U = 380;
+function cells(par, x, y, d, n, h, fill, o = {}) {
+  const cw = U / d;
+  for (let i = 0; i < n; i++) {
+    S('rect', { x: x + i * cw, y, width: cw, height: h, fill, stroke: NV, 'stroke-width': 1.5 }, par);
+    if (o.nums) T(par, x + i * cw + cw / 2, y + h / 2 + 8, o.start + i, { 'font-size': Math.min(22, cw * .55), fill: '#7a3a0c' });
+  }
+  S('rect', { x, y, width: n * cw, height: h, fill: 'none', stroke: NV, 'stroke-width': 3, rx: 2 }, par);
+}
+function draw() {
+  const { a, b, c, d, mode } = st; v1.innerHTML = '';
+  // 1 눈금자
+  S('line', { x1: X0, y1: 40, x2: X0 + 2 * U, y2: 40, stroke: '#8a94a3', 'stroke-width': 2 }, v1);
+  for (let i = 0; i <= 2; i++) { S('line', { x1: X0 + i * U, y1: 30, x2: X0 + i * U, y2: 50, stroke: '#8a94a3', 'stroke-width': 2 }, v1); T(v1, X0 + i * U, 24, i, { fill: '#8a94a3' }); }
+  const lab = (y, s, col) => T(v1, 20, y, s, { 'text-anchor': 'start', 'font-size': 22, fill: col || NV });
+  lab(98, '이어 붙이기'); cells(v1, X0, 70, b, a, 46, FILL); cells(v1, X0 + U * a / b, 70, d, c, 46, FILL2);
+  fracT(v1, X0 + U * a / b / 2, 93, a, b, 18); fracT(v1, X0 + U * a / b + U * c / d / 2, 93, c, d, 18);
+  const big = Math.max(a / b, c / d), xs = X0 + U * a / b + U * c / d;
+  S('line', { x1: X0 + U * big, y1: 60, x2: X0 + U * big, y2: 290, stroke: RD, 'stroke-width': 2.5, 'stroke-dasharray': '8 6' }, v1);
+  T(v1, X0 + U * big - 6, 314, '큰 분수의 끝', { 'text-anchor': 'end', 'font-size': 18, fill: RD });
+  S('line', { x1: xs, y1: 60, x2: xs, y2: 290, stroke: GR, 'stroke-width': 2.5, 'stroke-dasharray': '3 5' }, v1);
+  T(v1, xs + 6, 314, '두 막대를 이은 끝', { 'text-anchor': 'start', 'font-size': 18, fill: GR });
+  let msg = `가 ${fracH(a, b)}, 나 ${fracH(c, d)}${jo(c, '을를')} 이어 붙였습니다. 두 단추를 차례로 눌러 보세요.`;
+  if (mode == 'bad' || mode == 'both') {
+    const n = a + c, m = b + d; lab(178, '분모끼리', RD); cells(v1, X0, 150, m, n, 46, '#f3d0c8');
+    const shorter = n / m < big;
+    msg = `분모끼리, 분자끼리 더하면 ${fracH(n, m)}입니다. 이 막대는 ${shorter ? '<span class="ng">큰 분수보다도 짧습니다.</span> 더했는데 줄어들 수는 없습니다.' : '큰 분수보다 길지만 <span class="ng">두 막대를 이은 길이와 다릅니다.</span>'}`;
+  }
+  if (mode == 'good' || mode == 'both') {
+    const L = lcm(b, d), p = a * L / b, q = c * L / d; lab(258, `${L}조각으로`, GR);
+    cells(v1, X0, 230, L, p, 46, FILL, { nums: true, start: 1 }); cells(v1, X0 + U * p / L, 230, L, q, 46, FILL2, { nums: true, start: p + 1 });
+    const g = gcd(p + q, L);
+    msg = (mode == 'both' ? $('#m1').innerHTML + '<br>' : '') + `두 막대를 모두 ${fracH(1, L)} 조각으로 자르면 ${p}개와 ${q}개, 합은 <b>${p + q}개</b>입니다.<br><span class="ok">${fracH(a, b)} + ${fracH(c, d)} = ${fracH(p, L)} + ${fracH(q, L)} = ${fracH(p + q, L)}${g > 1 ? ' = ' + fracH((p + q) / g, L / g) : ''}</span>`;
+    if (mode == 'both') { const n = a + c, m = b + d; msg = `분모끼리 더한 ${fracH(n, m)}${jo(n, '은는')}${n / m < big ? ' 큰 분수보다 짧습니다' : ' 이은 길이와 다릅니다'}.<br>` + msg.split('<br>').slice(-2).join('<br>'); }
+  }
+  $('#m1').innerHTML = msg;
+}
+function setv() { ['a', 'b', 'c', 'd'].forEach(k => st[k] = +$('#' + k).value);
+  if (st.a >= st.b) { st.a = st.b - 1; $('#a').value = st.a; } if (st.c >= st.d) { st.c = st.d - 1; $('#c').value = st.c; }
+  $('#a').max = st.b - 1; $('#c').max = st.d - 1;
+  ['a', 'b', 'c', 'd'].forEach(k => $('#o' + k).textContent = st[k]); st.mode = ''; draw(); }
+['#a', '#b', '#c', '#d'].forEach(q => $(q).oninput = setv);
+$('#bad').onclick = () => { st.mode = st.mode == 'good' || st.mode == 'both' ? 'both' : 'bad'; draw(); };
+$('#good').onclick = () => { st.mode = st.mode == 'bad' || st.mode == 'both' ? 'both' : 'good'; draw(); };
+$('#reset').onclick = () => { st.mode = ''; draw(); };
+qsFrac();
+router({ 'd4a-1': () => setv() });
+}
+</script>
+</body></html>

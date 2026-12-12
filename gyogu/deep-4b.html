@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 4-B 받아내림에서 1을 분모만큼 조각으로</title>
+<meta name="claude:search" content="초등 5학년 받아내림이 있는 대분수의 뺄셈에서 자연수 1을 분모만큼의 조각으로 푸는 까닭을 원판을 잘라 빼며 확인하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#7b6bd6}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 4단원 분수의 덧셈과 뺄셈 · 끝까지 파기</p>
+<h1>받아내림에서 1을 분모만큼 조각으로</h1>
+<p>통째인 원판 한 장을 잘라 조각으로 풀면 몇 조각이 되는지 보고, 모자란 조각을 채워 뺍니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d4b-1"><b>4-1</b>원판 풀어 빼기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d4b-1">
+<h2>원판 풀어 빼기</h2>
+<p class="book">책 4단원 개념 06 · 끝까지 파기 4-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 400" role="img" aria-label="대분수 원판과 빼는 조각"></svg></div>
+<div class="pn">
+<h4>뺄셈 고르기</h4>
+<p class="note" id="eq"></p>
+<div class="row"><b>분모</b><input type="range" id="d" min="2" max="8" value="4"><output id="od">4</output></div>
+<div class="row"><b>빼어지는 수</b><input type="range" id="A" min="2" max="5" value="3"><output id="oA">3</output><input type="range" id="a" min="0" max="7" value="1"><output id="oa">1</output></div>
+<div class="row"><b>빼는 수</b><input type="range" id="B" min="0" max="4" value="1"><output id="oB">1</output><input type="range" id="b" min="1" max="7" value="3"><output id="ob">3</output></div>
+<div class="row"><button class="btn" id="minus">빼기</button><button class="btn go" id="open">1 풀기</button><button class="btn" id="ten">1을 10으로 풀면?</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{3 1/4}} − {{1 3/4}}로 놓고 먼저 '빼기'를 눌러 보세요. 조각이 모자란다고 나오나요?</li><li>'1 풀기'를 누르면 원판 1장이 몇 조각이 되는지 세어 보세요.</li><li>분모를 바꾸어 보며 풀어 놓은 1이 몇 조각인지 보세요. '1을 10으로 풀면?'은 왜 틀릴까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-08">성취기준 웹앱 [6수01-08]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', RD = '#c0503a', GR = '#2e8b57', OR = '#ef6b3b', COL = ['#f6b98a', '#b5621a'], OPEN = ['#fbd9b4', '#b5621a'];
+const jo = (n, p) => J(n, p).slice(String(n).length);
+const st = { d: 4, A: 3, a: 1, B: 1, b: 3, opened: 0, done: false, ten: false };
+const v1 = $('#v1');
+function cross(par, cx, cy, s) { S('line', { x1: cx - s, y1: cy - s, x2: cx + s, y2: cy + s, stroke: RD, 'stroke-width': 4 }, par); S('line', { x1: cx - s, y1: cy + s, x2: cx + s, y2: cy - s, stroke: RD, 'stroke-width': 4 }, par); }
+function draw() {
+  const { d, A, a, B, b, opened, done, ten } = st; v1.innerHTML = '';
+  const wholes = A - opened, pieces = a + opened * d, cnt = wholes + (Math.ceil(pieces / d) || 1), gap = Math.min(170, 930 / cnt), R = gap * .42;
+    let x = 20 + gap / 2; const y = 30 + R;
+  // 통째 원판
+  for (let i = 0; i < wholes; i++) { pie(v1, x, y, R, 1, true, { col: COL }); if (done && i >= wholes - B) cross(v1, x, y, R * .42); x += gap; }
+  // 조각 원판(풀린 판 + 원래 조각)
+  const piecePies = Math.ceil(pieces / d) || 1;
+  let left = pieces, k = 0;
+  for (let p = 0; p < piecePies; p++) {
+    const here = Math.min(d, left); left -= here;
+    pie(v1, x, y, R, d, here, { col: opened && p < piecePies - 1 ? OPEN : COL });
+    if (done) for (let i = 0; i < here; i++, k++) if (k < b) { const t = -Math.PI / 2 + 2 * Math.PI * (i + .5) / d; cross(v1, x + R * .58 * Math.cos(t), y + R * .58 * Math.sin(t), R * .17); }
+    x += gap;
+  }
+  T(v1, 30, 2 * R + 76, `통째 원판 ${wholes}장, 조각 ${pieces}개`, { 'text-anchor': 'start', 'font-size': 24, fill: NV });
+  if (ten) {
+    T(v1, 30, 2 * R + 124, `1을 10조각으로 풀면: 1/${d} 조각 10개 = ${Math.floor(10 / d)}판${10 % d ? ' ' + (10 % d) + '조각' : ''}`, { 'text-anchor': 'start', 'font-size': 22, fill: RD });
+    let xx = 70; let l = 10; while (l > 0) { const h = Math.min(d, l); pie(v1, xx, 2 * R + 180, 34, d, h, { col: ['#f3d0c8', RD] }); l -= h; xx += 86; }
+  }
+  v1.setAttribute('viewBox', `0 0 1000 ${ten ? 2 * R + 230 : 2 * R + 100}`);
+  const eq = `${A}${a ? fracH(a, d) : ''} − ${B ? B : ''}${fracH(b, d)}`;
+  $('#eq').innerHTML = `<span class="big" style="font-size:24px">${eq}</span>`;
+  let msg = '';
+  if (ten) msg = `<span class="ng">아닙니다.</span> 1은 원판 한 장입니다. ${fracH(1, d)} 조각 10개는 ${fracH(10, d)}로, 원판 한 장보다 많습니다. 받아내린 1은 언제나 ${fracH(d, d)}입니다.`;
+  else if (done) { const rw = A - opened - B, rp = pieces - b; msg = `<span class="ok">${eq} = ${rw}${rp ? fracH(rp, d) : ''}</span><br>통째 원판 ${B}장과 조각 ${b}개를 뺐습니다.`; }
+  else if (opened) msg = `원판 1장을 풀면 ${fracH(1, d)} 조각 <b>${d}개</b>입니다. 1 = ${fracH(d, d)}. 조각은 모두 ${pieces}개가 되었습니다. 이제 '빼기'를 누르세요.`;
+  else msg = `${fracH(a || 0, d)}에서 ${fracH(b, d)}${jo(b, '을를')} 빼야 합니다. '빼기'를 눌러 보세요.`;
+  $('#m1').innerHTML = msg;
+}
+function setv() { ['d', 'A', 'a', 'B', 'b'].forEach(k => st[k] = +$('#' + k).value);
+  const d = st.d; $('#a').max = d - 1; $('#b').max = d - 1; if (st.a > d - 1) st.a = d - 1; if (st.b > d - 1) st.b = d - 1;
+  $('#B').max = st.A - 1; if (st.B > st.A - 1) st.B = st.A - 1;
+  if (st.B * d + st.b >= st.A * d + st.a) { st.B = Math.max(0, st.A - 1); if (st.B * d + st.b >= st.A * d + st.a) st.b = Math.max(1, st.a); }
+  ['d', 'A', 'a', 'B', 'b'].forEach(k => { $('#' + k).value = st[k]; $('#o' + k).textContent = st[k]; });
+  st.opened = 0; st.done = false; st.ten = false; draw(); }
+['#d', '#A', '#a', '#B', '#b'].forEach(q => $(q).oninput = setv);
+$('#minus').onclick = () => { st.ten = false; const pieces = st.a + st.opened * st.d;
+  if (pieces < st.b) { draw(); $('#m1').innerHTML = `<span class="ng">조각이 모자랍니다.</span> 조각은 ${pieces}개인데 ${st.b}개를 빼야 합니다. '1 풀기'를 눌러 통째인 원판을 조각으로 풀어 보세요.`; return; }
+  st.done = true; draw(); };
+$('#open').onclick = () => { st.ten = false; st.done = false; if (st.opened < st.A - st.B) st.opened = 1; draw(); };
+$('#ten').onclick = () => { st.ten = !st.ten; draw(); };
+$('#reset').onclick = () => setv();
+qsFrac();
+router({ 'd4b-1': () => setv() });
+}
+</script>
+</body></html>

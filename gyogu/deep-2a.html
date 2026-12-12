@@ -60,7 +60,8 @@ function draw(anim) {
   v.setAttribute('viewBox', `0 0 1000 ${top + (a - 1) * gap + 70}`);
   const sq = P.find(([p, q]) => p == q);
   let m = `${J(n, '의의')} 약수: ${d.join(', ')} → <b>${k}개</b><br>`;
-  m += `<b>${a} × ${b} = ${n}</b>: ${a}${J(a, '과와').slice(String(a).length)} ${b}${J(b, '은는').slice(String(b).length)} ${J(n, '의의')} 약수, ${J(n, '은는')} ${a}${J(a, '과와').slice(String(a).length)} ${b}의 배수입니다.<br>`;
+  m += a == b ? `<b>${a} × ${b} = ${n}</b>: ${J(a, '은는')} ${J(n, '의의')} 약수, ${J(n, '은는')} ${J(a, '의의')} 배수입니다.<br>`
+    : `<b>${a} × ${b} = ${n}</b>: ${a}${J(a, '과와').slice(String(a).length)} ${b}${J(b, '은는').slice(String(b).length)} ${J(n, '의의')} 약수, ${J(n, '은는')} ${a}${J(a, '과와').slice(String(a).length)} ${b}의 배수입니다.<br>`;
   if (k == 2) m += `약수가 1과 자기 자신뿐입니다. 직사각형이 한 줄로만 만들어집니다.`;
   else if (sq) m += `<span class="ok">${sq[0]} × ${sq[0]}</span>처럼 같은 수를 곱한 식이 있어 ${sq[0]}${J(sq[0], '은는').slice(String(sq[0]).length)} 자기 자신과 짝입니다. 그래서 약수가 <b>홀수 개</b>입니다.`;
   else m += `모든 약수가 둘씩 짝을 지으므로 약수가 <b>짝수 개</b>입니다.`;

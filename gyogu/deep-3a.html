@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 3-A 같은 수를 곱하고 나누어도 크기가 같은 까닭</title>
+<meta name="claude:search" content="초등 5학년 약분과 통분: 분모와 분자에 같은 수를 곱하거나 나누어도 분수의 크기가 같은 까닭을 분수 막대 쪼개기·묶기와 잘못된 규칙 비교로 확인하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#e8833a}.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-family:Jua,sans-serif}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 3단원 약분과 통분 · 끝까지 파기</p>
+<h1>같은 수를 곱하고 나누어도 크기가 같은 까닭</h1>
+<p>분수 막대의 조각을 똑같이 쪼개거나 묶어 보면, 조각 수는 바뀌어도 색칠한 양은 그대로라는 것을 볼 수 있습니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d3a-1"><b>3-1</b>분수 막대 쪼개고 묶기</a>
+<a href="#d3a-2"><b>3-2</b>이러면 안 될까?</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d3a-1">
+<h2>분수 막대 쪼개고 묶기</h2>
+<p class="book">책 3단원 개념 02 · 끝까지 파기 3-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 280" role="img" aria-label="처음 막대와 쪼개거나 묶은 막대"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>분자</b><input type="range" id="na" min="1" max="2" value="2"><output id="oa">2</output></div>
+<div class="row"><b>분모</b><input type="range" id="da" min="2" max="10" value="3"><output id="od">3</output></div>
+<div class="row"><b>쪼개기</b><input type="range" id="ka" min="2" max="5" value="2"><output id="ok">2</output></div>
+<div class="row"><button class="btn go" id="split">쪼개기</button><button class="btn" id="group">묶기</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>분자 2, 분모 3으로 놓고 쪼개기를 눌러 보세요. 전체 조각과 색칠한 조각은 몇 개가 되나요?</li><li>쪼개기 수를 3, 4로 바꿔 보세요. 색칠한 끝은 움직이나요?</li><li>쪼갠 뒤 묶기를 여러 번 눌러 보세요. 언제 더 묶을 수 없나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-06">성취기준 웹앱 [6수01-06]으로 가기</a>
+</section>
+<section class="sim" id="d3a-2">
+<h2>이러면 안 될까?</h2>
+<p class="book">책 3단원 끝까지 파기 3-A ④ 이러면 안 될까?</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 230" role="img" aria-label="세 가지 규칙으로 만든 막대 비교"></svg></div>
+<div class="pn">
+<h4>규칙을 골라 보세요</h4>
+<div class="row"><button class="btn" data-r="m">분모·분자 모두 ×2</button><button class="btn" data-r="n">분자만 ×2</button><button class="btn" data-r="a">분모·분자 모두 +1</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>끝이 점선에 맞는 규칙은 어느 것인가요?</li><li>분모와 분자에 같은 수를 더하면 왜 크기가 달라질까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-06">성취기준 웹앱 [6수01-06]으로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+
+const FILL = '#f6b98a', BL = '#9db7d5', NV = '#1f3a5f', OR = '#e8833a';
+const frS = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function cellBar(par, x, y, w, h, parts, shaded, o = {}) {
+  const g = S('g', {}, par), cw = w / parts;
+  for (let i = 0; i < parts; i++) S('rect', { x: x + i * cw, y, width: cw, height: h, fill: i < shaded ? (o.fill || FILL) : '#fff', stroke: NV, 'stroke-width': 1.5 }, g);
+  if (o.thick) for (let i = 0; i <= parts; i += o.thick) S('line', { x1: x + i * cw, y1: y, x2: x + i * cw, y2: y + h, stroke: NV, 'stroke-width': 4 }, g);
+  if (o.sub) for (let i = 1; i < o.sub; i++) S('line', { x1: x + i * w / o.sub, y1: y - 6, x2: x + i * w / o.sub, y2: y + h + 6, stroke: o.subCol || '#8a94a3', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, g);
+  S('rect', { x, y, width: w, height: h, fill: 'none', stroke: NV, 'stroke-width': 3, rx: 2 }, g); return g;
+}
+
+let st = { n0: 2, d0: 3, n: 2, d: 3, k: 2 };
+const v1 = $('#v1');
+function draw1(msg) {
+  v1.innerHTML = ''; const X = 120, W = 760;
+  T(v1, 60, 72, '처음', { 'font-size': 24 }); cellBar(v1, X, 40, W, 60, st.d0, st.n0);
+  T(v1, 60, 182, '지금', { 'font-size': 24 }); cellBar(v1, X, 150, W, 60, st.d, st.n, { thick: st.d / st.d0 >= 1 && st.d % st.d0 == 0 && st.d != st.d0 ? st.d / st.d0 : 0 });
+  const ex = X + W * st.n0 / st.d0;
+  S('line', { x1: ex, y1: 20, x2: ex, y2: 230, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v1);
+  T(v1, ex, 260, '색칠한 끝', { fill: OR, 'font-size': 20 });
+  $('#m1').innerHTML = msg || `${frS(st.n0, st.d0)} → ${frS(st.n, st.d)}<br>전체 조각 ${st.d0}개 → ${st.d}개, 색칠한 조각 ${st.n0}개 → ${st.n}개. 색칠한 끝은 <span class="ok">그대로</span>입니다.`;
+}
+function reset1() { st.n0 = +$('#na').value; st.d0 = +$('#da').value; if (st.n0 >= st.d0) { st.n0 = st.d0 - 1; $('#na').value = st.n0; } $('#na').max = st.d0 - 1;
+  st.k = +$('#ka').value; $('#oa').textContent = st.n0; $('#od').textContent = st.d0; $('#ok').textContent = st.k; st.n = st.n0; st.d = st.d0; draw1(); }
+['#na', '#da', '#ka'].forEach(q => $(q).oninput = reset1);
+$('#split').onclick = () => { if (st.d * st.k > 60) { draw1('조각이 너무 많아졌습니다. 묶기를 눌러 보세요.'); return; } st.n *= st.k; st.d *= st.k; draw1(); };
+$('#group').onclick = () => { const g = gcd(st.n, st.d); if (g == 1) { draw1(`${frS(st.n, st.d)}의 분모와 분자는 공약수가 1뿐이라 더 묶을 수 없습니다. <span class="ok">기약분수</span>입니다.`); return; }
+  let p = 2; while (g % p) p++; st.n /= p; st.d /= p; draw1(`${p}조각씩 묶었습니다. ${frS(st.n * p, st.d * p)} = ${frS(st.n, st.d)}. 색칠한 끝은 <span class="ok">그대로</span>입니다.`); };
+$('#reset').onclick = reset1;
+
+const v2 = $('#v2');
+function draw2(r) {
+  v2.innerHTML = ''; const X = 220, W = 600;
+  const row = (y, lab, n, d) => { T(v2, 20, y + 32, lab, { 'text-anchor': 'start', 'font-size': 22 }); const parts = Math.max(d, 1);
+    if (n <= d) cellBar(v2, X, y, W, 46, parts, n); else { cellBar(v2, X, y, W, 46, d, d); cellBar(v2, X + W, y, W * (n - d) / d, 46, n - d, n - d); } };
+  S('line', { x1: X, y1: 30, x2: X + W, y2: 30, stroke: '#8a94a3', 'stroke-width': 2 }, v2); T(v2, X, 22, '0', { fill: '#8a94a3' }); T(v2, X + W, 22, '1', { fill: '#8a94a3' });
+  row(50, '처음 1/2', 1, 2);
+  S('line', { x1: X + W / 2, y1: 36, x2: X + W / 2, y2: 220, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v2);
+  if (!r) { $('#m2').innerHTML = '규칙 단추를 눌러 막대를 만들어 보세요. 크기가 같다면 끝이 점선에 맞아야 합니다.'; return; }
+  const R = { m: [2, 4, '모두 ×2 → 2/4'], n: [2, 2, '분자만 ×2 → 2/2'], a: [2, 3, '모두 +1 → 2/3'] }[r];
+  row(140, R[2], R[0], R[1]);
+  $('#m2').innerHTML = r == 'm' ? '<span class="ok">맞습니다.</span> 조각을 둘로 쪼갰을 뿐이라 끝이 점선에 꼭 맞습니다.'
+    : r == 'n' ? '<span class="ng">아닙니다.</span> 조각 크기는 그대로인데 색칠한 조각만 늘어 양이 2배(1)가 되었습니다.'
+    : '<span class="ng">아닙니다.</span> 점선을 넘었습니다. 더하기는 조각을 똑같이 쪼개는 일이 아닙니다.';
+  $$('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r == r));
+}
+$$('[data-r]').forEach(b => b.onclick = () => draw2(b.dataset.r));
+router({ 'd3a-1': () => reset1(), 'd3a-2': () => draw2() });
+
+}
+</script>
+</body></html>

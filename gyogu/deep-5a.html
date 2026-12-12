@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 5-A 직사각형의 넓이가 가로 × 세로인 까닭</title>
+<meta name="claude:search" content="초등 5학년 다각형의 넓이: 1 cm² 타일을 한 줄씩 깔아 직사각형의 넓이가 가로 × 세로인 까닭을 보고, 둘레가 같아도 넓이가 다른 직사각형을 비교하는 시뮬레이션. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#d9577a}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 5단원 다각형의 둘레와 넓이 · 끝까지 파기</p>
+<h1>직사각형의 넓이가 가로 × 세로인 까닭</h1>
+<p>1 cm² 타일을 한 줄씩 깔아 보면, 넓이는 '한 줄의 타일 수 × 줄의 수'라는 것을 볼 수 있습니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d5a-1"><b>5-1</b>타일 깔기</a>
+<a href="#d5a-2"><b>5-2</b>둘레가 같으면 넓이도 같을까?</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d5a-1">
+<h2>타일 깔기</h2>
+<p class="book">책 5단원 개념 02 · 끝까지 파기 5-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 600" role="img" aria-label="직사각형에 1 제곱센티미터 타일을 까는 판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가로(cm)</b><input type="range" id="wa" min="1" max="10" value="5"><output id="ow">5</output></div>
+<div class="row"><b>세로(cm)</b><input type="range" id="ha" min="1" max="8" value="3"><output id="oh">3</output></div>
+<div class="row"><button class="btn go" id="step">한 줄 깔기</button><button class="btn" id="all">모두 깔기</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>가로 5, 세로 3으로 놓고 한 줄씩 깔아 보세요. 모두 몇 장인가요?</li><li>가로만 1 늘려 보세요. 타일은 몇 장 늘어나나요?</li><li>세로만 1 늘리면 몇 장 늘어나나요? 왜 그럴까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-13">성취기준 웹앱 [6수03-13]으로 가기</a>
+</section>
+<section class="sim" id="d5a-2">
+<h2>둘레가 같으면 넓이도 같을까?</h2>
+<p class="book">책 5단원 끝까지 파기 5-A ④ 이러면 안 될까?</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 560" role="img" aria-label="둘레가 같은 직사각형의 넓이 비교"></svg></div>
+<div class="pn">
+<h4>둘레를 정하고 가로를 바꿔 보세요</h4>
+<div class="row"><b>둘레(cm)</b><input type="range" id="pa" min="8" max="24" step="4" value="16"><output id="op">16</output></div>
+<div class="row"><b>가로(cm)</b><input type="range" id="xa" min="1" max="7" value="1"><output id="ox">1</output></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>둘레가 16 cm일 때 넓이가 가장 큰 직사각형은 무엇인가요?</li><li>(가로 + 세로) × 2로 넓이를 구하면 왜 안 될까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-11">성취기준 웹앱 [6수03-11]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const TILE = '#f6b98a', NV = '#1f3a5f', OR = '#ef6b3b', RO = '#d9577a';
+const tiles = (par, x, y, c, w, h, rows, o = {}) => {
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const on = j < rows; const r = S('rect', { x: x + i * c, y: y + j * c, width: c, height: c, fill: on ? TILE : '#fff', stroke: on ? NV : '#d8cbb6', 'stroke-width': on ? 1.5 : 1 }, par);
+    if (on && o.pop && j == rows - 1) r.classList.add('pop');
+    if (on && c >= 34) T(par, x + i * c + c / 2, y + j * c + c / 2 + 8, j * w + i + 1, { 'font-size': Math.min(20, c * .42), fill: '#7a3a0c' });
+  }
+  S('rect', { x, y, width: w * c, height: h * c, fill: 'none', stroke: RO, 'stroke-width': 4, rx: 2 }, par);
+};
+let st = { w: 5, h: 3, rows: 0 };
+const v1 = $('#v1');
+function draw1(anim) {
+  const { w, h, rows } = st; v1.innerHTML = '';
+  const c = Math.min(80, 760 / w, 440 / h), x = 140, y = 60;
+  tiles(v1, x, y, c, w, h, rows, { pop: anim });
+  S('line', { x1: x, y1: y + h * c + 30, x2: x + w * c, y2: y + h * c + 30, stroke: '#8a94a3', 'stroke-width': 2 }, v1);
+  T(v1, x + w * c / 2, y + h * c + 62, `가로 ${w} cm → 한 줄에 ${w}장`, { fill: NV });
+  S('line', { x1: x - 30, y1: y, x2: x - 30, y2: y + h * c, stroke: '#8a94a3', 'stroke-width': 2 }, v1);
+  T(v1, x - 40, y + h * c / 2 + 8, `세로 ${h} cm`, { fill: NV, 'text-anchor': 'end', 'font-size': 20 });
+  for (let j = 0; j < rows; j++) T(v1, x + w * c + 16, y + j * c + c / 2 + 8, `${(j + 1) * w}장`, { 'text-anchor': 'start', fill: OR, 'font-size': 20 });
+  v1.setAttribute('viewBox', `0 0 1000 ${y + h * c + 90}`);
+  let msg = !rows ? `한 줄에 1 cm² 타일이 <b>${w}장</b> 들어갑니다. '한 줄 깔기'를 눌러 보세요.`
+    : `${w}장씩 ${rows}줄 → ${w} × ${rows} = <b>${w * rows}장</b>`;
+  if (rows == h) msg += `<br><span class="ok">빈틈없이 다 덮었습니다. 넓이 = ${w} × ${h} = ${w * h} cm²</span>`;
+  $('#m1').innerHTML = msg;
+}
+function setv() { st.w = +$('#wa').value; st.h = +$('#ha').value; $('#ow').textContent = st.w; $('#oh').textContent = st.h; st.rows = 0; draw1(); }
+['#wa', '#ha'].forEach(q => $(q).oninput = setv);
+$('#step').onclick = () => { if (st.rows < st.h) { st.rows++; draw1(true); } };
+$('#all').onclick = () => { st.rows = st.h; draw1(true); };
+$('#reset').onclick = () => { st.rows = 0; draw1(); };
+
+const v2 = $('#v2');
+function draw2() {
+  const P = +$('#pa').value, half = P / 2; $('#xa').max = half - 1;
+  let x = Math.min(+$('#xa').value, half - 1); $('#xa').value = x; $('#op').textContent = P; $('#ox').textContent = x;
+  const y = half - x; v2.innerHTML = '';
+  const c = Math.min(60, 560 / Math.max(x, y), 380 / y);
+  tiles(v2, 60, 40, c, x, y, y);
+  T(v2, 60 + x * c / 2, 40 + y * c + 34, `${x} cm`, { fill: NV });
+  T(v2, 60 + x * c + 14, 40 + y * c / 2 + 8, `${y} cm`, { fill: NV, 'text-anchor': 'start' });
+  // 표: 둘레가 같은 모든 직사각형
+  const X0 = 680; T(v2, X0 + 130, 40, `둘레 ${P} cm인 직사각형`, { 'font-size': 20, fill: '#7a6450' });
+  let best = 0; for (let a = 1; a < half; a++) best = Math.max(best, a * (half - a));
+  for (let a = 1; a < half; a++) { const yy = 76 + (a - 1) * 40, on = a == x, ar = a * (half - a);
+    if (on) S('rect', { x: X0 - 10, y: yy - 26, width: 290, height: 36, rx: 6, fill: '#fde6ec' }, v2);
+    T(v2, X0, yy, `${a} × ${half - a}`, { 'text-anchor': 'start', 'font-size': 20, fill: NV });
+    S('rect', { x: X0 + 110, y: yy - 18, width: ar / best * 120, height: 18, fill: ar == best ? OR : TILE }, v2);
+    T(v2, X0 + 240, yy, `${ar}`, { 'text-anchor': 'start', 'font-size': 20, fill: NV }); }
+  v2.setAttribute('viewBox', `0 0 1000 ${Math.max(40 + y * c + 60, 96 + (half - 1) * 40)}`);
+  $('#m2').innerHTML = `둘레 (${x} + ${y}) × 2 = ${P} cm는 같아도 넓이는 ${x} × ${y} = <b>${x * y} cm²</b>입니다.` +
+    (x * y == best ? `<br><span class="ok">정사각형에 가까울수록 넓이가 큽니다.</span>` : '');
+}
+['#pa', '#xa'].forEach(q => $(q).oninput = draw2);
+router({ 'd5a-1': () => draw1(), 'd5a-2': () => draw2() });
+}
+</script>
+</body></html>
