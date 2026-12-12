@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교구실 2단원 약수와 배수</title>
+<meta name="claude:search" content="초등 5학년 약수와 배수를 수 막대(퀴즈네르 막대), 바둑돌, 수 배열표, 정사각형 타일로 직접 만져 보는 교구 시뮬레이션 여섯 가지. 막대로 빈틈없이 채워 약수를 찾고, 막대 기차로 최소공배수를, 두 길이를 함께 채우는 막대로 최대공약수를 찾는다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 1학기</p>
+<h1>2단원 약수와 배수</h1>
+<p>수 막대를 늘어놓고, 바둑돌을 줄 세우고, 타일을 깔아 보며 약수와 배수를 눈으로 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#s2-1"><b>2-1</b>막대로 약수 찾기</a>
+<a href="#s2-2"><b>2-2</b>바둑돌 직사각형</a>
+<a href="#s2-3"><b>2-3</b>두 막대 기차</a>
+<a href="#s2-4"><b>2-4</b>함께 채우는 막대</a>
+<a href="#s2-5"><b>2-5</b>배수 색칠판</a>
+<a href="#s2-6"><b>2-6</b>정사각형 타일</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="s2-1">
+<h2>막대 하나로 빈틈없이 채우기</h2>
+<p class="book">책 2단원 개념 1 약수 · 그림 '수 막대로 보기'</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 330" role="img" aria-label="수 막대 채우기 판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>채울 길이</b><input type="range" id="n1" min="2" max="36" value="12"><output id="o1">12</output></div>
+<p class="note">막대를 골라 누르면 그 막대만으로 길이를 채워 봅니다.</p>
+<div class="pal" id="p1"></div>
+<div class="row"><button class="btn go" id="a1">1부터 차례로 모두 확인</button><button class="btn" id="r1">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+<p class="note">찾은 약수</p><div class="chips" id="c1"></div>
+</div></div>
+<ol class="qs"><li>12를 빈틈없이 채우는 막대는 몇 가지인가요?</li><li>길이를 13, 17로 바꾸면 몇 가지인가요? 이런 수는 무엇이 다른가요?</li><li>36처럼 약수의 개수가 홀수인 수에는 어떤 특징이 있을까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-04">성취기준 웹앱 [6수01-04]로 가기</a>
+</section>
+
+<section class="sim" id="s2-2">
+<h2>바둑돌로 직사각형 만들기</h2>
+<p class="book">책 2단원 개념 1 약수 · 넓혀 보기 '점으로 만든 직사각형'</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 520" role="img" aria-label="바둑돌 직사각형"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>바둑돌 수</b><input type="range" id="n2" min="2" max="36" value="12"><output id="o2">12</output></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+<p class="note">가로와 세로를 바꾼 모양은 같은 짝으로 셉니다. 짝에 나온 수가 모두 약수입니다.</p>
+</div></div>
+<ol class="qs"><li>바둑돌이 몇 개일 때 직사각형이 한 가지(한 줄)뿐인가요?</li><li>정사각형이 만들어지는 수를 모두 찾아보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-04">성취기준 웹앱 [6수01-04]로 가기</a>
+</section>
+
+<section class="sim" id="s2-3">
+<h2>두 막대 기차가 처음 나란히 끝나는 곳</h2>
+<p class="book">책 2단원 개념 2 배수, 개념 7·8 공배수와 최소공배수</p>
+<div class="grid">
+<div class="stage"><svg id="v3" viewBox="0 0 1000 300" role="img" aria-label="두 막대 기차"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>위 막대</b><input type="range" id="a3" min="2" max="10" value="4"><output id="oa3">4</output></div>
+<div class="row"><b>아래 막대</b><input type="range" id="b3" min="2" max="10" value="6"><output id="ob3">6</output></div>
+<div class="row"><button class="btn go" id="g3">짧은 쪽에 한 칸 잇기</button><button class="btn" id="f3">만날 때까지</button><button class="btn" id="r3">처음부터</button></div>
+<p class="msg" id="m3" aria-live="polite"></p>
+<p class="note">나란히 끝난 곳(공배수)</p><div class="chips" id="c3"></div>
+</div></div>
+<ol class="qs"><li>4 기차와 6 기차가 처음 나란히 끝나는 길이는 얼마인가요?</li><li>두 번째, 세 번째로 나란히 끝나는 길이는 처음 길이와 어떤 관계인가요?</li><li>3과 5, 4와 9처럼 공약수가 1뿐인 두 막대는 어디서 처음 만나나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-05">성취기준 웹앱 [6수01-05]로 가기</a>
+</section>
+
+<section class="sim" id="s2-4">
+<h2>두 길이를 함께 채우는 막대</h2>
+<p class="book">책 2단원 개념 5·6 공약수와 최대공약수</p>
+<div class="grid">
+<div class="stage"><svg id="v4" viewBox="0 0 1000 300" role="img" aria-label="두 길이 채우기"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>위 길이</b><input type="range" id="a4" min="2" max="36" value="12"><output id="oa4">12</output></div>
+<div class="row"><b>아래 길이</b><input type="range" id="b4" min="2" max="36" value="18"><output id="ob4">18</output></div>
+<div class="pal" id="p4"></div>
+<p class="msg" id="m4" aria-live="polite"></p>
+<p class="note">두 길이를 모두 채운 막대(공약수)</p><div class="chips" id="c4"></div>
+</div></div>
+<ol class="qs"><li>12와 18을 모두 빈틈없이 채우는 가장 긴 막대는 무엇인가요?</li><li>찾은 공약수는 모두 그 가장 긴 막대 길이의 약수인가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-04">성취기준 웹앱 [6수01-04]로 가기</a>
+</section>
+
+<section class="sim" id="s2-5">
+<h2>배수 색칠판에서 공배수 찾기</h2>
+<p class="book">책 2단원 개념 2 배수 · 개념 7 공배수</p>
+<div class="grid">
+<div class="stage"><svg id="v5" viewBox="0 0 1000 660" role="img" aria-label="1부터 100까지 수 배열표"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>동그라미</b><input type="range" id="a5" min="2" max="12" value="4"><output id="oa5">4</output></div>
+<div class="row"><b>네모</b><input type="range" id="b5" min="2" max="12" value="6"><output id="ob5">6</output></div>
+<p class="msg" id="m5" aria-live="polite"></p>
+<p class="note">동그라미는 위 수의 배수, 네모는 아래 수의 배수입니다. 둘 다 있는 칸이 공배수예요.</p>
+</div></div>
+<ol class="qs"><li>공배수 칸은 몇 칸마다 돌아오나요?</li><li>2의 배수와 3의 배수가 함께 칠해진 칸은 무엇의 배수와 같나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-05">성취기준 웹앱 [6수01-05]로 가기</a>
+</section>
+
+<section class="sim" id="s2-6">
+<h2>정사각형 타일로 깔고, 쌓아 보기</h2>
+<p class="book">책 2단원 개념 9 최대공약수와 최소공배수 문제 구별하기</p>
+<div class="grid">
+<div class="stage"><svg id="v6" viewBox="0 0 1000 560" role="img" aria-label="타일 판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><button class="btn" id="mA6" aria-pressed="true">잘라서 깔기</button><button class="btn" id="mB6" aria-pressed="false">붙여서 정사각형</button></div>
+<div class="row"><b>가로</b><input type="range" id="w6" min="2" max="18" value="6"><output id="ow6">6</output></div>
+<div class="row"><b>세로</b><input type="range" id="h6" min="2" max="18" value="4"><output id="oh6">4</output></div>
+<div id="tilebox"><p class="note">정사각형 타일 한 변</p><div class="pal" id="p6"></div></div>
+<p class="msg" id="m6" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>가로 6, 세로 4인 판을 남김없이 덮는 가장 큰 정사각형 타일은 한 변이 얼마인가요?</li><li>같은 판을 여러 장 붙여 가장 작은 정사각형을 만들면 한 변이 얼마인가요?</li><li>두 답은 6과 4의 무엇인가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-04">성취기준 웹앱 [6수01-04]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실. 수 막대 색은 퀴즈네르 막대 관례(1 흰색, 2 빨강, 3 연두, 4 보라, 5 노랑, 6 초록, 7 검정, 8 갈색, 9 파랑, 10 주황)를 따르고, 11 이상은 회색입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const X0 = 70, W = 880;
+/* ---------- 2-1 ---------- */
+let n1 = 12, k1 = 0, f1 = new Set(), auto1 = null;
+function ruler(v, x0, y, n, u, top) {
+  S('line', { x1: x0, y1: y, x2: x0 + n * u, y2: y, stroke: '#7a6450', 'stroke-width': 2 }, v);
+  const st = n > 24 ? 6 : n > 12 ? 2 : 1;
+  for (let i = 0; i <= n; i++) { const big = i % st == 0; S('line', { x1: x0 + i * u, y1: y, x2: x0 + i * u, y2: y + (big ? 12 : 6), stroke: '#7a6450', 'stroke-width': 2 }, v); if (big) T(v, x0 + i * u, y + 34, i, { 'font-size': 20, fill: '#7a6450' }); }
+}
+function d1(anim = true) {
+  const v = $('#v1'); v.innerHTML = ''; $('#o1').value = n1;
+  const k = k1, tot = k ? Math.max(n1, Math.ceil(n1 / k) * k) : n1, u = W / tot, y = 92, h = 64;
+  T(v, 500, 46, k ? `${k} 막대로 길이 ${n1} 채우기` : `길이 ${n1}을(를) 채울 막대를 골라요`.replace('을(를)', J(n1, '을를').slice(String(n1).length)), { 'font-size': 30 });
+  S('rect', { x: X0, y, width: n1 * u, height: h, rx: 8, fill: '#f3e9d6', stroke: '#b98a5a', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, v);
+  for (let i = 1; i < n1; i++) S('line', { x1: X0 + i * u, y1: y + h - 10, x2: X0 + i * u, y2: y + h, stroke: '#d6bf9a', 'stroke-width': 2 }, v);
+  if (k) { const c = Math.ceil(n1 / k); for (let i = 0; i < c; i++) rod(v, X0 + i * k * u, y, k, u, h, { ghost: (i + 1) * k > n1, cls: anim ? 'drop' : '', delay: anim ? i * .08 : 0 });
+    if (n1 % k) { const ex = X0 + n1 * u; S('line', { x1: ex, y1: y - 14, x2: ex, y2: y + h + 14, stroke: '#e0412b', 'stroke-width': 4 }, v); } }
+  ruler(v, X0, y + h + 22, n1, u);
+  const ok = k && n1 % k == 0;
+  if (k) T(v, 500, 300, ok ? `${k} × ${n1 / k} = ${n1}` : `${n1} ÷ ${k} = ${Math.floor(n1 / k)} … ${n1 % k}`, { 'font-size': 34, fill: ok ? '#2f9e6e' : '#e0412b' });
+  pal($('#p1'), Array.from({ length: n1 }, (_, i) => i + 1), k1, kk => { stop1(); pick1(kk); });
+  const all = divs(n1);
+  $('#c1').innerHTML = all.map(d => `<span class="${f1.has(d) ? 'y' : ''}">${f1.has(d) ? d : '?'}</span>`).join('');
+  let m = !k ? `약수는 모두 ${all.length}개 숨어 있어요. 막대를 하나씩 골라 보세요.` : ok ? `<span class="ok">${k} 막대 ${n1 / k}개로 꼭 맞아요.</span> 그래서 <b>${J(k, '은는')} ${n1}의 약수</b>입니다.` : `<span class="ng">${k} 막대 ${Math.floor(n1 / k)}개로는 ${n1 % k}만큼 모자라고, 하나 더 놓으면 넘쳐요.</span> ${J(k, '은는')} ${n1}의 약수가 아니에요.`;
+  if (all.every(d => f1.has(d))) m += `<br>약수를 모두 찾았어요: <b>${all.join(', ')}</b>`;
+  $('#m1').innerHTML = m;
+}
+function pick1(k) { k1 = k; if (n1 % k == 0) f1.add(k); d1(); }
+function stop1() { clearInterval(auto1); auto1 = null; }
+$('#n1').oninput = e => { stop1(); n1 = +e.target.value; k1 = 0; f1 = new Set(); d1(); };
+$('#r1').onclick = () => { stop1(); k1 = 0; f1 = new Set(); d1(); };
+$('#a1').onclick = () => { stop1(); f1 = new Set(); let k = 0; auto1 = setInterval(() => { k++; if (k > n1) return stop1(); pick1(k); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 150 : 900); };
+
+/* ---------- 2-2 ---------- */
+function d2() {
+  const n = +$('#n2').value, v = $('#v2'); v.innerHTML = ''; $('#o2').value = n;
+  const pr = divs(n).filter(r => r * r <= n).map(r => [r, n / r]);
+  const maxc = Math.max(...pr.map(p => p[1])), s = Math.min(54, 800 / maxc), XL = 150;
+  let y = 30;
+  const tot = pr.reduce((a, p) => a + p[0] * s + 58, 0), sc = Math.min(1, 640 / tot), ss = s * sc;
+  pr.forEach(([r, c], j) => {
+    const g = S('g', { class: 'pop' }, v); g.style.animationDelay = j * .12 + 's';
+    T(g, XL - 24, y + r * ss / 2 + 10, `${r} × ${c}`, { 'text-anchor': 'end', 'font-size': 30 });
+    for (let i = 0; i < r; i++) for (let q = 0; q < c; q++) { const cx = XL + q * ss + ss / 2, cy = y + i * ss + ss / 2;
+      S('circle', { cx, cy: cy + 2, r: ss * .42, fill: '#000', opacity: .15 }, g); S('circle', { cx, cy, r: ss * .42, fill: '#2b2622' }, g); S('circle', { cx: cx - ss * .13, cy: cy - ss * .14, r: ss * .11, fill: '#fff', opacity: .45 }, g); }
+    y += r * ss + 58 * sc;
+  });
+  v.setAttribute('viewBox', `0 0 1000 ${Math.max(200, y + 10)}`);
+  const ds = divs(n);
+  $('#m2').innerHTML = pr.length == 1 ? `한 줄로만 늘어놓을 수 있어요. ${J(n, '은는')} 약수가 1과 ${n}뿐인 수입니다.` :
+    `직사각형 ${pr.length}가지${pr.some(p => p[0] == p[1]) ? '(정사각형 포함)' : ''}. 짝에 나온 수를 모으면 <b>${n}의 약수 ${ds.join(', ')}</b>, 모두 ${ds.length}개.`;
+}
+$('#n2').oninput = d2;
+
+/* ---------- 2-3 ---------- */
+let ca = 1, cb = 1, run3 = null;
+function d3(anim) {
+  const a = +$('#a3').value, b = +$('#b3').value, v = $('#v3'); v.innerHTML = ''; $('#oa3').value = a; $('#ob3').value = b;
+  const L = lcm(a, b), ea = ca * a, eb = cb * b, tot = Math.max(ea, eb, Math.min(L, 60)), u = W / tot, h = 56;
+  T(v, X0 - 14, 92, a, { 'text-anchor': 'end', 'font-size': 26 }); T(v, X0 - 14, 162, b, { 'text-anchor': 'end', 'font-size': 26 });
+  for (let i = 0; i < ca; i++) rod(v, X0 + i * a * u, 56, a, u, h, { cls: anim == 'a' && i == ca - 1 ? 'drop' : '' });
+  for (let i = 0; i < cb; i++) rod(v, X0 + i * b * u, 126, b, u, h, { cls: anim == 'b' && i == cb - 1 ? 'drop' : '' });
+  const hit = [];
+  for (let m = L; m <= Math.min(ea, eb); m += L) { hit.push(m); S('line', { x1: X0 + m * u, y1: 36, x2: X0 + m * u, y2: 196, stroke: '#ef6b3b', 'stroke-width': 5, class: m == L ? 'flash' : '' }, v); }
+  if (hit.length) T(v, X0 + L * u, 30, '처음 만남', { 'font-size': 22, fill: '#ef6b3b' });
+  S('line', { x1: X0, y1: 214, x2: X0 + tot * u, y2: 214, stroke: '#7a6450', 'stroke-width': 2 }, v);
+  const st = tot > 40 ? 10 : tot > 20 ? 4 : 2;
+  for (let i = 0; i <= tot; i++) { const big = i % st == 0; S('line', { x1: X0 + i * u, y1: 214, x2: X0 + i * u, y2: 214 + (big ? 12 : 5), stroke: '#7a6450', 'stroke-width': 2 }, v); if (big) T(v, X0 + i * u, 250, i, { 'font-size': 20, fill: '#7a6450' }); }
+  $('#c3').innerHTML = hit.map(m => `<span class="y">${m}</span>`).join('') || '<span>?</span>';
+  $('#m3').innerHTML = ea == eb ? `두 기차가 <b>${ea}</b>에서 나란히 끝났어요. ${J(ea, '은는')} ${a}의 배수이면서 ${b}의 배수, 곧 <b>공배수</b>입니다.${ea == L ? ` 처음 만난 곳이니 <span class="ok">최소공배수 ${L}</span>.` : ` ${J(ea, '은는')} 최소공배수 ${L}의 ${ea / L}배예요.`}`
+    : `위 기차 ${ea}, 아래 기차 ${eb}. 짧은 쪽에 막대를 하나 더 이어 보세요.`;
+}
+function step3() { const a = +$('#a3').value, b = +$('#b3').value; let w; if (ca * a <= cb * b) { ca++; w = 'a'; } else { cb++; w = 'b'; } if (ca * a == cb * b && ca * a > 0 && false) {} if (Math.max(ca * a, cb * b) > lcm(a, b) * 3) { ca = 1; cb = 1; } d3(w); }
+$('#g3').onclick = () => { clearInterval(run3); const a = +$('#a3').value, b = +$('#b3').value; if (ca * a == cb * b) { ca++; d3('a'); } else step3(); };
+$('#f3').onclick = () => { clearInterval(run3); const a = +$('#a3').value, b = +$('#b3').value; if (ca * a == cb * b) ca++; run3 = setInterval(() => { if (ca * a == cb * b) return clearInterval(run3); step3(); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 80 : 450); };
+$('#r3').onclick = () => { clearInterval(run3); ca = 1; cb = 1; d3(); };
+$('#a3').oninput = $('#b3').oninput = () => { clearInterval(run3); ca = 1; cb = 1; d3(); };
+
+/* ---------- 2-4 ---------- */
+let k4 = 0, f4 = new Set();
+function d4() {
+  const a = +$('#a4').value, b = +$('#b4').value, v = $('#v4'); v.innerHTML = ''; $('#oa4').value = a; $('#ob4').value = b;
+  const k = k4, A = k ? Math.ceil(a / k) : 0, B = k ? Math.ceil(b / k) : 0, tot = Math.max(a, b, A * k, B * k), u = W / tot, h = 56;
+  [[a, 50, A], [b, 140, B]].forEach(([n, y, c]) => {
+    T(v, X0 - 14, y + 38, n, { 'text-anchor': 'end', 'font-size': 26 });
+    S('rect', { x: X0, y, width: n * u, height: h, rx: 8, fill: '#f3e9d6', stroke: '#b98a5a', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, v);
+    for (let i = 0; i < c; i++) rod(v, X0 + i * k * u, y, k, u, h, { ghost: (i + 1) * k > n, cls: 'drop', delay: i * .06 });
+    if (k && n % k) S('line', { x1: X0 + n * u, y1: y - 10, x2: X0 + n * u, y2: y + h + 10, stroke: '#e0412b', 'stroke-width': 4 }, v);
+  });
+  const oa = k && a % k == 0, ob = k && b % k == 0;
+  if (k) T(v, 500, 260, oa && ob ? `${a} = ${k} × ${a / k},  ${b} = ${k} × ${b / k}` : `${oa ? '위만' : ob ? '아래만' : '둘 다 안'} 꼭 맞아요`, { 'font-size': 30, fill: oa && ob ? '#2f9e6e' : '#e0412b' });
+  pal($('#p4'), Array.from({ length: Math.min(a, b) }, (_, i) => i + 1), k4, kk => { k4 = kk; if (a % kk == 0 && b % kk == 0) f4.add(kk); d4(); });
+  const g = gcd(a, b), cd = divs(g);
+  $('#c4').innerHTML = cd.map(d => `<span class="${f4.has(d) ? 'y' : ''}">${f4.has(d) ? d : '?'}</span>`).join('');
+  let m = !k ? '막대를 골라 두 길이를 모두 채워 보세요.' : oa && ob ? `<span class="ok">${k} 막대는 두 길이를 모두 채워요.</span> <b>${J(k, '은는')} ${J(a, '과와')} ${b}의 공약수</b>.` :
+    `<span class="ng">${k} 막대는 ${oa ? `${J(b, '을를')} 채우지 못해요` : ob ? `${J(a, '을를')} 채우지 못해요` : '두 길이 모두 꼭 맞지 않아요'}.</span>`;
+  if (cd.every(d => f4.has(d))) m += `<br>공약수를 모두 찾았어요. 가장 긴 막대 <b>${g}</b>가 최대공약수예요.`.replace(`${g}</b>가`, `${J(g, '이가')}</b>`);
+  $('#m4').innerHTML = m;
+}
+$('#a4').oninput = $('#b4').oninput = () => { k4 = 0; f4 = new Set(); d4(); };
+
+/* ---------- 2-5 ---------- */
+function d5() {
+  const a = +$('#a5').value, b = +$('#b5').value, v = $('#v5'); v.innerHTML = ''; $('#oa5').value = a; $('#ob5').value = b;
+  const s = 62, x0 = 190, y0 = 20, L = lcm(a, b), com = [];
+  for (let i = 1; i <= 100; i++) {
+    const x = x0 + ((i - 1) % 10) * s, y = y0 + Math.floor((i - 1) / 10) * s, A = i % a == 0, B = i % b == 0;
+    S('rect', { x, y, width: s, height: s, fill: A && B ? '#ffe08a' : '#fffdf7', stroke: '#d6bf9a', 'stroke-width': 1.5 }, v);
+    if (B) S('rect', { x: x + 6, y: y + 6, width: s - 12, height: s - 12, rx: 4, fill: 'none', stroke: '#3d8fe0', 'stroke-width': 4 }, v);
+    if (A) S('circle', { cx: x + s / 2, cy: y + s / 2, r: s * .32, fill: 'none', stroke: '#ef6b3b', 'stroke-width': 4 }, v);
+    T(v, x + s / 2, y + s / 2 + 8, i, { 'font-size': 21, fill: A || B ? '#3a2a1c' : '#a08a70' });
+    if (A && B) { com.push(i); if (i == L) { const g = S('g', { class: 'pop' }, v); S('rect', { x: x - 2, y: y - 2, width: s + 4, height: s + 4, fill: 'none', stroke: '#3a2a1c', 'stroke-width': 4 }, g); } }
+  }
+  $('#m5').innerHTML = com.length ? `100까지 공배수는 <b>${com.join(', ')}</b>. 가장 작은 <b>${L}</b>이(가) 최소공배수이고, 공배수는 ${L}칸마다 돌아와요.`.replace(`<b>${L}</b>이(가)`, `<b>${L}</b>${J(L, '이가').slice(String(L).length)}`) : `100까지는 공배수가 없어요. 최소공배수는 ${L}입니다.`;
+}
+$('#a5').oninput = $('#b5').oninput = d5;
+
+/* ---------- 2-6 ---------- */
+let mode6 = 'A', s6 = 0;
+function d6() {
+  const w = +$('#w6').value, h = +$('#h6').value, v = $('#v6'); v.innerHTML = ''; $('#ow6').value = w; $('#oh6').value = h;
+  $('#mA6').setAttribute('aria-pressed', mode6 == 'A'); $('#mB6').setAttribute('aria-pressed', mode6 == 'B'); $('#tilebox').hidden = mode6 != 'A';
+  if (mode6 == 'A') {
+    const s = s6, u = Math.min(860 / w, 440 / h), x0 = (1000 - w * u) / 2, y0 = 70;
+    T(v, 500, 46, `가로 ${w}, 세로 ${h}인 판`, { 'font-size': 28 });
+    S('rect', { x: x0, y: y0, width: w * u, height: h * u, fill: '#f3e9d6', stroke: '#8a6038', 'stroke-width': 3 }, v);
+    for (let i = 1; i < w; i++) S('line', { x1: x0 + i * u, y1: y0, x2: x0 + i * u, y2: y0 + h * u, stroke: '#e3d2b4', 'stroke-width': 1.5 }, v);
+    for (let j = 1; j < h; j++) S('line', { x1: x0, y1: y0 + j * u, x2: x0 + w * u, y2: y0 + j * u, stroke: '#e3d2b4', 'stroke-width': 1.5 }, v);
+    if (s) { const fit = w % s == 0 && h % s == 0; let n = 0;
+      for (let j = 0; j * s < h; j++) for (let i = 0; i * s < w; i++) { const over = (i + 1) * s > w || (j + 1) * s > h; const g = S('g', { class: 'pop' }, v); g.style.animationDelay = (n++) * .03 + 's';
+        S('rect', { x: x0 + i * s * u + 3, y: y0 + j * s * u + 3, width: s * u - 6, height: s * u - 6, rx: 6, fill: over ? '#e0412b' : '#3d8fe0', opacity: over ? .25 : .85, stroke: over ? '#e0412b' : '#1f5fa8', 'stroke-width': 2 }, g); }
+      $('#m6').innerHTML = fit ? `<span class="ok">한 변 ${s} 타일 ${(w / s) * (h / s)}장으로 꼭 맞게 덮여요.</span> ${J(s, '은는')} ${J(w, '과와')} ${h}의 공약수.${s == gcd(w, h) ? ` 가장 큰 타일이니 <b>최대공약수 ${gcd(w, h)}</b>.` : ''}` : `<span class="ng">한 변 ${s} 타일은 판 밖으로 삐져나와요.</span>`;
+    } else $('#m6').innerHTML = '타일 크기를 골라 판을 남김없이 덮어 보세요.';
+    pal($('#p6'), Array.from({ length: Math.min(w, h) }, (_, i) => i + 1), s6, k => { s6 = k; d6(); });
+  } else {
+    const L = lcm(w, h), u = Math.min(460 / L, 60), x0 = (1000 - L * u) / 2, y0 = 70; let n = 0;
+    T(v, 500, 46, `가로 ${w}, 세로 ${h}인 판을 붙여 만든 정사각형`, { 'font-size': 28 });
+    for (let j = 0; j < L / h; j++) for (let i = 0; i < L / w; i++) { const g = S('g', { class: 'pop' }, v); g.style.animationDelay = (n++) * .025 + 's';
+      S('rect', { x: x0 + i * w * u + 1.5, y: y0 + j * h * u + 1.5, width: w * u - 3, height: h * u - 3, rx: 3, fill: (i + j) % 2 ? '#ffc94a' : '#ef6b3b', opacity: .85, stroke: '#8a6038', 'stroke-width': 1.5 }, g); }
+    $('#m6').innerHTML = `판 ${n}장을 붙이면 한 변 <b>${L}</b>인 정사각형이 처음 생겨요. ${J(L, '은는')} ${J(w, '과와')} ${h}의 <b>최소공배수</b>입니다.`;
+  }
+}
+$('#mA6').onclick = () => { mode6 = 'A'; d6(); }; $('#mB6').onclick = () => { mode6 = 'B'; d6(); };
+$('#w6').oninput = $('#h6').oninput = () => { s6 = 0; d6(); };
+
+router({ 's2-1': () => d1(false), 's2-2': d2, 's2-3': () => d3(), 's2-4': d4, 's2-5': d5, 's2-6': d6 });
+}
+</script>
+</body></html>

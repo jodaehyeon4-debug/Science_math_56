@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>깊이 보는 교구실</title>
+<meta name="claude:search" content="초등 5학년 1학기 수학 단원별 교구 시뮬레이션 모음. 수 막대, 바둑돌, 분수 막대, 지오보드, 소수 모눈판 같은 교구를 화면에서 직접 만져 보며 약수와 배수, 분수, 넓이, 소수의 곱셈을 익힌다. 크림빛 종이와 나무 테두리의 그림책 느낌 카드 목록.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:8px}
+.u{display:flex;flex-direction:column;gap:6px;text-decoration:none;border:2px solid var(--line);border-radius:22px;background:var(--card);padding:18px 18px 16px;transition:transform .25s,box-shadow .25s}
+a.u:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 30px #6b4a2a22}
+.u .no{font-family:Jua,sans-serif;font-size:16px;color:#fff;background:var(--c);align-self:flex-start;padding:2px 12px;border-radius:999px}
+.u h3{font-size:26px;margin:4px 0 0}
+.u p{margin:0;color:var(--mut);font-size:15px}
+.u .tools{font-weight:700;font-size:15px;color:var(--ink)}
+.u.soon{opacity:.6}
+.u svg{width:100%;height:auto;margin:6px 0 2px}
+</style>
+</head><body>
+<header class="top" style="background:#3a2a1c"><div class="wrap">
+<p class="crumb"><a href="https://jodaehyeon4-debug.github.io/Science_math_56/">성취기준 웹앱</a> · 깊이 보는 초등수학 5학년</p>
+<h1>깊이 보는 교구실</h1>
+<p>책에 그려 둔 교구를 화면에서 직접 만져 봅니다. 막대를 늘어놓고, 바둑돌을 줄 세우고, 타일을 깔면 약속이 왜 그렇게 정해졌는지 보입니다.</p>
+</div></header>
+<main class="wrap"><div class="units" id="units"></div></main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 1학기 교구 시뮬레이션. 시뮬레이션 번호(2-1 등)는 책 '교구로 보기' 그림과 이어집니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const U = [
+  [1, '자연수의 혼합 계산', '연결 큐브 · 막대 모형', '#3c8ddb', ''],
+  [2, '약수와 배수', '수 막대 · 바둑돌 · 배수 색칠판 · 정사각형 타일', '#2fa67a', 'u2.html'],
+  [3, '약분과 통분', '분수 막대(분수 벽) · 수직선', '#e8833a', ''],
+  [4, '분수의 덧셈과 뺄셈', '분수 막대 · 분수 원판', '#7b6bd6', ''],
+  [5, '다각형의 둘레와 넓이', '지오보드 · 1 cm² 타일 · 끈 고리', '#d9577a', ''],
+  [6, '분수의 곱셈', '넓이 모델(종이 접기) · 바둑돌 묶음', '#2c9db0', ''],
+  [7, '소수의 곱셈', '100칸 소수 모눈판 · 자릿값판', '#c99a1e', '']];
+const card = ([n, t, tools, c, href]) => {
+  const tag = href ? 'a' : 'div', link = href ? ' href="' + href + '"' : '';
+  return '<' + tag + ' class="u' + (href ? '' : ' soon') + '"' + link + ' style="--c:' + c + '"><span class="no">' + n + '단원</span><h3>' + t +
+    '</h3><svg viewBox="0 0 300 40" aria-hidden="true"></svg><p class="tools">' + tools + '</p><p>' + (href ? '시뮬레이션 열기' : '준비 중') + '</p></' + tag + '>';
+};
+$('#units').innerHTML = U.map(card).join('');
+const K = [[2, 3, 5], [4, 6], [3, 3, 4], [2, 4, 4], [5, 5], [6, 4], [1, 2, 7]];
+$$('.u svg').forEach((v, i) => { let x = 0; K[i].forEach(k => { rod(v, x, 4, k, 30, 30); x += k * 30; }); });
+}
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+/* 깊이 보는 교구실 공용 스타일: 성취기준 웹앱(Science_math_56)과 같은 크림 종이 + 나무색, Jua 제목 + Gowun Dodum 본문 */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#17140f);--ink:light-dark(#3a2a1c,#f6ecdc);--mut:light-dark(#7a6450,#c4b29b);--line:light-dark(#ecdcc4,#3a3127);--card:light-dark(#ffffff,#221d17);--band:light-dark(#f7ecd9,#1d1913);--hot:#ef6b3b;--cold:#3d8fe0;--sun:#ffc94a;--ok:#2f9e6e;--ng:#e0412b;--u:#2fa67a;--paper:light-dark(#fffdf7,#1f1a14);--slot:light-dark(#f3e9d6,#2a241c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--u);color:#fff;padding:22px max(5vw,16px) 20px}
+header.top h1{font-size:clamp(30px,4.4vw,46px);margin:0 0 6px}
+header.top p{margin:0;max-width:62ch;opacity:.95}
+header.top .crumb{font-size:15px;margin:0 0 10px;opacity:.9}
+header.top .crumb a{color:#fff}
+nav.sims{display:flex;gap:8px;overflow-x:auto;padding:14px max(5vw,16px) 6px;background:var(--band);border-bottom:2px solid var(--line)}
+nav.sims a{flex:none;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-family:Jua,sans-serif;font-size:18px}
+nav.sims a b{font-family:"Gowun Dodum",sans-serif;font-weight:700;font-size:14px;color:var(--mut)}
+nav.sims a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.sims a[aria-current=true] b{color:var(--sun)}
+main{padding:18px max(5vw,16px) 48px}
+section.sim{display:none}section.sim.on{display:block}
+.sim h2{font-size:clamp(26px,3.4vw,36px);margin:4px 0 4px}
+.sim .book{color:var(--mut);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--paper);border:3px solid #b98a5a;border-radius:18px;box-shadow:0 6px 0 #8a6038, 0 14px 28px #6b4a2a26;padding:10px}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.stage svg text{font-family:Jua,"Noto Sans KR",sans-serif}
+.pn{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.pn h4{margin:0 0 8px;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.row>b{min-width:5.5em;font-weight:700}
+.pn input[type=range]{flex:1;min-width:140px;accent-color:var(--hot);height:44px}
+.pn output{font-family:Jua,sans-serif;font-size:20px;min-width:3.2em;text-align:right;white-space:nowrap}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.btn.go{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn[aria-pressed=true]{background:var(--cold);border-color:var(--cold);color:#fff}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pal button{height:44px;min-width:44px;border-radius:7px;border:2px solid #0003;font-family:Jua,sans-serif;font-size:18px;padding:0 6px;box-shadow:inset 0 5px 0 #ffffff40}
+.pal button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.msg{font-size:19px;line-height:1.55;margin:12px 0 0;min-height:3.1em}
+.msg b{color:var(--hot)}
+.msg .ok{color:var(--ok)}.msg .ng{color:var(--ng)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chips span{font-family:Jua,sans-serif;font-size:18px;min-width:40px;text-align:center;padding:3px 10px;border-radius:10px;border:2px dashed var(--line);color:var(--mut)}
+.chips span.y{border-style:solid;border-color:var(--ok);background:var(--ok);color:#fff}
+.note{font-size:15px;color:var(--mut);margin:8px 0 0}
+.qs{margin:18px 0 0;padding:14px 16px 14px 38px;background:var(--band);border-radius:14px}
+.qs li{margin:4px 0}
+.qs::before{content:"생각해 볼 질문";display:block;margin-left:-22px;font-family:Jua,sans-serif;font-size:19px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 14px;border-radius:12px;background:var(--band);text-decoration:none;font-weight:700}
+footer{padding:20px max(5vw,16px) 36px;color:var(--mut);font-size:14px;border-top:2px solid var(--line)}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.drop{animation:drop .42s cubic-bezier(.25,1.4,.5,1) both}@keyframes drop{from{opacity:0;transform:translateY(-40px)}}
+.flash{animation:fl 1s ease-in-out 2}@keyframes fl{50%{opacity:.25}}
+svg .pop,svg .drop,svg .flash{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
