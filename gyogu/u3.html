@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교구실 3단원 약분과 통분</title>
+<meta name="claude:search" content="초등 5학년 약분과 통분을 분수 막대(분수 벽)로 직접 만져 보는 교구 시뮬레이션. 분수 벽에서 크기가 같은 분수를 찾고, 조각을 묶어 약분하고, 두 분수를 같은 조각으로 다시 나누어 통분하고, 분수와 소수를 한 수직선에 놓는다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+</head><body style="--u:#e8833a">
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 1학기</p>
+<h1>3단원 약분과 통분</h1>
+<p>분수 막대를 늘어놓고, 묶고, 다시 쪼개며 크기가 같은 분수, 약분, 통분을 눈으로 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#s3-1"><b>3-1</b>분수 벽</a>
+<a href="#s3-2"><b>3-2</b>묶고 쪼개기</a>
+<a href="#s3-3"><b>3-3</b>통분하기</a>
+<a href="#s3-4"><b>3-4</b>분수와 소수</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="s3-1">
+<h2>분수 벽에서 크기가 같은 분수 찾기</h2>
+<p class="book">책 3단원 개념 1 크기가 같은 분수 · 개념 6 크기 비교</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 520" role="img" aria-label="분수 벽"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<p class="note">벽돌을 누르면 그 줄의 왼쪽부터 그 벽돌까지 색칠됩니다. 세로 점선과 딱 맞게 끝나는 줄을 찾아보세요.</p>
+<div class="row"><button class="btn" id="r1">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{1/2}}과 크기가 같은 분수를 벽에서 모두 찾아보세요.</li><li>{{1/3}}과 같은 분수가 없는 줄은 어느 줄인가요? 왜 그럴까요?</li><li>{{3/4}}과 {{5/6}} 가운데 어느 쪽이 더 긴가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-06">성취기준 웹앱 [6수01-06]로 가기</a>
+</section>
+
+<section class="sim" id="s3-2">
+<h2>조각을 묶고 쪼개기</h2>
+<p class="book">책 3단원 개념 2 크기가 같은 분수 만들기 · 개념 3·4 약분과 기약분수</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 300" role="img" aria-label="분수 막대 묶기"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>분모</b><input type="range" id="d2" min="2" max="24" value="12"><output id="od2">12</output></div>
+<div class="row"><b>분자</b><input type="range" id="n2" min="1" max="11" value="8"><output id="on2">8</output></div>
+<p class="note">몇 조각씩 묶을까요? (분모와 분자를 함께 나누는 수)</p>
+<div class="row" id="g2"></div>
+<div class="row"><button class="btn" id="x2">한 조각을 2개로 쪼개기</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{8/12}}에서 묶을 수 있는 수는 무엇무엇인가요?</li><li>가장 크게 묶었을 때 나온 분수가 기약분수인가요?</li><li>쪼개기를 하면 분모와 분자가 어떻게 바뀌나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-06">성취기준 웹앱 [6수01-06]로 가기</a>
+</section>
+
+<section class="sim" id="s3-3">
+<h2>두 분수를 같은 조각으로 다시 나누기</h2>
+<p class="book">책 3단원 개념 5 통분 · 개념 6 분모가 다른 분수의 크기 비교</p>
+<div class="grid">
+<div class="stage"><svg id="v3" viewBox="0 0 1000 270" role="img" aria-label="통분"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가 분자</b><input type="range" id="a3" min="1" max="11" value="3"><output id="o3a">3</output></div>
+<div class="row"><b>가 분모</b><input type="range" id="b3" min="2" max="12" value="4"><output id="o3b">4</output></div>
+<div class="row"><b>나 분자</b><input type="range" id="c3" min="1" max="11" value="5"><output id="o3c">5</output></div>
+<div class="row"><b>나 분모</b><input type="range" id="d3" min="2" max="12" value="6"><output id="o3d">6</output></div>
+<div class="row"><button class="btn go" id="l3">최소공배수 조각으로</button><button class="btn" id="p3">두 분모의 곱 조각으로</button><button class="btn" id="r3">처음대로</button></div>
+<p class="msg" id="m3" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{3/4}}과 {{5/6}}을 같은 조각으로 나누면 한 조각은 얼마인가요?</li><li>최소공배수 조각과 곱 조각, 어느 쪽이 세기 쉬운가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-07">성취기준 웹앱 [6수01-07]로 가기</a>
+</section>
+
+<section class="sim" id="s3-4">
+<h2>분수와 소수를 한 수직선에</h2>
+<p class="book">책 3단원 개념 7 분수와 소수의 관계 · 개념 8 크기 비교 · 개념 9 끝나지 않는 소수</p>
+<div class="grid">
+<div class="stage"><svg id="v4" viewBox="0 0 1000 300" role="img" aria-label="분수와 소수 수직선"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>분모</b><input type="range" id="d4" min="2" max="25" value="5"><output id="od4">5</output></div>
+<div class="row"><b>분자</b><input type="range" id="n4" min="1" max="4" value="3"><output id="on4">3</output></div>
+<p class="msg" id="m4" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>분모가 2, 4, 5, 8, 10, 20, 25일 때와 3, 6, 7일 때 소수가 어떻게 다른가요?</li><li>{{3/8}}과 0.4 가운데 어느 쪽이 더 오른쪽에 있나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-12">성취기준 웹앱 [6수01-12]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실. 분수 막대 색은 분모마다 정해 두었습니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const X0 = 90, W = 820;
+/* 질문 속 {{a/b}} 를 위첨자 꼴 분수로 */
+$$('.qs li').forEach(li => li.innerHTML = li.textContent.replace(/\{\{(\d+)\/(\d+)\}\}/g, '<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 2px"><span>$1</span><span style="border-top:1.5px solid;padding:0 2px">$2</span></span>'));
+const F = (n, d) => `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em;margin:0 2px"><span>${n}</span><span style="border-top:2px solid;padding:0 3px">${d}</span></span>`;
+
+/* ---------- 3-1 분수 벽 ---------- */
+const DS = [1, 2, 3, 4, 5, 6, 8, 10, 12]; let pick = null;
+function d1() {
+  const v = $('#v1'); v.innerHTML = ''; const h = 46, gap = 6;
+  DS.forEach((d, r) => {
+    const y = 20 + r * (h + gap);
+    T(v, X0 - 20, y + h / 2 + 8, d == 1 ? '1' : `1/${d}`, { 'text-anchor': 'end', 'font-size': 20, fill: '#7a6450' });
+    for (let i = 0; i < d; i++) {
+      const on = pick && pick[0] == d && i < pick[1];
+      const g = ftile(v, X0 + W * i / d, y, d, W, h, { ghost: pick && !on, size: 18 });
+      g.style.cursor = 'pointer'; g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `${i + 1}/${d}`);
+      const go = () => { pick = [d, i + 1]; d1(); }; g.onclick = go; g.onkeydown = e => { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); go(); } };
+    }
+  });
+  if (pick) {
+    const [d, n] = pick, x = X0 + W * n / d, eq = [];
+    S('line', { x1: x, y1: 8, x2: x, y2: 20 + DS.length * (h + gap), stroke: '#e0412b', 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v);
+    DS.forEach((dd, r) => { if ((n * dd) % d == 0) { eq.push([n * dd / d, dd]); const y = 20 + r * (h + gap); S('rect', { x: X0 - 4, y: y - 3, width: W * (n / d) + 8, height: h + 6, rx: 6, fill: 'none', stroke: '#2f9e6e', 'stroke-width': 3 }, v); } });
+    const [sn, sd] = simplify(n, d);
+    $('#m1').innerHTML = `점선까지 딱 맞는 줄: ${eq.map(([a, b]) => b == 1 ? '1' : F(a, b)).join(' = ')}<br>모두 크기가 같은 분수예요.${sd != d ? ` 가장 간단한 꼴은 ${F(sn, sd)}.` : ''}`;
+  } else $('#m1').textContent = '벽돌을 하나 눌러 보세요.';
+}
+$('#r1').onclick = () => { pick = null; d1(); };
+
+/* ---------- 3-2 묶고 쪼개기 ---------- */
+let d2v = 12, n2v = 8, grp = 1;
+function d2() {
+  $('#n2').max = d2v - 1; if (n2v >= d2v) n2v = d2v - 1; $('#n2').value = n2v; $('#od2').value = d2v; $('#on2').value = n2v;
+  const v = $('#v2'); v.innerHTML = ''; const h = 70, y = 60;
+  T(v, 500, 34, '전체 1', { 'font-size': 22, fill: '#7a6450' });
+  for (let i = 0; i < d2v; i++) ftile(v, X0 + W * i / d2v, y, d2v, W, h, { ghost: i >= n2v, label: d2v <= 16 ? undefined : false, size: 18 });
+  if (grp > 1) { const D = d2v / grp; for (let i = 0; i < D; i++) S('rect', { x: X0 + W * i / D + 2, y: y - 6, width: W / D - 4, height: h + 12, rx: 8, fill: 'none', stroke: i < n2v / grp ? '#3a2a1c' : '#b9a68c', 'stroke-width': 4, class: 'pop' }, v);
+    for (let i = 0; i < D; i++) ftile(v, X0 + W * i / D, y + h + 40, D, W, h, { ghost: i >= n2v / grp, size: 20, cls: 'drop', delay: i * .04 }); }
+  const cds = divs(gcd(n2v, d2v)).filter(k => k > 1);
+  $('#g2').innerHTML = cds.length ? cds.map(k => `<button class="btn" aria-pressed="${k == grp}" data-k="${k}">${k}개씩</button>`).join('') : '<span class="note">1 말고는 함께 나눌 수 있는 수가 없어요.</span>';
+  $$('#g2 button').forEach(b => b.onclick = () => { grp = +b.dataset.k; d2(); });
+  if (grp > 1) { const [a, b] = [n2v / grp, d2v / grp]; $('#m2').innerHTML = `${grp}조각씩 묶으면 ${F(n2v, d2v)} = <b>${F(a, b)}</b>. 분모와 분자를 ${grp}로 나눈 것과 같아요.${gcd(a, b) == 1 ? ' <span class="ok">더 묶을 수 없으니 기약분수!</span>' : ''}`; }
+  else $('#m2').innerHTML = cds.length ? `${F(n2v, d2v)}의 조각을 몇 개씩 묶어 볼까요?` : `${F(n2v, d2v)}는 이미 기약분수예요.`;
+}
+$('#d2').oninput = e => { d2v = +e.target.value; grp = 1; d2(); };
+$('#n2').oninput = e => { n2v = +e.target.value; grp = 1; d2(); };
+$('#x2').onclick = () => { if (d2v * 2 > 24) { $('#m2').textContent = '분모가 24보다 커져서 여기서는 멈춰요.'; return; } const a = n2v * 2, b = d2v * 2, o = [n2v, d2v]; d2v = b; n2v = a; grp = 1; $('#d2').value = b; d2(); $('#m2').innerHTML = `한 조각을 2개로 쪼개면 ${F(o[0], o[1])} = <b>${F(a, b)}</b>. 조각 수도, 전체 조각 수도 2배.`; };
+
+/* ---------- 3-3 통분 ---------- */
+let cut = 0;
+function d3() {
+  const a = +$('#a3').value, b = +$('#b3').value, c = +$('#c3').value, d = +$('#d3').value;
+  if (a >= b) { $('#a3').value = b - 1; return d3(); } if (c >= d) { $('#c3').value = d - 1; return d3(); }
+  $('#o3a').value = a; $('#o3b').value = b; $('#o3c').value = c; $('#o3d').value = d;
+  const v = $('#v3'); v.innerHTML = ''; const h = 60, L = lcm(b, d), P = b * d, D = cut == 1 ? L : cut == 2 ? P : 0;
+  [[a, b, 40, '가'], [c, d, 160, '나']].forEach(([n, m, y, nm]) => {
+    T(v, X0 - 40, y + h / 2 + 9, nm, { 'font-size': 26, fill: '#7a6450' });
+    if (!D) for (let i = 0; i < m; i++) ftile(v, X0 + W * i / m, y, m, W, h, { ghost: i >= n, size: 20 });
+    else { const k = D / m, col = ftCol(m);
+      for (let i = 0; i < D; i++) ftile(v, X0 + W * i / D, y, D, W, h, { col, ghost: i >= n * k, label: D <= 24 ? String(i < n * k ? i + 1 : '') : false, size: 18, cls: 'pop', delay: i * .01 });
+      for (let i = 1; i < m; i++) S('line', { x1: X0 + W * i / m, y1: y - 6, x2: X0 + W * i / m, y2: y + h + 6, stroke: col[1], 'stroke-width': 4 }, v); }
+    S('line', { x1: X0 + W * n / m, y1: y - 10, x2: X0 + W * n / m, y2: y + h + 10, stroke: '#e0412b', 'stroke-width': 3 }, v);
+  });
+  if (D) { const A = a * D / b, C = c * D / d;
+    fracT(v, X0 + W + 50, 68, A, D, 22); fracT(v, X0 + W + 50, 188, C, D, 22);
+    $('#m3').innerHTML = `한 조각을 ${F(1, D)}로 맞추면 ${F(a, b)} = ${F(A, D)}, ${F(c, d)} = ${F(C, D)}. ${A == C ? '두 분수는 크기가 같아요.' : `조각 ${Math.max(A, C)}개인 <b>${A > C ? F(a, b) : F(c, d)}</b>${J(A > C ? a : c, '이가').slice(-1)} 더 커요.`} 수는 각 조각에 센 번호예요.${cut == 2 && L != P ? ` (최소공배수 ${L}로 맞추면 수가 더 작아요.)` : ''}`;
+  } else $('#m3').innerHTML = `조각 크기가 달라 바로 비교하기 어려워요. 두 막대를 같은 크기의 조각으로 다시 나눠 보세요.`;
+}
+['a3', 'b3', 'c3', 'd3'].forEach(id => $('#' + id).oninput = () => { cut = 0; d3(); });
+$('#l3').onclick = () => { cut = 1; d3(); }; $('#p3').onclick = () => { cut = 2; d3(); }; $('#r3').onclick = () => { cut = 0; d3(); };
+
+/* ---------- 3-4 분수와 소수 ---------- */
+function d4() {
+  const d = +$('#d4').value; $('#n4').max = d - 1; let n = Math.min(+$('#n4').value, d - 1); $('#n4').value = n; $('#od4').value = d; $('#on4').value = n;
+  const v = $('#v4'); v.innerHTML = ''; const y = 150;
+  for (let i = 0; i < d; i++) ftile(v, X0 + W * i / d, 40, d, W, 52, { ghost: i >= n, label: d <= 12 ? undefined : false, size: 18 });
+  S('line', { x1: X0, y1: y, x2: X0 + W, y2: y, stroke: '#3a2a1c', 'stroke-width': 3 }, v);
+  for (let i = 0; i <= 100; i++) { const big = i % 10 == 0; if (i % (big ? 1 : 1) == 0) S('line', { x1: X0 + W * i / 100, y1: y - (big ? 14 : i % 5 == 0 ? 9 : 5), x2: X0 + W * i / 100, y2: y, stroke: '#7a6450', 'stroke-width': big ? 2.5 : 1 }, v); if (big) T(v, X0 + W * i / 100, y + 30, i == 0 ? '0' : i == 100 ? '1' : '0.' + i / 10, { 'font-size': 18, fill: '#7a6450' }); }
+  const x = X0 + W * n / d; S('line', { x1: x, y1: 92, x2: x, y2: y, stroke: '#e0412b', 'stroke-width': 3, 'stroke-dasharray': '6 4' }, v);
+  S('circle', { cx: x, cy: y, r: 9, fill: '#e0412b', class: 'pop' }, v);
+  const [sn, sd] = simplify(n, d); let t = sd; while (t % 2 == 0) t /= 2; while (t % 5 == 0) t /= 5;
+  const dec = (n / d).toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+  if (t == 1) { let ten = 10; while (ten % sd) ten *= 10; const top = sn * ten / sd;
+    T(v, x, y + 70, dec, { 'font-size': 30, fill: '#e0412b' });
+    $('#m4').innerHTML = `${F(n, d)} = ${F(top, ten)} = <b>${dec}</b>. 기약분수의 분모 ${sd}을(를) 10, 100, 1000이 되게 늘릴 수 있어요.`.replace(`${sd}을(를)`, J(sd, '을를'));
+  } else { const s = (n / d).toFixed(6); T(v, x, y + 70, s.slice(0, 6) + '…', { 'font-size': 30, fill: '#e0412b' });
+    $('#m4').innerHTML = `${F(n, d)} = ${(n / d).toFixed(6)}… <b>끝나지 않는 소수</b>예요. 기약분수 ${F(sn, sd)}의 분모 ${sd}에 어떤 자연수를 곱해도 10, 100, 1000…이 되지 않아요.`; }
+}
+$('#d4').oninput = $('#n4').oninput = d4;
+
+router({ 's3-1': d1, 's3-2': d2, 's3-3': d3, 's3-4': d4 });
+}
+</script>
+</body></html>

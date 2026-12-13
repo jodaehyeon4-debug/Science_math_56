@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교구실 6단원 분수의 곱셈</title>
+<meta name="claude:search" content="초등 5학년 분수의 곱셈을 분수 막대, 바둑돌, 종이 접기 넓이 모델로 해 보는 교구 시뮬레이션. 분수 막대를 여러 번 이어 붙여 분수×자연수를 보고, 바둑돌을 똑같이 나눠 자연수×분수를 보고, 정사각형 종이를 가로세로로 접어 색칠해 분수×분수의 넓이를 센다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+</head><body style="--u:#2c9db0">
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 1학기</p>
+<h1>6단원 분수의 곱셈</h1>
+<p>막대를 여러 번 이어 붙이고, 바둑돌을 똑같이 나누고, 종이를 접어 색칠하며 분수의 곱셈을 눈으로 봅니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#s6-1"><b>6-1</b>막대 여러 번</a>
+<a href="#s6-2"><b>6-2</b>바둑돌 나누기</a>
+<a href="#s6-3"><b>6-3</b>종이 접기 넓이</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="s6-1">
+<h2>분수 막대를 여러 번 이어 붙이기 (분수 × 자연수)</h2>
+<p class="book">책 6단원 개념 1 (진분수)×(자연수) · 개념 2 (대분수)×(자연수)</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 300" role="img" aria-label="분수 막대 곱셈"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>분자</b><input type="range" id="a1" min="1" max="7" value="2"><output id="oa1">2</output></div>
+<div class="row"><b>분모</b><input type="range" id="b1" min="2" max="8" value="3"><output id="ob1">3</output></div>
+<div class="row"><b>몇 번</b><input type="range" id="n1" min="1" max="6" value="4"><output id="on1">4</output></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{2/3}}×4에서 {{1/3}} 조각은 모두 몇 개인가요?</li><li>곱하는 수가 1보다 크면 곱은 처음 분수보다 커지나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
+</section>
+
+<section class="sim" id="s6-2">
+<h2>바둑돌을 똑같이 나누기 (자연수 × 분수)</h2>
+<p class="book">책 6단원 개념 3 (자연수)×(진분수) · 개념 4 (자연수)×(대분수)</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 380" role="img" aria-label="바둑돌 분수만큼"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>바둑돌</b><input type="range" id="t2" min="2" max="24" value="12"><output id="ot2">12</output></div>
+<div class="row"><b>분모(묶음 수)</b><input type="range" id="b2" min="2" max="8" value="4"><output id="ob2">4</output></div>
+<div class="row"><b>분자(가져갈 묶음)</b><input type="range" id="a2" min="1" max="7" value="3"><output id="oa2">3</output></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>12×{{3/4}}은 12를 몇 묶음으로 나눈 것 가운데 몇 묶음인가요?</li><li>똑같이 나눌 수 없는 수가 나오면 어떻게 되나요? 바둑돌을 13개로 바꿔 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
+</section>
+
+<section class="sim" id="s6-3">
+<h2>종이를 접어 색칠하기 (분수 × 분수)</h2>
+<p class="book">책 6단원 개념 5 (진분수)×(진분수) · 개념 6 단위분수의 곱셈 · 개념 8 세 분수의 곱셈</p>
+<div class="grid">
+<div class="stage"><svg id="v3" viewBox="0 0 1000 520" role="img" aria-label="넓이 모델"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>노랑 분자</b><input type="range" id="a3" min="1" max="7" value="2"><output id="oa3">2</output></div>
+<div class="row"><b>노랑 분모</b><input type="range" id="b3" min="2" max="8" value="3"><output id="ob3">3</output></div>
+<div class="row"><b>파랑 분자</b><input type="range" id="c3" min="1" max="7" value="3"><output id="oc3">3</output></div>
+<div class="row"><b>파랑 분모</b><input type="range" id="d3" min="2" max="8" value="4"><output id="od3">4</output></div>
+<div class="row"><button class="btn" id="s3a">① 세로로 접어 색칠</button><button class="btn" id="s3b">② 가로로 접어 색칠</button><button class="btn go" id="s3c">③ 겹친 곳 세기</button></div>
+<p class="msg" id="m3" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{2/3}}×{{3/4}}에서 전체는 몇 칸으로 나뉘었나요? 그 수는 두 분모와 어떤 관계인가요?</li><li>겹쳐 색칠된 칸 수는 두 분자와 어떤 관계인가요?</li><li>진분수끼리 곱하면 곱이 왜 두 수보다 작아질까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-09">성취기준 웹앱 [6수01-09]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실. 분수 막대 색은 분모마다 정해 두었습니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+qsFrac();
+const F = fracH, X0 = 60, HOT = '#e0412b';
+const fx = (id, lo, hi) => { const e = $('#' + id); e.min = lo; e.max = hi; if (+e.value > hi) e.value = hi; if (+e.value < lo) e.value = lo; $('#o' + id).value = e.value; return +e.value; };
+const mixedH = (n, d) => { const [a, b] = simplify(n, d), w = Math.floor(a / b), r = a % b; return w ? (r ? `${w}${F(r, b)}` : `${w}`) : F(r, b); };
+
+/* ---------- 6-1 ---------- */
+function d1() {
+  const b = fx('b1', 2, 8), a = fx('a1', 1, b - 1), n = fx('n1', 1, 6);
+  const v = $('#v1'); v.innerHTML = ''; const tot = a * n, maxW = Math.ceil(tot / b), U = Math.min(420, 880 / Math.max(maxW, 1)), y = 110, h = 60;
+  for (let k = 0; k <= maxW; k++) { S('line', { x1: X0 + k * U, y1: 40, x2: X0 + k * U, y2: 250, stroke: '#b9a68c', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, v); T(v, X0 + k * U, 280, k, { 'font-size': 22 }); }
+  S('line', { x1: X0, y1: 250, x2: X0 + maxW * U, y2: 250, stroke: '#3a2a1c', 'stroke-width': 3 }, v);
+  for (let r = 0; r < n; r++) { const x = X0 + U * a * r / b; for (let i = 0; i < a; i++) ftile(v, x + U * i / b, y, b, U, h, { size: 18, cls: 'drop', delay: r * .12 + i * .03, label: U / b > 22 ? undefined : false });
+    S('rect', { x: x + 1, y: y - 8, width: U * a / b - 2, height: h + 16, rx: 8, fill: 'none', stroke: '#1d706c', 'stroke-width': 3 }, v); T(v, x + U * a / b / 2, y - 18, `${r + 1}번째`, { 'font-size': 18, fill: '#1d706c' }); }
+  const ex = X0 + U * tot / b; S('line', { x1: ex, y1: 90, x2: ex, y2: 250, stroke: HOT, 'stroke-width': 3 }, v); S('circle', { cx: ex, cy: 250, r: 8, fill: HOT }, v);
+  $('#m1').innerHTML = `${F(a, b)} × ${n} ＝ ${F(1, b)} 조각 ${a}×${n}＝${tot}개 ＝ <b>${F(tot, b)}</b>${tot >= b || gcd(tot, b) > 1 ? ` ＝ <b>${mixedH(tot, b)}</b>` : ''}`;
+}
+['a1', 'b1', 'n1'].forEach(id => $('#' + id).oninput = d1);
+
+/* ---------- 6-2 ---------- */
+function d2() {
+  const t = fx('t2', 2, 24), b = fx('b2', 2, 8), a = fx('a2', 1, b - 1);
+  const v = $('#v2'); v.innerHTML = '';
+  if (t % b) { const cols = Math.min(t, 12); for (let i = 0; i < t; i++) { const x = 120 + (i % cols) * 64, y = 90 + Math.floor(i / cols) * 70; S('circle', { cx: x, cy: y + 3, r: 24, fill: '#0002' }, v); S('circle', { cx: x, cy: y, r: 24, fill: '#2a2a2a' }, v); S('circle', { cx: x - 8, cy: y - 8, r: 6, fill: '#fff', opacity: .25 }, v); }
+    $('#m2').innerHTML = `바둑돌 ${t}개는 ${b}묶음으로 똑같이 나눌 수 없어요. 그래도 ${t}×${F(a, b)}＝${F(t * a, b)}${(t * a) % b ? `＝<b>${mixedH(t * a, b)}</b>` : ''}처럼 계산할 수는 있어요. 바둑돌 수를 ${b}의 배수로 바꿔 보세요.`; return; }
+  const per = t / b, gw = Math.min(200, 900 / b), r = Math.min(20, gw / (2.6 * Math.ceil(Math.sqrt(per))));
+  for (let g = 0; g < b; g++) { const on = g < a, gx = 50 + g * gw, cols = Math.ceil(Math.sqrt(per)), rows = Math.ceil(per / cols), bw = gw - 14, bh = rows * r * 2.6 + 24;
+    S('rect', { x: gx, y: 60, width: bw, height: bh, rx: 16, fill: on ? '#c9ecef' : '#fff', stroke: on ? '#1d706c' : '#b9a68c', 'stroke-width': on ? 4 : 2, 'stroke-dasharray': on ? '' : '8 6', class: 'pop', style: `animation-delay:${g * .06}s` }, v);
+    for (let i = 0; i < per; i++) { const x = gx + bw / 2 + ((i % cols) - (cols - 1) / 2) * r * 2.6, y = 72 + r * 1.3 + Math.floor(i / cols) * r * 2.6; S('circle', { cx: x, cy: y + 2, r, fill: '#0002' }, v); S('circle', { cx: x, cy: y, r, fill: on ? '#2a2a2a' : '#8e8e8e' }, v); }
+    T(v, gx + bw / 2, 60 + bh + 32, on ? '가져감' : '', { 'font-size': 20, fill: '#1d706c' }); }
+  $('#m2').innerHTML = `${t}개를 ${b}묶음으로 똑같이 나누면 한 묶음에 ${per}개. 그중 ${a}묶음은 ${per}×${a}＝<b>${per * a}개</b>. 그래서 ${t} × ${F(a, b)} ＝ <b>${per * a}</b>`;
+}
+['t2', 'b2', 'a2'].forEach(id => $('#' + id).oninput = d2);
+
+/* ---------- 6-3 ---------- */
+let st3 = 3;
+function d3() {
+  const b = fx('b3', 2, 8), a = fx('a3', 1, b - 1), d = fx('d3', 2, 8), c = fx('c3', 1, d - 1);
+  const v = $('#v3'); v.innerHTML = ''; const X = 60, Y = 30, L = 400;
+  S('rect', { x: X, y: Y, width: L, height: L, fill: '#fffdf7', stroke: '#3a2a1c', 'stroke-width': 3 }, v);
+  if (st3 >= 1) { S('rect', { x: X, y: Y, width: L * a / b, height: L, fill: '#f1c93c', opacity: .55, class: 'pop' }, v); for (let i = 1; i < b; i++) S('line', { x1: X + L * i / b, y1: Y, x2: X + L * i / b, y2: Y + L, stroke: '#b8951c', 'stroke-width': 2, 'stroke-dasharray': '8 5' }, v); }
+  if (st3 >= 2) { S('rect', { x: X, y: Y + L - L * c / d, width: L, height: L * c / d, fill: '#2f6fc9', opacity: .35, class: 'pop' }, v); for (let j = 1; j < d; j++) S('line', { x1: X, y1: Y + L * j / d, x2: X + L, y2: Y + L * j / d, stroke: '#1f4c8c', 'stroke-width': 2, 'stroke-dasharray': '8 5' }, v); }
+  if (st3 >= 3) { S('rect', { x: X, y: Y + L - L * c / d, width: L * a / b, height: L * c / d, fill: 'none', stroke: HOT, 'stroke-width': 5, class: 'flash' }, v);
+    let k = 0; for (let i = 0; i < a; i++) for (let j = 0; j < c; j++) { k++; if (b * d <= 64) T(v, X + L * (i + .5) / b, Y + L - L * (j + .5) / d + 8, k, { 'font-size': Math.min(22, L / Math.max(b, d) * .4), fill: '#3a2a1c' }); } }
+  /* 치수선 */
+  if (st3 >= 1) { S('line', { x1: X, y1: Y + L + 24, x2: X + L * a / b, y2: Y + L + 24, stroke: '#b8951c', 'stroke-width': 3 }, v); fracT(v, X + L * a / b / 2, Y + L + 54, a, b, 20, '#8a6a10'); }
+  if (st3 >= 2) { S('line', { x1: X - 24, y1: Y + L, x2: X - 24, y2: Y + L - L * c / d, stroke: '#1f4c8c', 'stroke-width': 3 }, v); fracT(v, X - 44 + 0, Y + L - L * c / d / 2, c, d, 18, '#1f4c8c'); }
+  T(v, X + L + 30, Y + 30, '전체 1', { 'font-size': 22, 'text-anchor': 'start', fill: '#7a6450' });
+  if (st3 >= 3) { const P = a * c, Q = b * d; const g = S('g', {}, v); T(g, 720, 170, '겹친 칸', { 'font-size': 24, fill: HOT }); fracT(g, 720, 230, P, Q, 34, HOT); T(g, 720, 320, `분자 ${a}×${c}, 분모 ${b}×${d}`, { 'font-size': 20, fill: '#7a6450' }); }
+  const msgs = ['정사각형 종이가 1이에요. ①부터 차례로 눌러 보세요.', `세로로 ${b}번 나눠 ${a}칸을 칠하면 ${F(a, b)}예요.`, `그 위에 가로로 ${d}번 나눠 ${c}칸을 칠하면 ${F(c, d)}예요.`,
+    `전체가 ${b}×${d}＝${b * d}칸, 겹친 칸은 ${a}×${c}＝${a * c}칸. ${F(a, b)} × ${F(c, d)} ＝ <b>${F(a * c, b * d)}</b>${gcd(a * c, b * d) > 1 ? ` ＝ <b>${mixedH(a * c, b * d)}</b>` : ''}`];
+  $('#m3').innerHTML = msgs[st3];
+}
+['a3', 'b3', 'c3', 'd3'].forEach(id => $('#' + id).oninput = () => d3());
+$('#s3a').onclick = () => { st3 = 1; d3(); }; $('#s3b').onclick = () => { st3 = 2; d3(); }; $('#s3c').onclick = () => { st3 = 3; d3(); };
+
+router({ 's6-1': d1, 's6-2': d2, 's6-3': () => { st3 = 0; d3(); } });
+}
+</script>
+</body></html>

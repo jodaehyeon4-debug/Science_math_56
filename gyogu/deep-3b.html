@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 3-B 통분은 조각의 크기를 맞추는 일</title>
+<meta name="claude:search" content="초등 5학년 통분: 두 분수 막대를 같은 크기 조각으로 다시 잘라 공통분모가 두 분모의 공배수인 까닭을 확인하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#e8833a}.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-family:Jua,sans-serif}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 3단원 약분과 통분 · 끝까지 파기</p>
+<h1>통분은 조각의 크기를 맞추는 일</h1>
+<p>두 분수 막대를 같은 크기의 조각으로 다시 잘라 보면, 어떤 새 분모일 때 두 막대가 모두 꼭 맞는지 알 수 있습니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d3b-1"><b>3-1</b>두 막대 같은 조각으로 다시 자르기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d3b-1">
+<h2>두 막대 같은 조각으로 다시 자르기</h2>
+<p class="book">책 3단원 개념 05 · 끝까지 파기 3-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 290" role="img" aria-label="두 분수 막대와 새 조각 눈금"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row" id="pairs"></div>
+<div class="row"><b>새 분모</b><input type="range" id="N" min="2" max="36" value="6"><output id="oN">6</output></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>1/2, 1/3을 고르고 새 분모를 6으로 해 보세요. 두 막대가 모두 꼭 맞나요?</li><li>새 분모를 5, 7, 12로 바꿔 보세요. 두 막대가 모두 꼭 맞는 수는 어떤 수인가요?</li><li>꼭 맞은 새 분모를 모아 보세요. 가장 작은 수는 두 분모의 무엇인가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-07">성취기준 웹앱 [6수01-07]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+
+const FILL = '#f6b98a', BL = '#9db7d5', NV = '#1f3a5f', OR = '#e8833a';
+const frS = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function cellBar(par, x, y, w, h, parts, shaded, o = {}) {
+  const g = S('g', {}, par), cw = w / parts;
+  for (let i = 0; i < parts; i++) S('rect', { x: x + i * cw, y, width: cw, height: h, fill: i < shaded ? (o.fill || FILL) : '#fff', stroke: NV, 'stroke-width': 1.5 }, g);
+  if (o.thick) for (let i = 0; i <= parts; i += o.thick) S('line', { x1: x + i * cw, y1: y, x2: x + i * cw, y2: y + h, stroke: NV, 'stroke-width': 4 }, g);
+  if (o.sub) for (let i = 1; i < o.sub; i++) S('line', { x1: x + i * w / o.sub, y1: y - 6, x2: x + i * w / o.sub, y2: y + h + 6, stroke: o.subCol || '#8a94a3', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, g);
+  S('rect', { x, y, width: w, height: h, fill: 'none', stroke: NV, 'stroke-width': 3, rx: 2 }, g); return g;
+}
+
+const PAIRS = [[1, 2, 1, 3], [3, 4, 5, 6], [2, 3, 1, 4], [5, 6, 3, 8], [1, 4, 1, 6]];
+let st = { p: 0, N: 6, found: new Set() };
+const v1 = $('#v1');
+function draw1() {
+  const [a, b, c, d] = PAIRS[st.p], N = st.N; v1.innerHTML = ''; const X = 120, W = 760;
+  const ok1 = N % b == 0, ok2 = N % d == 0;
+  T(v1, 60, 82, `${a}/${b}`, { 'font-size': 26 }); cellBar(v1, X, 50, W, 56, b, a, { sub: N, subCol: ok1 ? OR : '#c8553d' });
+  T(v1, 60, 202, `${c}/${d}`, { 'font-size': 26 }); cellBar(v1, X, 170, W, 56, d, c, { fill: BL, sub: N, subCol: ok2 ? OR : '#c8553d' });
+  T(v1, X + W / 2, 270, `새 조각: 1/${N}`, { fill: '#7a6450', 'font-size': 22 });
+  let msg;
+  if (ok1 && ok2) { st.found.add(N); msg = `<span class="ok">두 막대 모두 꼭 맞습니다.</span> ${frS(a, b)} = ${frS(a * N / b, N)}, ${frS(c, d)} = ${frS(c * N / d, N)}<br>${J(N, '은는')} ${b}의 배수이면서 ${d}의 배수입니다.`; }
+  else msg = `<span class="ng">맞지 않습니다.</span> ${!ok1 ? `${J(N, '은는')} ${b}의 배수가 아니라 ${frS(a, b)}의 끝이 눈금 사이에 걸립니다. ` : ''}${!ok2 ? `${J(N, '은는')} ${d}의 배수가 아니라 ${frS(c, d)}의 끝이 눈금 사이에 걸립니다.` : ''}`;
+  msg += `<br>꼭 맞은 새 분모: ${[...st.found].sort((x, y) => x - y).join(', ') || '아직 없음'}`;
+  $('#m1').innerHTML = msg; $('#oN').textContent = N;
+}
+const pick = v => { st.p = +v; st.found = new Set(); sel($('#pairs'), PAIRS.map((q, i) => [i, `${q[0]}/${q[1]}, ${q[2]}/${q[3]}`]), st.p, pick); draw1(); };
+sel($('#pairs'), PAIRS.map((q, i) => [i, `${q[0]}/${q[1]}, ${q[2]}/${q[3]}`]), 0, pick);
+$('#N').oninput = () => { st.N = +$('#N').value; draw1(); };
+router({ 'd3b-1': () => draw1() });
+
+}
+</script>
+</body></html>

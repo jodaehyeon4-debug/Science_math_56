@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 5-B 평행사변형·삼각형 공식이 직사각형에서 나오는 까닭</title>
+<meta name="claude:search" content="초등 5학년 다각형의 넓이: 평행사변형을 높이를 따라 잘라 옮겨 직사각형으로 바꾸고, 똑같은 삼각형 두 개를 붙여 평행사변형을 만들어 넓이 공식의 까닭을 보는 시뮬레이션. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#d9577a}.mv{transition:transform .9s ease}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 5단원 다각형의 둘레와 넓이 · 끝까지 파기</p>
+<h1>평행사변형·삼각형 공식이 직사각형에서 나오는 까닭</h1>
+<p>잘라 옮기거나 똑같은 것을 붙이면 넓이를 모르는 도형이 직사각형으로 바뀝니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d5b-1"><b>5-1</b>잘라 옮기기</a>
+<a href="#d5b-2"><b>5-2</b>이러면 안 될까?</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d5b-1">
+<h2>잘라 옮기기</h2>
+<p class="book">책 5단원 개념 05 · 끝까지 파기 5-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 460" role="img" aria-label="평행사변형을 잘라 옮겨 직사각형으로 바꾸는 판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>밑변(cm)</b><input type="range" id="ba" min="2" max="9" value="6"><output id="ob">6</output></div>
+<div class="row"><b>높이(cm)</b><input type="range" id="ha" min="1" max="5" value="3"><output id="oh">3</output></div>
+<div class="row"><b>기울기</b><input type="range" id="sa" min="1" max="4" value="2"><output id="os">2</output></div>
+<div class="row"><button class="btn go" id="cut">잘라 옮기기</button><button class="btn" id="tri">삼각형 두 개</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>밑변 6, 높이 3으로 놓고 '잘라 옮기기'를 눌러 보세요. 어떤 직사각형이 되나요?</li><li>기울기만 바꿔 보세요. 넓이는 바뀌나요?</li><li>'삼각형 두 개'를 눌러 보세요. 삼각형의 넓이는 평행사변형의 몇 분의 몇인가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-14">성취기준 웹앱 [6수03-14]로 가기</a>
+</section>
+<section class="sim" id="d5b-2">
+<h2>이러면 안 될까?</h2>
+<p class="book">책 5단원 끝까지 파기 5-B ④ 이러면 안 될까?</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 420" role="img" aria-label="비스듬한 변을 그대로 두고 눕히는 평행사변형"></svg></div>
+<div class="pn">
+<h4>평행사변형을 눕혀 보세요</h4>
+<p class="note">밑변 4 cm, 비스듬한 변 5 cm는 그대로입니다.</p>
+<div class="row"><b>눕히기</b><input type="range" id="la" min="0" max="80" value="0"><output id="ol">0°</output></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>눕힐수록 높이는 어떻게 되나요?</li><li>'밑변 × 비스듬한 변'으로 구하면 왜 안 될까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-14">성취기준 웹앱 [6수03-14]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const TILE = '#f6b98a', NV = '#1f3a5f', OR = '#ef6b3b', RO = '#d9577a', PK = '#fbe7ed';
+const pts = a => a.map(p => p.join(',')).join(' ');
+let st = { b: 6, h: 3, s: 2, mode: 0 };
+const v1 = $('#v1');
+function gridBg(par, x0, y0, c, nx, ny) { for (let i = 0; i <= nx; i++) S('line', { x1: x0 + i * c, y1: y0, x2: x0 + i * c, y2: y0 + ny * c, stroke: '#eadfcd', 'stroke-width': 1 }, par);
+  for (let j = 0; j <= ny; j++) S('line', { x1: x0, y1: y0 + j * c, x2: x0 + nx * c, y2: y0 + j * c, stroke: '#eadfcd', 'stroke-width': 1 }, par); }
+function draw1() {
+  const { b, h, s, mode } = st; v1.innerHTML = '';
+  const c = Math.min(60, 900 / (b + s + (mode == 2 ? b : 0) + 1), 320 / h), x0 = 50, yb = 40 + h * c;
+  gridBg(v1, x0 - c * 0, 40, c, Math.floor(900 / c), h);
+  const A = [x0, yb], B = [x0 + b * c, yb], C = [x0 + (b + s) * c, yb - h * c], D = [x0 + s * c, yb - h * c];
+  if (mode == 2) {
+    S('polygon', { points: pts([A, B, D]), fill: TILE, stroke: NV, 'stroke-width': 3 }, v1);
+    const g = S('polygon', { points: pts([A, B, D]), fill: '#fff', 'fill-opacity': .6, stroke: NV, 'stroke-width': 3, 'stroke-dasharray': '10 6', class: 'mv' }, v1);
+    g.style.transformOrigin = `${(B[0] + D[0]) / 2}px ${(B[1] + D[1]) / 2}px`; requestAnimationFrame(() => requestAnimationFrame(() => g.style.transform = 'rotate(180deg)'));
+    $('#m1').innerHTML = `똑같은 삼각형 2개 → 밑변 ${b} cm, 높이 ${h} cm인 평행사변형 ${b} × ${h} = ${b * h} cm²<br><span class="ok">삼각형은 그 반: ${b} × ${h} ÷ 2 = ${b * h / 2} cm²</span>`;
+  } else {
+    const cutx = s <= b ? x0 + s * c : null;
+    if (cutx === null) { S('polygon', { points: pts([A, B, C, D]), fill: PK, stroke: NV, 'stroke-width': 3 }, v1);
+      $('#m1').innerHTML = '기울기가 밑변보다 크면 한 번에 자를 수 없습니다. 기울기를 줄여 보세요.'; }
+    else {
+      S('polygon', { points: pts([[cutx, yb], B, C, D]), fill: PK, stroke: NV, 'stroke-width': 3 }, v1);
+      const t = S('polygon', { points: pts([A, [cutx, yb], D]), fill: TILE, stroke: NV, 'stroke-width': 3, class: 'mv' }, v1);
+      S('line', { x1: cutx, y1: yb, x2: cutx, y2: yb - h * c, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v1);
+      if (mode == 1) requestAnimationFrame(() => requestAnimationFrame(() => t.style.transform = `translateX(${b * c}px)`));
+      $('#m1').innerHTML = mode == 1 ? `삼각형을 옮기면 가로 ${b} cm, 세로 ${h} cm인 직사각형<br><span class="ok">넓이 = ${b} × ${h} = ${b * h} cm² = (밑변) × (높이)</span>`
+        : `밑변 ${b} cm, 높이 ${h} cm인 평행사변형입니다. 주황 점선(높이)을 따라 잘라 옮겨 보세요.`;
+    }
+  }
+  T(v1, x0 + b * c / 2, yb + 40, `밑변 ${b} cm`, { fill: NV });
+  v1.setAttribute('viewBox', `0 0 1000 ${yb + 60}`);
+}
+function setv() { st.b = +$('#ba').value; st.h = +$('#ha').value; st.s = +$('#sa').value; ['b', 'h', 's'].forEach(k => $('#o' + k).textContent = st[k]); st.mode = 0; draw1(); }
+['#ba', '#ha', '#sa'].forEach(q => $(q).oninput = setv);
+$('#cut').onclick = () => { st.mode = 0; draw1(); setTimeout(() => { st.mode = 1; draw1(); }, 30); };
+$('#tri').onclick = () => { st.mode = 2; draw1(); };
+$('#reset').onclick = () => { st.mode = 0; draw1(); };
+
+const v2 = $('#v2');
+function draw2() {
+  const deg = +$('#la').value; $('#ol').textContent = deg + '°'; v2.innerHTML = '';
+  const c = 60, x0 = 120, yb = 360, a = deg * Math.PI / 180, off = 5 * Math.sin(a), h = 5 * Math.cos(a);
+  const P = [[x0, yb], [x0 + 4 * c, yb], [x0 + (4 + off) * c, yb - h * c], [x0 + off * c, yb - h * c]];
+  S('rect', { x: x0, y: yb - 5 * c, width: 4 * c, height: 5 * c, fill: 'none', stroke: '#c9b896', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, v2);
+  S('polygon', { points: pts(P), fill: PK, stroke: NV, 'stroke-width': 3 }, v2);
+  S('line', { x1: P[2][0], y1: P[2][1], x2: P[2][0], y2: yb, stroke: OR, 'stroke-width': 3, 'stroke-dasharray': '8 6' }, v2);
+  T(v2, P[2][0] + 12, (P[2][1] + yb) / 2 + 8, `높이 ${h.toFixed(1)} cm`, { fill: OR, 'text-anchor': 'start' });
+  T(v2, x0 + 2 * c, yb + 40, '밑변 4 cm', { fill: NV });
+  const X = 720; T(v2, X, 120, '밑변 × 높이', { fill: NV, 'text-anchor': 'start' }); T(v2, X, 156, `= ${(4 * h).toFixed(1)} cm²`, { fill: OR, 'text-anchor': 'start', 'font-size': 26 });
+  T(v2, X, 230, '밑변 × 비스듬한 변', { fill: NV, 'text-anchor': 'start' }); T(v2, X, 266, '= 20 cm²', { fill: '#e0412b', 'text-anchor': 'start', 'font-size': 26 });
+  $('#m2').innerHTML = deg == 0 ? '지금은 직사각형입니다. 두 방법의 답이 같습니다.'
+    : `눕힐수록 납작해져 넓이가 <b>${(4 * h).toFixed(1)} cm²</b>로 줄었습니다.<br><span class="ng">'밑변 × 비스듬한 변'은 여전히 20 cm²라서 맞지 않습니다.</span>`;
+}
+$('#la').oninput = draw2;
+router({ 'd5b-1': () => draw1(), 'd5b-2': () => draw2() });
+}
+</script>
+</body></html>

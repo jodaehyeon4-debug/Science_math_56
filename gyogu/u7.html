@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교구실 7단원 소수의 곱셈</title>
+<meta name="claude:search" content="초등 5학년 소수의 곱셈을 100칸 모눈판, 십진 블록, 자릿값판으로 해 보는 교구 시뮬레이션. 모눈판에 색칠해 소수×자연수와 소수×소수를 세고, 십진 블록을 여러 번 놓은 뒤 10개씩 바꿔 받아올림을 보고, 자릿값판에서 곱의 소수점이 어디로 가는지 확인한다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+</head><body style="--u:#c99a1e">
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 1학기</p>
+<h1>7단원 소수의 곱셈</h1>
+<p>100칸 모눈판에 색칠하고, 십진 블록을 바꾸고, 자릿값판에서 소수점을 옮기며 소수의 곱셈을 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#s7-1"><b>7-1</b>100칸 모눈판</a>
+<a href="#s7-2"><b>7-2</b>십진 블록 바꾸기</a>
+<a href="#s7-3"><b>7-3</b>소수점 자리</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="s7-1">
+<h2>100칸 모눈판에 색칠하기</h2>
+<p class="book">책 7단원 개념 1 (소수)×(자연수) · 개념 4 (소수)×(소수)</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 470" role="img" aria-label="100칸 모눈판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row" id="k1"></div>
+<div class="row"><b id="la1">가</b><input type="range" id="a1" min="1" max="9" value="3"><output id="oa1">0.3</output></div>
+<div class="row"><b id="lb1">나</b><input type="range" id="b1" min="1" max="9" value="4"><output id="ob1">4</output></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>0.3×4에서 칠한 칸은 모두 몇 칸인가요? 그것은 몇인가요?</li><li>0.3×0.4는 왜 0.12처럼 작아질까요? 모눈판에서 겹친 칸으로 설명해 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-13">성취기준 웹앱 [6수01-13]로 가기</a>
+</section>
+
+<section class="sim" id="s7-2">
+<h2>십진 블록을 놓고 10개씩 바꾸기</h2>
+<p class="book">책 7단원 개념 2 받아올림이 있는 (소수)×(자연수) · 개념 3 (자연수)×(소수)</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 420" role="img" aria-label="십진 블록"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<p class="note">판 1개 = 1, 막대 1개 = 0.1, 작은 큐브 1개 = 0.01</p>
+<div class="row"><b>일의 자리</b><input type="range" id="p2" min="0" max="3" value="1"><output id="op2">1</output></div>
+<div class="row"><b>소수 첫째</b><input type="range" id="q2" min="0" max="9" value="2"><output id="oq2">2</output></div>
+<div class="row"><b>소수 둘째</b><input type="range" id="r2" min="0" max="9" value="5"><output id="or2">5</output></div>
+<div class="row"><b>몇 번</b><input type="range" id="n2" min="1" max="5" value="3"><output id="on2">3</output></div>
+<div class="row"><button class="btn go" id="x2">10개씩 바꾸기</button><button class="btn" id="z2">처음대로</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>1.25×3에서 작은 큐브 15개는 무엇으로 바꿀 수 있나요?</li><li>바꾼 뒤 남은 블록 수가 곱의 각 자리 숫자와 어떻게 이어지나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-13">성취기준 웹앱 [6수01-13]로 가기</a>
+</section>
+
+<section class="sim" id="s7-3">
+<h2>자릿값판에서 소수점 자리 찾기</h2>
+<p class="book">책 7단원 개념 5 곱의 소수점 위치 · 개념 6 자연수의 곱셈으로 바꿔 계산하기</p>
+<div class="grid">
+<div class="stage"><svg id="v3" viewBox="0 0 1000 400" role="img" aria-label="자릿값판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가 (자연수로)</b><input type="range" id="a3" min="2" max="99" value="23"><output id="oa3">23</output></div>
+<div class="row"><b>가 소수 자리</b><input type="range" id="da3" min="0" max="2" value="1"><output id="oda3">1</output></div>
+<div class="row"><b>나 (자연수로)</b><input type="range" id="b3" min="2" max="99" value="14"><output id="ob3">14</output></div>
+<div class="row"><b>나 소수 자리</b><input type="range" id="db3" min="0" max="2" value="1"><output id="odb3">1</output></div>
+<p class="msg" id="m3" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>2.3×1.4와 23×14의 곱은 숫자 배열이 같나요?</li><li>두 수의 소수 자리 수를 더한 것과 곱의 소수 자리 수는 어떤 관계인가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-13">성취기준 웹앱 [6수01-13]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실. 소수 계산은 모두 정수로 바꿔 정확하게 셉니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const HOT = '#e0412b', GOLD = '#c99a1e';
+/* 정수 n을 소수 자리 k로 나타내기(오차 없음) */
+const jo = (str, a, b) => str + (BAT[+String(str).slice(-1)] ? a : b);
+const dec = (n, k) => { if (!k) return String(n); let s = String(n).padStart(k + 1, '0'); s = s.slice(0, -k) + '.' + s.slice(-k); return s.replace(/0+$/, '').replace(/\.$/, ''); };
+
+/* ---------- 7-1 ---------- */
+let k1 = 'n';
+function grid10(v, x, y, L, fill) { S('rect', { x, y, width: L, height: L, fill: '#fffdf7', stroke: '#3a2a1c', 'stroke-width': 2.5 }, v); for (let i = 1; i < 10; i++) { S('line', { x1: x + L * i / 10, y1: y, x2: x + L * i / 10, y2: y + L, stroke: '#cdbb9f', 'stroke-width': 1 }, v); S('line', { x1: x, y1: y + L * i / 10, x2: x + L, y2: y + L * i / 10, stroke: '#cdbb9f', 'stroke-width': 1 }, v); } }
+function d1() {
+  sel($('#k1'), [['n', '소수 × 자연수'], ['d', '소수 × 소수']], k1, x => { k1 = x; d1(); });
+  const a = +$('#a1').value, b = +$('#b1').value; $('#oa1').value = dec(a, 1); $('#ob1').value = k1 == 'n' ? b : dec(b, 1);
+  $('#la1').textContent = '가'; $('#lb1').textContent = k1 == 'n' ? '몇 번' : '나'; $('#b1').max = k1 == 'n' ? 6 : 9;
+  const v = $('#v1'); v.innerHTML = '';
+  if (k1 == 'n') { const n = Math.min(b, 6), tot = a * 10 * n, L = Math.min(260, 900 / Math.min(n, 3) - 30), per = Math.min(n, 3);
+    let left = tot; const cols = ['#f1c93c', '#8dc44a', '#2fa6a0', '#d16ba5', '#8a58a8', '#ee8a2c'];
+    const boards = Math.max(1, Math.ceil(tot / 100));
+    for (let g = 0; g < boards; g++) { const x = 40 + (g % 3) * (L + 40), y = 20 + Math.floor(g / 3) * (L + 30); grid10(v, x, y, L);
+      for (let c = 0; c < 100 && left > 0; c++, left--) { const idx = tot - left, rep = Math.floor(idx / (a * 10)); S('rect', { x: x + L * Math.floor(c / 10) / 10 + 1, y: y + L * (c % 10) / 10 + 1, width: L / 10 - 2, height: L / 10 - 2, fill: cols[rep % 6], opacity: .85, class: 'pop', style: `animation-delay:${idx * .004}s` }, v); } }
+    $('#m1').innerHTML = `0.1은 10칸. ${jo(dec(a, 1), '은', '는')} ${a * 10}칸. ${n}번 칠하면 ${a * 10}×${n}＝${tot}칸 ＝ <b>${dec(tot, 2)}</b>. 색깔 한 가지가 한 번이에요.`;
+  } else { const L = 380, X = 80, Y = 30; grid10(v, X, Y, L);
+    S('rect', { x: X, y: Y, width: L * a / 10, height: L, fill: '#f1c93c', opacity: .5 }, v); S('rect', { x: X, y: Y + L - L * b / 10, width: L, height: L * b / 10, fill: '#2f6fc9', opacity: .3 }, v);
+    S('rect', { x: X, y: Y + L - L * b / 10, width: L * a / 10, height: L * b / 10, fill: 'none', stroke: HOT, 'stroke-width': 5, class: 'flash' }, v);
+    S('line', { x1: X, y1: Y + L + 24, x2: X + L * a / 10, y2: Y + L + 24, stroke: '#b8951c', 'stroke-width': 3 }, v); T(v, X + L * a / 20, Y + L + 52, dec(a, 1), { 'font-size': 22, fill: '#8a6a10' });
+    S('line', { x1: X - 24, y1: Y + L, x2: X - 24, y2: Y + L - L * b / 10, stroke: '#1f4c8c', 'stroke-width': 3 }, v); T(v, X - 50, Y + L - L * b / 20 + 8, dec(b, 1), { 'font-size': 22, fill: '#1f4c8c' });
+    T(v, 720, 170, '겹친 칸', { 'font-size': 24, fill: HOT }); T(v, 720, 230, `${a * b}칸`, { 'font-size': 40, fill: HOT }); T(v, 720, 280, `100칸 중 ${a * b}칸 ＝ ${dec(a * b, 2)}`, { 'font-size': 22, fill: '#7a6450' });
+    $('#m1').innerHTML = `모눈판 전체가 1이에요. 가로 ${dec(a, 1)}(${a}줄)과 세로 ${dec(b, 1)}(${b}줄)이 겹친 곳은 ${a}×${b}＝${a * b}칸 ＝ <b>${dec(a * b, 2)}</b>. 1보다 작은 수를 곱하면 처음 수보다 작아져요.`; }
+}
+['a1', 'b1'].forEach(id => $('#' + id).oninput = d1);
+
+/* ---------- 7-2 십진 블록 ---------- */
+let ex2 = false;
+function flat(v, x, y, s, cls, dl) { const g = S('g', { class: cls || '' }, v); if (dl) g.style.animationDelay = dl + 's'; S('rect', { x, y, width: s * 10, height: s * 10, fill: '#f1c93c', stroke: '#8a6a10', 'stroke-width': 2 }, g); for (let i = 1; i < 10; i++) { S('line', { x1: x + s * i, y1: y, x2: x + s * i, y2: y + s * 10, stroke: '#b8951c', 'stroke-width': .8 }, g); S('line', { x1: x, y1: y + s * i, x2: x + s * 10, y2: y + s * i, stroke: '#b8951c', 'stroke-width': .8 }, g); } return g; }
+function lrod(v, x, y, s, cls, dl) { const g = S('g', { class: cls || '' }, v); if (dl) g.style.animationDelay = dl + 's'; S('rect', { x, y, width: s, height: s * 10, fill: '#8dc44a', stroke: '#3f6b1c', 'stroke-width': 1.6 }, g); for (let i = 1; i < 10; i++) S('line', { x1: x, y1: y + s * i, x2: x + s, y2: y + s * i, stroke: '#3f6b1c', 'stroke-width': .7 }, g); return g; }
+function cube(v, x, y, s, cls, dl) { const g = S('g', { class: cls || '' }, v); if (dl) g.style.animationDelay = dl + 's'; S('rect', { x, y, width: s, height: s, fill: '#2fa6a0', stroke: '#1d706c', 'stroke-width': 1.4 }, g); return g; }
+function d2() {
+  const p = +$('#p2').value, q = +$('#q2').value, r = +$('#r2').value, n = +$('#n2').value;
+  ['p2', 'q2', 'r2', 'n2'].forEach(id => $('#o' + id).value = $('#' + id).value);
+  const N = p * 100 + q * 10 + r, tot = N * n, v = $('#v2'); v.innerHTML = '';
+  let F = p * n, R = q * n, C = r * n; if (ex2) { R += Math.floor(C / 10); C %= 10; F += Math.floor(R / 10); R %= 10; }
+  const s = 13, colX = [40, 470, 760], heads = ['1 (판)', '0.1 (막대)', '0.01 (큐브)'];
+  heads.forEach((h, i) => { T(v, colX[i] + (i == 0 ? 190 : i == 1 ? 120 : 100), 30, h, { 'font-size': 22, fill: '#7a6450' }); });
+  S('line', { x1: 450, y1: 14, x2: 450, y2: 400, stroke: '#e6d6bf', 'stroke-width': 2 }, v); S('line', { x1: 740, y1: 14, x2: 740, y2: 400, stroke: '#e6d6bf', 'stroke-width': 2 }, v);
+  for (let i = 0; i < F; i++) flat(v, colX[0] + (i % 3) * (s * 10 + 8), 50 + Math.floor(i / 3) * (s * 10 + 8), s, ex2 ? 'pop' : 'drop', i * .03);
+  for (let i = 0; i < R; i++) lrod(v, colX[1] + (i % 14) * (s + 6), 50 + Math.floor(i / 14) * (s * 10 + 10), s, ex2 ? 'pop' : 'drop', i * .02);
+  for (let i = 0; i < C; i++) cube(v, colX[2] + (i % 10) * (s + 7), 50 + Math.floor(i / 10) * (s + 7), s, ex2 ? 'pop' : 'drop', i * .015);
+  T(v, colX[0] + 190, 395, `${F}개`, { 'font-size': 26, fill: (F > 9 ? HOT : '#3a2a1c') }); T(v, colX[1] + 120, 395, `${R}개`, { 'font-size': 26, fill: R > 9 ? HOT : '#3a2a1c' }); T(v, colX[2] + 100, 395, `${C}개`, { 'font-size': 26, fill: C > 9 ? HOT : '#3a2a1c' });
+  const ans = dec(tot, 2);
+  $('#m2').innerHTML = !ex2 ? `${jo(dec(N, 2), '을', '를')} ${n}번 놓았어요. ${R > 9 || C > 9 ? '10개가 넘는 칸이 있어요. 10개씩 바꿔 보세요.' : '바꿀 것이 없어요.'}`
+    : `큐브 10개 → 막대 1개, 막대 10개 → 판 1개로 바꿨어요. ${dec(N, 2)} × ${n} ＝ <b>${ans}</b> (판 ${F}, 막대 ${R}, 큐브 ${C})`;
+}
+['p2', 'q2', 'r2', 'n2'].forEach(id => $('#' + id).oninput = () => { ex2 = false; d2(); });
+$('#x2').onclick = () => { ex2 = true; d2(); }; $('#z2').onclick = () => { ex2 = false; d2(); };
+
+/* ---------- 7-3 자릿값판 ---------- */
+function d3() {
+  const a = +$('#a3').value, b = +$('#b3').value, ka = +$('#da3').value, kb = +$('#db3').value;
+  $('#oa3').value = a; $('#ob3').value = b; $('#oda3').value = ka; $('#odb3').value = kb;
+  const v = $('#v3'); v.innerHTML = ''; const P = a * b, K = ka + kb;
+  const cols = ['천', '백', '십', '일', '소수 첫째', '소수 둘째', '소수 셋째', '소수 넷째'], cw = 104, X = 120;
+  cols.forEach((c, i) => { S('rect', { x: X + i * cw, y: 20, width: cw - 4, height: 44, rx: 8, fill: i < 4 ? '#f6ead2' : '#e2f1f0' }, v); T(v, X + i * cw + cw / 2 - 2, 50, c, { 'font-size': c.length > 2 ? 16 : 20, fill: '#7a6450' }); });
+  const row = (n, k, y, lab, col) => { const s = String(n).padStart(k + 1, '0'); T(v, X - 14, y + 8, lab, { 'font-size': 19, fill: '#7a6450', 'text-anchor': 'end' });
+    for (let j = 0; j < s.length; j++) { const pos = 3 - (s.length - 1 - j) + k, x = X + pos * cw + cw / 2 - 2; const g = S('g', {}, v); g.style.transition = 'transform .6s'; S('circle', { cx: x, cy: y, r: 26, fill: col, opacity: .9 }, g); T(g, x, y + 10, s[j], { 'font-size': 30, fill: '#fff' }); }
+    /* 일의 자리 오른쪽 소수점 */
+    S('circle', { cx: X + 4 * cw - 2, cy: y + 18, r: 6, fill: '#3a2a1c' }, v); };
+  row(a, ka, 110, '가', '#c99a1e'); row(b, kb, 180, '나', '#2f6fc9');
+  S('line', { x1: X, y1: 222, x2: X + 8 * cw, y2: 222, stroke: '#3a2a1c', 'stroke-width': 2 }, v);
+  row(P, 0, 270, '자연수 곱', '#9a9585'); row(P, K, 350, '곱', HOT);
+  T(v, X + 8 * cw - 10, 316, `오른쪽으로 ${K}칸`, { 'font-size': 20, fill: HOT, 'text-anchor': 'end' });
+  const A = dec(a, ka), B = dec(b, kb), C = dec(P, K);
+  $('#m3').innerHTML = `${a} × ${b} ＝ ${P}. 가는 소수 ${ka}자리, 나는 소수 ${kb}자리니까 곱은 숫자들이 ${K}칸 오른쪽으로 가요. ${A} × ${B} ＝ <b>${C}</b>${String(P).endsWith('0') && K ? ' (끝자리 0은 지워요)' : ''}`;
+}
+['a3', 'b3', 'da3', 'db3'].forEach(id => $('#' + id).oninput = d3);
+
+router({ 's7-1': d1, 's7-2': d2, 's7-3': d3 });
+}
+</script>
+</body></html>

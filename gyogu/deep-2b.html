@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 2-B 함께 가진 것은 최대공약수, 모두 모으면 최소공배수</title>
+<meta name="claude:search" content="초등 5학년 최대공약수와 최소공배수: 두 수를 곱셈 벽돌로 쌓아 함께 가진 벽돌은 최대공약수, 함께 가진 벽돌을 한 번만 넣고 모두 모으면 최소공배수가 되는 까닭과 두 수를 그냥 곱하면 안 되는 까닭을 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2fa67a}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 · 2단원 약수와 배수 · 끝까지 파기</p>
+<h1>함께 가진 것은 최대공약수, 모두 모으면 최소공배수</h1>
+<p>두 수를 곱셈 벽돌로 쌓아 봅니다. 두 탑이 함께 가진 벽돌과 남은 벽돌로 최대공약수와 최소공배수를 만듭니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d2b-1"><b>2-B</b>벽돌로 쌓기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d2b-1">
+<h2>벽돌로 쌓기</h2>
+<p class="book">책 2단원 개념 08 · 끝까지 파기 2-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 560" role="img" aria-label="두 수의 곱셈 벽돌 탑"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가</b><input type="range" id="a" min="2" max="60" value="12"><output id="oa">12</output></div>
+<div class="row"><b>나</b><input type="range" id="b" min="2" max="60" value="18"><output id="ob">18</output></div>
+<div class="row"><button class="btn go" id="s1">공통 빼내기</button><button class="btn go" id="s2">남은 것 곱하기</button><button class="btn" id="s3">그냥 곱하면?</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>12와 18로 놓고 '공통 빼내기'를 누릅니다.</li><li>15와 28로 바꿔 보세요. 함께 가진 벽돌이 없으면 어떻게 되나요?</li><li>두 수의 곱이 최소공배수가 되는 때를 찾아보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-05">성취기준 웹앱 [6수01-05]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 5학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#ef6b3b';
+const PC = { 2: ['#d8463b', '#fff'], 3: ['#8dc44a', '#1e3a0e'], 5: ['#f1c93c', '#3a2e00'], 7: ['#3b6fc9', '#fff'], 11: ['#8a58a8', '#fff'], 13: ['#2f7e4b', '#fff'], 17: ['#8c5f35', '#fff'], 19: ['#2fa6a0', '#fff'], 23: ['#d16ba5', '#fff'], 29: ['#5e8f2a', '#fff'] };
+const pcol = p => PC[p] || ['#7f8fa6', '#fff'];
+const fac = n => { const r = []; for (let p = 2; n > 1; p++) while (n % p == 0) { r.push(p); n /= p; } return r; };
+function split(A, B) { const b = [...B], com = [], ra = []; A.forEach(p => { const i = b.indexOf(p); if (i >= 0) { com.push(p); b.splice(i, 1); } else ra.push(p); }); return { com, ra, rb: b }; }
+let a = 12, b = 18, stage = 0;
+const v = $('#v1'), H = 46, Wd = 70;
+function tower(x, base, ps, label, hl, o = {}) {
+  ps.forEach((p, i) => { const [f, c] = pcol(p), y = base - (i + 1) * H, on = i < hl;
+    const g = S('g', { class: o.anim ? 'pop' : '' }, v); if (o.anim) g.style.animationDelay = i * .06 + 's';
+    S('rect', { x, y, width: Wd, height: H - 4, rx: 7, fill: f, stroke: on ? OR : NV, 'stroke-width': on ? 5 : 2 }, g);
+    T(g, x + Wd / 2, y + H / 2 + 6, p, { 'font-size': 24, fill: c }); });
+  T(v, x + Wd / 2, base + 32, label, { 'font-size': 24, fill: NV });
+}
+function draw(anim) {
+  v.innerHTML = ''; const A = fac(a), B = fac(b), { com, ra, rb } = split(A, B);
+  const g = com.reduce((s, p) => s * p, 1), l = g * ra.concat(rb).reduce((s, p) => s * p, 1);
+  const n = Math.max(A.length, B.length, com.length + ra.length + rb.length, stage == 3 ? A.length + B.length : 2), base = 40 + n * H;
+  const orderA = com.concat(ra), orderB = com.concat(rb);
+  tower(60, base, orderA, a, stage >= 1 ? com.length : 0); tower(170, base, orderB, b, stage >= 1 ? com.length : 0);
+  let m = `${a} = ${A.join(' × ')}, ${b} = ${B.join(' × ')}<br>`;
+  if (stage >= 1) { S('line', { x1: 260, y1: base - 60, x2: 330, y2: base - 60, stroke: OR, 'stroke-width': 4 }, v);
+    tower(350, base, com.length ? com : [], com.length ? `공통 ${g}` : '공통 없음', com.length, { anim });
+    m += com.length ? `함께 가진 벽돌 ${com.join(', ')} → <b>최대공약수 ${g}</b><br>` : `함께 가진 벽돌이 없습니다 → <b>최대공약수 1</b><br>`; }
+  if (stage >= 2) { tower(560, base, com.concat(ra, rb), `최소공배수 ${l}`, com.length, { anim });
+    m += `함께 가진 벽돌은 한 번만, 남은 벽돌 ${ra.concat(rb).join(', ') || '없음'}까지 → <b>최소공배수 ${l}</b>`; }
+  if (stage == 3) { tower(800, base, A.concat(B), `그냥 곱하기 ${a * b}`, 0, { anim });
+    m += `<br>${a} × ${b} = ${a * b}` + (g > 1 ? ` → 함께 가진 벽돌 ${g}${J(g, '을를').slice(String(g).length)} 두 번 담아 최소공배수의 ${g}배입니다. <span class="ng">가장 작은 공배수가 아닙니다.</span>` : ` → 함께 가진 벽돌이 없어 <span class="ok">곱이 곧 최소공배수</span>입니다.`); }
+  if (!stage) m += '공통 빼내기를 눌러 보세요.';
+  v.setAttribute('viewBox', `0 0 1000 ${base + 60}`);
+  $('#m1').innerHTML = m;
+}
+const setv = () => { a = +$('#a').value; b = +$('#b').value; $('#oa').textContent = a; $('#ob').textContent = b; stage = 0; draw(); };
+$('#a').oninput = setv; $('#b').oninput = setv;
+$('#s1').onclick = () => { stage = Math.max(stage, 1); draw(true); };
+$('#s2').onclick = () => { stage = Math.max(stage, 2); draw(true); };
+$('#s3').onclick = () => { stage = 3; draw(true); };
+router({ 'd2b-1': () => draw() });
+}
+</script>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교구실 5단원 다각형의 둘레와 넓이</title>
+<meta name="claude:search" content="초등 5학년 다각형의 둘레와 넓이를 지오보드와 1 cm² 타일로 해 보는 교구 시뮬레이션. 지오보드 못에 고무줄을 걸어 도형을 만들고 둘레와 넓이를 세며, 평행사변형·삼각형·사다리꼴·마름모를 잘라 옮기거나 두 개 붙여 직사각형으로 바꾸고, 둘레가 같은 직사각형들의 넓이를 비교한다. 크림빛 종이와 나무 테두리의 그림책 느낌 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+</head><body style="--u:#d9577a">
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 5학년 1학기</p>
+<h1>5단원 다각형의 둘레와 넓이</h1>
+<p>지오보드에 고무줄을 걸고, 도형을 잘라 옮기며 넓이 공식이 어디서 나오는지 직접 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#s5-1"><b>5-1</b>지오보드</a>
+<a href="#s5-2"><b>5-2</b>잘라 옮기기</a>
+<a href="#s5-3"><b>5-3</b>둘레가 같은 직사각형</a>
+</nav>
+<main class="wrap">
+
+<section class="sim" id="s5-1">
+<h2>지오보드에 고무줄 걸기</h2>
+<p class="book">책 5단원 개념 1 둘레 · 개념 3·4 넓이 단위와 직사각형의 넓이</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="지오보드"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<p class="note">못을 차례로 누르면 고무줄이 걸려요. 처음 못을 다시 누르면 도형이 닫혀요. 못 사이는 1 cm예요.</p>
+<div class="row"><button class="btn" id="u1">한 칸 되돌리기</button><button class="btn" id="c1">모두 풀기</button><button class="btn" id="t1" aria-pressed="false">1 cm² 칸 보이기</button></div>
+<div class="row"><b>예시</b><span id="e1"></span></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>넓이가 12 cm²인 직사각형을 여러 가지 만들어 보세요. 둘레도 모두 같나요?</li><li>비스듬한 고무줄이 있는 도형은 둘레를 자로 재야 해요. 넓이는 어떻게 셀 수 있을까요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-11">성취기준 웹앱 [6수03-11]로 가기</a>
+</section>
+
+<section class="sim" id="s5-2">
+<h2>잘라 옮겨 직사각형 만들기</h2>
+<p class="book">책 5단원 개념 5 평행사변형 · 개념 6 삼각형 · 개념 7 사다리꼴 · 개념 8 마름모</p>
+<div class="grid">
+<div class="stage"><svg id="v2" viewBox="0 0 1000 470" role="img" aria-label="도형 잘라 옮기기"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row" id="k2"></div>
+<div class="row"><b id="lb2">밑변</b><input type="range" id="b2" min="2" max="9" value="6"><output id="ob2">6</output></div>
+<div class="row"><b id="lh2">높이</b><input type="range" id="h2" min="2" max="6" value="4"><output id="oh2">4</output></div>
+<div class="row" id="rc2"><b>윗변</b><input type="range" id="c2" min="1" max="8" value="3"><output id="oc2">3</output></div>
+<div class="row"><button class="btn go" id="g2">바꾸기</button><button class="btn" id="r2">처음대로</button></div>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>평행사변형을 잘라 옮길 때 넓이가 바뀌나요?</li><li>삼각형은 왜 두 개를 붙여야 할까요? 그래서 공식에 무엇이 붙나요?</li><li>사다리꼴 두 개를 붙인 평행사변형의 밑변은 얼마인가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-14">성취기준 웹앱 [6수03-14]로 가기</a>
+</section>
+
+<section class="sim" id="s5-3">
+<h2>둘레가 같은 직사각형 비교하기</h2>
+<p class="book">책 5단원 개념 9 둘레와 넓이의 관계</p>
+<div class="grid">
+<div class="stage"><svg id="v3" viewBox="0 0 1000 470" role="img" aria-label="둘레가 같은 직사각형"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<p class="note">끈 고리 하나로 직사각형을 만든다고 생각해 보세요. 끈 길이는 둘레예요.</p>
+<div class="row"><b>둘레</b><input type="range" id="p3" min="8" max="28" step="2" value="20"><output id="op3">20 cm</output></div>
+<div class="row"><b>가로</b><input type="range" id="w3" min="1" max="9" value="3"><output id="ow3">3 cm</output></div>
+<p class="msg" id="m3" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>둘레가 20 cm일 때 넓이가 가장 큰 직사각형은 어떤 모양인가요?</li><li>둘레가 같아도 넓이가 다를 수 있다는 것을 그래프로 설명해 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-13">성취기준 웹앱 [6수03-13]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">깊이 보는 초등수학 5학년 교구실. 지오보드 못 사이는 1 cm로 봅니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const HOT = '#e0412b', RUB = '#d9577a';
+/* ---------- 5-1 지오보드 ---------- */
+const NX = 11, NY = 8, G = 70, OX = 150, OY = 60; let pts = [], closed = false, tiles = false;
+const P = ([i, j]) => [OX + i * G, OY + j * G];
+const EX = { '직사각형': [[1, 1], [5, 1], [5, 4], [1, 4]], '평행사변형': [[2, 1], [7, 1], [6, 4], [1, 4]], '삼각형': [[1, 5], [6, 5], [3, 1]], '사다리꼴': [[2, 1], [5, 1], [7, 4], [1, 4]] };
+function area2(p) { let s = 0; for (let k = 0; k < p.length; k++) { const [a, b] = p[k], [c, d] = p[(k + 1) % p.length]; s += a * d - b * c; } return Math.abs(s); }
+function d1() {
+  const v = $('#v1'); v.innerHTML = '';
+  S('rect', { x: OX - 50, y: OY - 40, width: (NX - 1) * G + 100, height: (NY - 1) * G + 80, rx: 18, fill: '#e9c99a', stroke: '#b98a5a', 'stroke-width': 4 }, v);
+  if (tiles) for (let i = 0; i < NX - 1; i++) for (let j = 0; j < NY - 1; j++) S('rect', { x: OX + i * G, y: OY + j * G, width: G, height: G, fill: 'none', stroke: '#b98a5a', 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }, v);
+  if (closed && pts.length > 2) S('polygon', { points: pts.map(P).join(' '), fill: RUB, opacity: .22 }, v);
+  if (pts.length > 1) S(closed ? 'polygon' : 'polyline', { points: pts.map(P).join(' '), fill: 'none', stroke: RUB, 'stroke-width': 7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, v);
+  /* 변 길이 표시(가로·세로 변만) */
+  if (pts.length > 1) for (let k = 0; k < pts.length - (closed ? 0 : 1); k++) { const a = pts[k], b = pts[(k + 1) % pts.length], [x1, y1] = P(a), [x2, y2] = P(b);
+    if (a[0] == b[0] || a[1] == b[1]) { const L = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); const g = S('g', {}, v); S('rect', { x: (x1 + x2) / 2 - 34, y: (y1 + y2) / 2 - 17, width: 68, height: 32, rx: 8, fill: '#fff', stroke: RUB, 'stroke-width': 2 }, g); T(g, (x1 + x2) / 2, (y1 + y2) / 2 + 8, L + ' cm', { 'font-size': 20 }); } }
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { const [x, y] = P([i, j]), on = pts.some(p => p[0] == i && p[1] == j);
+    const g = S('g', { tabindex: 0, role: 'button', 'aria-label': `못 ${i}, ${j}` }, v); g.style.cursor = 'pointer';
+    S('circle', { cx: x, cy: y, r: 22, fill: 'transparent' }, g); S('circle', { cx: x, cy: y + 2, r: 9, fill: '#0003' }, g); S('circle', { cx: x, cy: y, r: 9, fill: on ? RUB : '#8a6038', stroke: '#5f3e1f', 'stroke-width': 2 }, g); S('circle', { cx: x - 3, cy: y - 3, r: 3, fill: '#fff', opacity: .5 }, g);
+    const go = () => peg(i, j); g.onclick = go; g.onkeydown = e => { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); go(); } }; }
+  msg1();
+}
+function peg(i, j) {
+  if (closed) { pts = []; closed = false; }
+  if (pts.length > 2 && pts[0][0] == i && pts[0][1] == j) closed = true;
+  else if (!pts.some(p => p[0] == i && p[1] == j)) pts.push([i, j]);
+  d1();
+}
+function msg1() {
+  const m = $('#m1');
+  if (!pts.length) { m.textContent = '못을 하나 눌러 시작하세요.'; return; }
+  if (!closed) { m.textContent = pts.length < 3 ? '못을 더 눌러 주세요.' : '처음 못을 누르면 도형이 닫혀요.'; return; }
+  const A = area2(pts) / 2, straight = pts.every((a, k) => { const b = pts[(k + 1) % pts.length]; return a[0] == b[0] || a[1] == b[1]; });
+  let per = 0; pts.forEach((a, k) => { const b = pts[(k + 1) % pts.length]; per += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); });
+  m.innerHTML = (straight ? `둘레: 변의 길이를 모두 더하면 <b>${per} cm</b>. ` : '비스듬한 변은 자로 재야 해서 둘레는 여기서 세지 않아요. ') + `넓이: 1 cm² 칸 ${Number.isInteger(A) ? '' : '(반 칸 포함) '}<b>${A} cm²</b>.` + (A ? '' : ' 고무줄이 한 줄로 겹쳐 넓이가 없어요.');
+}
+$('#u1').onclick = () => { if (closed) closed = false; else pts.pop(); d1(); };
+$('#c1').onclick = () => { pts = []; closed = false; d1(); };
+$('#t1').onclick = e => { tiles = !tiles; e.target.setAttribute('aria-pressed', tiles); d1(); };
+$('#e1').innerHTML = Object.keys(EX).map(k => `<button class="btn" data-k="${k}">${k}</button>`).join(' ');
+$$('#e1 button').forEach(b => b.onclick = () => { pts = EX[b.dataset.k].map(p => [...p]); closed = true; d1(); });
+
+/* ---------- 5-2 잘라 옮기기 ---------- */
+const KS = [['pg', '평행사변형'], ['tr', '삼각형'], ['tz', '사다리꼴'], ['rh', '마름모']]; let k2 = 'pg', st2 = 0;
+function d2() {
+  sel($('#k2'), KS, k2, x => { k2 = x; st2 = 0; d2(); });
+  $('#rc2').style.display = k2 == 'tz' ? '' : 'none';
+  $('#lb2').textContent = k2 == 'rh' ? '한 대각선' : k2 == 'tz' ? '아랫변' : '밑변'; $('#lh2').textContent = k2 == 'rh' ? '다른 대각선' : '높이';
+  const b = +$('#b2').value, h = +$('#h2').value; let c = +$('#c2').value; if (c >= b) { c = b - 1; $('#c2').value = c; }
+  $('#ob2').value = b; $('#oh2').value = h; $('#oc2').value = c;
+  const v = $('#v2'); v.innerHTML = ''; const u = Math.min(56, 400 / h, 380 / b), X = 60, Y = 40 + (6 - h) * u * .4 + h * u;
+  const pt = (x, y) => `${X + x * u},${Y - y * u}`, poly = (ps, at) => S('polygon', { points: ps.map(p => pt(...p)).join(' '), 'stroke-linejoin': 'round', ...at }, v);
+  const grid = (x0, w) => { for (let i = 0; i <= w; i++) S('line', { x1: X + (x0 + i) * u, y1: Y, x2: X + (x0 + i) * u, y2: Y - h * u, stroke: '#e6d6bf', 'stroke-width': 1 }, v); for (let j = 0; j <= h; j++) S('line', { x1: X + x0 * u, y1: Y - j * u, x2: X + (x0 + w) * u, y2: Y - j * u, stroke: '#e6d6bf', 'stroke-width': 1 }, v); };
+  const A1 = { fill: '#f3b4c4', stroke: '#a8364f', 'stroke-width': 3 }, A2 = { fill: '#b6d8f0', stroke: '#1f4c8c', 'stroke-width': 3 }, CUT = { fill: '#ffd98a', stroke: '#a8771c', 'stroke-width': 3 };
+  const dimH = (x, y0, y1, s) => { S('line', { x1: X + x * u, y1: Y - y0 * u, x2: X + x * u, y2: Y - y1 * u, stroke: HOT, 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, v); T(v, X + x * u + 12, Y - (y0 + y1) / 2 * u + 8, s, { 'font-size': 20, fill: HOT, 'text-anchor': 'start' }); };
+  const dimW = (x0, x1, y, s) => { S('line', { x1: X + x0 * u, y1: Y + y * u, x2: X + x1 * u, y2: Y + y * u, stroke: '#3a2a1c', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, v); [x0, x1].forEach(x => S('line', { x1: X + x * u, y1: Y + y * u - 8, x2: X + x * u, y2: Y + y * u + 8, stroke: '#3a2a1c', 'stroke-width': 2 }, v)); T(v, X + (x0 + x1) / 2 * u, Y + y * u + 28, s, { 'font-size': 20 }); };
+  const s = Math.min(2, b - 1); /* 기울기 */
+  let txt = '';
+  if (k2 == 'pg') {
+    if (!st2) { poly([[0, 0], [b, 0], [b + s, h], [s, h]], A1); dimH(s, 0, h, `높이 ${h}`); dimW(0, b, .6, `밑변 ${b}`); txt = `평행사변형의 높이를 따라 왼쪽 삼각형을 잘라 오른쪽으로 옮겨 보세요.`; }
+    else { grid(s, b); poly([[s, 0], [b, 0], [b + s, h], [s, h]], A1); const g = poly([[0, 0], [s, 0], [s, h]], CUT); g.style.transition = 'transform .9s'; requestAnimationFrame(() => requestAnimationFrame(() => g.style.transform = `translateX(${b * u}px)`));
+      dimW(s, b + s, .6, `가로 = 밑변 ${b}`); dimH(b + s + .2, 0, h, `세로 = 높이 ${h}`); txt = `직사각형이 되었어요. 넓이 = 밑변 × 높이 = ${b} × ${h} = <b>${b * h} cm²</b>`; }
+  } else if (k2 == 'tr') {
+    poly([[0, 0], [b, 0], [s, h]], A1); dimW(0, b, .6, `밑변 ${b}`);
+    if (!st2) { dimH(s, 0, h, `높이 ${h}`); txt = `똑같은 삼각형을 하나 더 돌려 붙여 보세요.`; }
+    else { grid(0, b + s); const g = poly([[b, 0], [b + s, h], [s, h]], A2); g.classList.add('pop'); dimH(b + s + .2, 0, h, `높이 ${h}`);
+      txt = `두 삼각형이 평행사변형(밑변 ${b}, 높이 ${h})이 되었어요. 삼각형은 그 절반이니까 넓이 = ${b} × ${h} ÷ 2 = <b>${b * h / 2} cm²</b>`; }
+  } else if (k2 == 'tz') {
+    const t = Math.min(1, b - c); poly([[0, 0], [b, 0], [t + c, h], [t, h]], A1); dimW(0, b, .6, `아랫변 ${b}`); T(v, X + (t + c / 2) * u, Y - h * u - 14, `윗변 ${c}`, { 'font-size': 20 });
+    if (!st2) { dimH(t, 0, h, `높이 ${h}`); txt = `똑같은 사다리꼴을 하나 더 뒤집어 붙여 보세요.`; }
+    else { const g = poly([[b, 0], [b + c, 0], [b + t + c, h], [t + c, h]], A2); g.classList.add('pop');
+      dimW(b, b + c, .6, `윗변 ${c}`); dimH(b + c + .2, 0, h, `높이 ${h}`);
+      txt = `평행사변형의 밑변은 아랫변 + 윗변 = ${b + c}. 사다리꼴은 그 절반이니까 넓이 = (${b} + ${c}) × ${h} ÷ 2 = <b>${(b + c) * h / 2} cm²</b>`; }
+  } else {
+    const cx = b / 2, cy = h / 2; poly([[cx, 0], [b, cy], [cx, h], [0, cy]], A1);
+    S('line', { x1: X, y1: Y - cy * u, x2: X + b * u, y2: Y - cy * u, stroke: '#a8364f', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, v); S('line', { x1: X + cx * u, y1: Y, x2: X + cx * u, y2: Y - h * u, stroke: '#a8364f', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, v);
+    dimW(0, b, .6, `한 대각선 ${b}`); dimH(b + .2, 0, h, `다른 대각선 ${h}`);
+    if (!st2) txt = `마름모를 둘러싼 직사각형을 그려 보세요.`;
+    else { S('rect', { x: X, y: Y - h * u, width: b * u, height: h * u, fill: 'none', stroke: '#1f4c8c', 'stroke-width': 3, class: 'pop' }, v); [[0, 0, cx, 0, 0, cy], [b, 0, cx, 0, b, cy], [0, h, cx, h, 0, cy], [b, h, cx, h, b, cy]].forEach(([a, bb, c1, c2, d1, d2]) => poly([[a, bb], [c1, c2], [d1, d2]], { ...A2, opacity: .7, class: 'pop' }));
+      txt = `마름모는 둘러싼 직사각형(${b} × ${h})의 절반이에요. 넓이 = ${b} × ${h} ÷ 2 = <b>${b * h / 2} cm²</b>`; }
+  }
+  $('#m2').innerHTML = txt;
+}
+['b2', 'h2', 'c2'].forEach(id => $('#' + id).oninput = () => { st2 = 0; d2(); });
+$('#g2').onclick = () => { st2 = 1; d2(); }; $('#r2').onclick = () => { st2 = 0; d2(); };
+
+/* ---------- 5-3 둘레 고정 ---------- */
+function d3() {
+  const p = +$('#p3').value, half = p / 2; $('#w3').max = half - 1; let w = Math.min(+$('#w3').value, half - 1); $('#w3').value = w; const hh = half - w;
+  $('#op3').value = p + ' cm'; $('#ow3').value = w + ' cm';
+  const v = $('#v3'); v.innerHTML = ''; const u = Math.min(36, 380 / Math.max(w, hh, 1)), X = 40, Y = 40;
+  for (let i = 0; i < w; i++) for (let j = 0; j < hh; j++) S('rect', { x: X + i * u, y: Y + j * u, width: u - 2, height: u - 2, rx: 3, fill: '#f3b4c4', stroke: '#a8364f', 'stroke-width': 1, class: 'pop', style: `animation-delay:${(i + j) * .015}s` }, v);
+  S('rect', { x: X - 3, y: Y - 3, width: w * u + 4, height: hh * u + 4, fill: 'none', stroke: RUB, 'stroke-width': 6, rx: 4 }, v);
+  T(v, X + w * u / 2, Y + hh * u + 34, `가로 ${w} cm`, { 'font-size': 20 }); T(v, X + w * u + 16, Y + hh * u / 2, `세로 ${hh} cm`, { 'font-size': 20, 'text-anchor': 'start' });
+  /* 그래프 */
+  const GX = 560, GY = 420, gw = 400, gh = 340, maxA = (half / 2) ** 2, n = half - 1;
+  S('line', { x1: GX, y1: GY, x2: GX + gw, y2: GY, stroke: '#3a2a1c', 'stroke-width': 2 }, v); S('line', { x1: GX, y1: GY, x2: GX, y2: GY - gh, stroke: '#3a2a1c', 'stroke-width': 2 }, v);
+  T(v, GX + gw / 2, GY + 44, '가로 (cm)', { 'font-size': 18, fill: '#7a6450' }); T(v, GX, GY - gh - 14, '넓이 (cm²)', { 'font-size': 18, fill: '#7a6450', 'text-anchor': 'start' });
+  for (let x = 1; x <= n; x++) { const A = x * (half - x), bw = gw / n * .7, bx = GX + gw * (x - .5) / n - bw / 2, bh = gh * A / maxA * .92;
+    S('rect', { x: bx, y: GY - bh, width: bw, height: bh, rx: 3, fill: x == w ? HOT : '#e6c3cc' }, v); if (n <= 13) T(v, bx + bw / 2, GY + 22, x, { 'font-size': 16, fill: '#7a6450' }); if (x == w) T(v, bx + bw / 2, GY - bh - 8, A, { 'font-size': 20, fill: HOT }); }
+  const A = w * hh, best = Math.floor(half / 2) * Math.ceil(half / 2);
+  $('#m3').innerHTML = `둘레 ${p} cm, 가로 ${w} cm면 세로는 ${p} ÷ 2 － ${w} = ${hh} cm. 넓이 = ${w} × ${hh} = <b>${A} cm²</b>. ${A == best ? (w == hh ? '<span class="ok">정사각형일 때 넓이가 가장 커요!</span>' : '<span class="ok">이 둘레에서 가장 넓은 직사각형이에요.</span>') : `가장 넓을 때는 ${best} cm²예요.`}`;
+}
+$('#p3').oninput = $('#w3').oninput = d3;
+
+router({ 's5-1': d1, 's5-2': d2, 's5-3': d3 });
+}
+</script>
+</body></html>
