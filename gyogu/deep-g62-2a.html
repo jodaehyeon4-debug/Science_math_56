@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 2-A 왜 세 방향에서 보아야 할까 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 2학기 공간과 입체. 쌓기나무를 쌓고 위·앞·옆 모양이 같은 다른 쌓기가 몇 가지인지 세어 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2fa67a} .ed-row{display:flex;gap:6px;margin:3px 0} .btn.ed{width:52px;height:52px;font-size:24px;padding:0} .ed-lab{font-size:14px;color:#7a6f5c;margin:2px 0}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2학기 2단원 공간과 입체 · 끝까지 파기</p>
+<h1>왜 세 방향에서 보아야 할까</h1>
+<p>쌓기나무를 쌓고, 한 방향이나 두 방향 모양만으로는 쌓은 모양이 정해지지 않는 까닭을 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d2a-1"><b>2A</b>모양이 같은 다른 쌓기 찾기</a></nav>
+<main class="wrap">
+<section class="sim" id="d2a-1">
+<h2>모양이 같은 다른 쌓기 찾기</h2>
+<p class="book">책 6학년 2학기 2단원 개념 04 · 끝까지 파기 2-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="쌓은 쌓기나무와 위·앞·옆에서 본 모양"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>수 쓰기</b><span>칸을 누를 때마다 1개씩 늘고, 3개 다음은 0개입니다.</span></div><div id="ed"></div><div class="row"><button class="btn" id="chk">같은 모양 세기</button><button class="btn" id="alt">다른 쌓기 보기</button></div><div class="row"><button class="btn" id="pA">예시 가</button><button class="btn" id="pB">예시 나</button><button class="btn" id="b0">모두 지우기</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>칸을 눌러 쌓기나무를 쌓고 위·앞·옆 모양을 봅니다.</li><li>'같은 모양 세기'로 앞 모양만, 앞·옆 모양, 세 모양이 같은 쌓기가 각각 몇 가지인지 봅니다.</li><li>예시 가와 나를 번갈아 눌러 세 모양이 같은데 쌓은 모양이 다른 것을 확인합니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-09">성취기준 웹앱 [6수03-09]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', GF = ['#bfe3c9', '#d6eedc', '#9fd2ae'], VIEWC = '#9fd2ae';
+const frontOf = H => H[0].map((_, c) => Math.max(...H.map(r => r[c])));
+const sideOf = H => H.map(r => Math.max(...r)).reverse();
+const countOf = H => H.flat().reduce((a, b) => a + b, 0);
+const topOf = H => H.map(r => r.map(v => v > 0 ? 1 : 0));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function iso(par, H, ox, oy, u, col = GF) {
+  const R = H.length, K = 0.5, CS = Math.cos(Math.PI * 35 / 180), SN = Math.sin(Math.PI * 35 / 180);
+  const P = (x, y, z) => [ox + (x + y * K * CS) * u, oy - (z + y * K * SN) * u];
+  const poly = (pts, f) => S('polygon', { points: pts.map(p => p.join(',')).join(' '), fill: f, stroke: NV, 'stroke-width': 1.6 }, par);
+  for (let x = 0; x < H[0].length; x++) for (let y = 0; y < R; y++) { const a = P(x, y, 0), b = P(x + 1, y, 0), c = P(x + 1, y + 1, 0), d = P(x, y + 1, 0); S('polygon', { points: [a, b, c, d].map(p => p.join(',')).join(' '), fill: 'none', stroke: '#c9c2b2', 'stroke-dasharray': '4 4' }, par); }
+  for (let r = 0; r < R; r++) { const y = R - 1 - r; for (let x = 0; x < H[r].length; x++) for (let z = 0; z < H[r][x]; z++) {
+    poly([P(x, y, z), P(x + 1, y, z), P(x + 1, y, z + 1), P(x, y, z + 1)], col[0]);
+    poly([P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], col[1]);
+    poly([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)], col[2]);
+  } }
+  const a = P(H[0].length / 2, -0.9, 0); T(par, a[0], a[1] + 30, '앞', { 'font-size': 24, fill: NV });
+}
+function gridV(par, M, x0, y0, u, f = VIEWC) { M.forEach((row, r) => row.forEach((v, c) => { S('rect', { x: x0 + c * u, y: y0 + r * u, width: u, height: u, fill: v ? f : '#fff', stroke: v ? NV : '#ddd6c6', 'stroke-width': v ? 1.6 : 1 }, par); })); }
+function barsV(par, hs, x0, yb, u, maxH, f = VIEWC) { hs.forEach((h, i) => { for (let z = 0; z < maxH; z++) S('rect', { x: x0 + i * u, y: yb - (z + 1) * u, width: u, height: u, fill: z < h ? f : '#fff', stroke: z < h ? NV : '#ece6d8', 'stroke-width': z < h ? 1.6 : 1 }, par); }); }
+function views(par, H, x0, y0, u, maxH, title, f) {
+  if (title) T(par, x0 + 170, y0 - 14, title, { 'font-size': 24, fill: NV });
+  const n = H[0].length, m = H.length;
+  gridV(par, topOf(H), x0, y0, u, f); T(par, x0 + n * u / 2, y0 + m * u + 30, '위', { 'font-size': 22 });
+  const x1 = x0 + n * u + 26, yb = y0 + maxH * u;
+  barsV(par, frontOf(H), x1, yb, u, maxH, f); T(par, x1 + n * u / 2, yb + 30, '앞', { 'font-size': 22 });
+  const x2 = x1 + n * u + 26;
+  barsV(par, sideOf(H), x2, yb, u, maxH, f); T(par, x2 + m * u / 2, yb + 30, '옆', { 'font-size': 22 });
+}
+function editor(el, H, maxH, on) {
+  el.innerHTML = '<div class="ed-lab">뒤</div>' + H.map((row, r) => '<div class="ed-row">' + row.map((v, c) => `<button class="btn ed" data-r="${r}" data-c="${c}" aria-label="${r === H.length - 1 ? '앞줄' : r === 0 ? '뒷줄' : '가운데 줄'} ${c + 1}번째 칸 ${v}개">${v || '·'}</button>`).join('') + '</div>').join('') + '<div class="ed-lab">앞</div>';
+  $$('button', el).forEach(b => b.onclick = () => { const r = +b.dataset.r, c = +b.dataset.c; H[r][c] = (H[r][c] + 1) % (maxH + 1); on(); });
+}
+function* tables(R, C, maxH, mask) { const n = R * C, cur = new Array(n).fill(0);
+  const lo = i => mask ? (mask[Math.floor(i / C)][i % C] ? 1 : 0) : 0, hi = i => mask ? (mask[Math.floor(i / C)][i % C] ? maxH : 0) : maxH;
+  for (let i = 0; i < n; i++) cur[i] = lo(i);
+  while (true) { const H = []; for (let r = 0; r < R; r++) H.push(cur.slice(r * C, r * C + C)); yield H;
+    let i = n - 1; while (i >= 0 && cur[i] === hi(i)) { cur[i] = lo(i); i--; } if (i < 0) return; cur[i]++; } }
+const st = { H: [[0, 0, 0], [2, 1, 0], [1, 2, 1]] }, MAXH = 3, v1 = $('#v1');
+let alts = [], ai = 0;
+function draw() {
+  const H = st.H; v1.innerHTML = '';
+  if (countOf(H) === 0) T(v1, 280, 320, '오른쪽 칸을 눌러 쌓아 보세요', { 'font-size': 26, fill: '#8a7f6a' });
+  else iso(v1, H, 70, 560, 110);
+  views(v1, H, 600, 90, 34, MAXH, '세 방향에서 본 모양');
+  editor($('#ed'), H, MAXH, () => { alts = []; draw(); });
+  $('#m1').textContent = `쌓기나무 ${countOf(H)}개`;
+}
+function check() {
+  const H = st.H, F = frontOf(H), Sd = sideOf(H), Tp = topOf(H);
+  if (countOf(H) === 0) { $('#m2').textContent = '먼저 쌓기나무를 쌓아 보세요.'; return; }
+  let nF = 0, nFS = 0, nAll = 0; alts = [];
+  for (const G of tables(3, 3, MAXH)) {
+    if (!same(frontOf(G), F)) continue; nF++;
+    if (!same(sideOf(G), Sd)) continue; nFS++;
+    if (!same(topOf(G), Tp)) continue; nAll++; alts.push(G.map(r => r.slice()));
+  }
+  const cs = alts.map(countOf);
+  ai = alts.findIndex(G => same(G, H));
+  $('#m2').textContent = `앞에서 본 모양만 같은 쌓기: ${nF}가지\n앞·옆 모양이 같은 쌓기: ${nFS}가지\n위·앞·옆 모양이 모두 같은 쌓기: ${nAll}가지` +
+    (nAll > 1 ? `\n세 방향이 같아도 개수는 ${Math.min(...cs)}개부터 ${Math.max(...cs)}개까지 될 수 있습니다. '다른 쌓기 보기'를 눌러 보세요.` : '\n세 방향 모양으로 쌓은 모양이 하나로 정해집니다.');
+}
+$('#chk').onclick = check;
+$('#alt').onclick = () => { if (!alts.length) check(); if (alts.length > 1) { ai = (ai + 1) % alts.length; st.H = alts[ai].map(r => r.slice()); draw(); $('#m1').textContent += ` (같은 세 모양 ${ai + 1}/${alts.length}번째)`; } };
+$('#pA').onclick = () => { st.H = [[0, 0, 0], [2, 1, 0], [1, 2, 0]]; alts = []; draw(); $('#m2').textContent = ''; };
+$('#pB').onclick = () => { st.H = [[0, 0, 0], [1, 2, 0], [2, 1, 0]]; alts = []; draw(); $('#m2').textContent = ''; };
+$('#b0').onclick = () => { st.H = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; alts = []; draw(); $('#m2').textContent = ''; };
+$('#m1').style.whiteSpace = $('#m2').style.whiteSpace = 'pre-line';
+router({ 'd2a-1': () => draw() }); draw();
+}
+</script>
+</body></html>

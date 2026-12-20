@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 4-B '~에 대한' 쪽이 기준량인 까닭 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 비와 비율 잣대(기준량)를 바꾸며 비와 비율이 달라지는 것을 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#7b6bd6}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 4단원 비와 비율 · 끝까지 파기</p>
+<h1>'~에 대한' 쪽이 기준량인 까닭</h1>
+<p>잣대로 재는 양을 재어 비와 비율을 봅니다. 잣대를 바꾸면 무엇이 달라질까요?</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d4b-1"><b>4-B</b>잣대 바꾸기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d4b-1">
+<h2>잣대 바꾸기</h2>
+<p class="book">책 6학년 4단원 개념 02 · 끝까지 파기 4-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="잣대로 재는 양을 재고 비율을 수직선에 나타낸 그림"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>재는 양</b><input type="range" id="a" min="1" max="10" value="3"><output id="oa">3</output></div>
+<div class="row"><b>잣대</b><input type="range" id="b" min="1" max="10" value="4"><output id="ob">4</output></div>
+<div class="row"><button class="btn" id="sw">잣대 바꾸기</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>잣대를 4로 두고 재는 양 3을 올려 비율을 봅니다.</li><li>'잣대 바꾸기'를 눌러 비율이 어떻게 달라지는지 봅니다.</li><li>비율이 1보다 커지는 때는 언제인지 말해 봅니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m02-03">성취기준 웹앱 [6수02-03]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#e8833a', ORT = '#f6b98a', PU = '#7b6bd6', PUT = '#e4e0fb';
+const fmtR = (a, b) => { const g = gcd(a, b); let d = b / g, n = a / g; let t = d; while (t % 2 == 0) t /= 2; while (t % 5 == 0) t /= 5;
+  return t == 1 ? String(Math.round(a / b * 1e6) / 1e6) : `${n}/${d}(약 ${(a / b).toFixed(2)})`; };
+let st = { a: 3, b: 4 };
+const v1 = $('#v1');
+function tape(y, n, cell, fill, lab, col) {
+  T(v1, 200, y + 32, lab, { 'text-anchor': 'end', 'font-size': 26 });
+  for (let i = 0; i < n; i++) S('rect', { x: 220 + i * cell, y, width: cell, height: 46, fill, stroke: NV, 'stroke-width': 2 }, v1);
+  T(v1, 220 + n * cell + 26, y + 33, String(n), { 'font-size': 30, fill: col });
+}
+function draw() {
+  const { a, b } = st; v1.innerHTML = '';
+  const cell = Math.min(64, 620 / Math.max(a, b));
+  tape(50, a, cell, ORT, '재는 양', OR); tape(130, b, cell, PUT, '잣대(기준량)', PU);
+  // 수직선: 잣대 b를 1로
+  const x0 = 220, W = b * cell, y = 330, hi = Math.max(1, a / b);
+  S('line', { x1: x0, y1: y, x2: x0 + W * hi + 20, y2: y, stroke: NV, 'stroke-width': 4 }, v1);
+  for (let i = 0; i <= Math.ceil(hi * b); i++) S('line', { x1: x0 + i * cell, y1: y - 10, x2: x0 + i * cell, y2: y + 10, stroke: NV, 'stroke-width': 2 }, v1);
+  T(v1, x0, y + 48, '0', { 'font-size': 26 }); T(v1, x0 + W, y + 48, '1', { 'font-size': 28, fill: PU });
+  const xa = x0 + a * cell;
+  S('circle', { cx: xa, cy: y, r: 11, fill: OR }, v1);
+  const dec = fmtR(a, b);
+  T(v1, xa, y - 26, String(dec), { 'font-size': 28, fill: OR });
+  T(v1, 500, 470, `비 ${a} : ${b}   비율 ${a} ÷ ${b} = ${dec}`, { 'font-size': 32, fill: NV });
+  T(v1, 500, 525, `잣대 ${b}를 1로 보면 재는 양 ${a}는 ${dec}만큼입니다.`, { 'font-size': 26 });
+  $('#m1').textContent = a > b ? '재는 양이 잣대보다 커서 비율이 1보다 큽니다.' : a == b ? '재는 양과 잣대가 같아 비율이 1입니다.' : '재는 양이 잣대보다 작아 비율이 1보다 작습니다.';
+  $('#oa').textContent = a; $('#ob').textContent = b; $('#a').value = a; $('#b').value = b;
+}
+$('#a').oninput = e => { st.a = +e.target.value; draw(); };
+$('#b').oninput = e => { st.b = +e.target.value; draw(); };
+$('#sw').onclick = () => { [st.a, st.b] = [st.b, st.a]; draw(); };
+router({}); draw();
+}
+</script>
+</body></html>

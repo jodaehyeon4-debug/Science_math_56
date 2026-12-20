@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 5-B 원그래프를 정확하게 그리는 방법 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 1학기 여러 가지 그래프. 세 항목의 수를 넣으면 백분율, 반올림, 눈금 칸 수를 계산해 원그래프를 그려 주는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#d9577a}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 1학기 5단원 여러 가지 그래프 · 끝까지 파기</p>
+<h1>원그래프를 정확하게 그리는 방법</h1>
+<p>수를 넣으면 백분율과 눈금 칸 수를 구해 원을 나눕니다. 반올림한 합이 100이 아닐 때도 살펴봅니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d5b-1"><b>5B</b>자료로 원그래프 그리기</a></nav>
+<main class="wrap">
+<section class="sim" id="d5b-1">
+<h2>자료로 원그래프 그리기</h2>
+<p class="book">책 6학년 1학기 5단원 개념 05 · 끝까지 파기 5-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="세 항목을 나타낸 원그래프와 백분율 표"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가</b><button class="btn" data-k="0" data-d="-1">−</button><button class="btn" data-k="0" data-d="1">+</button></div>
+<div class="row"><b>나</b><button class="btn" data-k="1" data-d="-1">−</button><button class="btn" data-k="1" data-d="1">+</button></div>
+<div class="row"><b>다</b><button class="btn" data-k="2" data-d="-1">−</button><button class="btn" data-k="2" data-d="1">+</button></div>
+<div class="row"><button class="btn" id="b0">처음부터 (11, 13, 6)</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>세 항목의 수를 바꾸어 넣어 봅니다.</li><li>백분율과 칸 수가 어떻게 바뀌는지 봅니다.</li><li>반올림한 합이 99나 101이 되는 자료를 찾아봅니다. (예: 1, 1, 1)</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m04-02">성취기준 웹앱 [6수04-02]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', PK = '#d9577a', COL = ['#f4b6c8', '#bfdcf5', '#bfe3c9'], NM = ['가', '나', '다'];
+let c = [11, 13, 6];
+const v1 = $('#v1');
+const r1 = x => Math.round(x * 10) / 10;
+function draw() {
+  v1.innerHTML = '';
+  const tot = c[0] + c[1] + c[2], raw = c.map(x => x / tot * 100), rd = raw.map(Math.round), sum = rd[0] + rd[1] + rd[2];
+  const cx = 300, cy = 320, R = 220;
+  let a = 0;
+  const order = [0, 1, 2].sort((i, j) => c[j] - c[i]);
+  for (const i of order) {
+    if (!c[i]) continue;
+    const da = c[i] / tot * 2 * Math.PI, x1 = cx + R * Math.sin(a), y1 = cy - R * Math.cos(a), x2 = cx + R * Math.sin(a + da), y2 = cy - R * Math.cos(a + da);
+    if (c[i] == tot) S('circle', { cx, cy, r: R, fill: COL[i], stroke: NV, 'stroke-width': 2 }, v1);
+    else S('path', { d: `M${cx},${cy} L${x1},${y1} A${R},${R} 0 ${da > Math.PI ? 1 : 0} 1 ${x2},${y2} Z`, fill: COL[i], stroke: NV, 'stroke-width': 2 }, v1);
+    const m = a + da / 2;
+    if (da > 0.35) T(v1, cx + R * 0.6 * Math.sin(m), cy - R * 0.6 * Math.cos(m) + 10, `${NM[i]} ${rd[i]}%`, { 'font-size': 36, fill: NV });
+    a += da;
+  }
+  for (let k = 0; k < 20; k++) { const g = k / 20 * 2 * Math.PI; S('line', { x1: cx + R * Math.sin(g), y1: cy - R * Math.cos(g), x2: cx + (R + 14) * Math.sin(g), y2: cy - (R + 14) * Math.cos(g), stroke: '#8a94a3', 'stroke-width': 2.5 }, v1); }
+  S('circle', { cx, cy, r: R, fill: 'none', stroke: NV, 'stroke-width': 3 }, v1);
+  const X = [590, 670, 800, 940];
+  ['항목', '수', '백분율', '칸 수'].forEach((h, j) => T(v1, X[j], 120, h, { 'font-size': 34, fill: NV }));
+  for (let i = 0; i < 3; i++) {
+    const y = 180 + i * 60;
+    T(v1, X[0], y, NM[i], { 'font-size': 34 }); T(v1, X[1], y, c[i], { 'font-size': 34 });
+    T(v1, X[2], y, `${r1(raw[i])} → ${rd[i]}`, { 'font-size': 28 }); T(v1, X[3], y, r1(rd[i] / 5), { 'font-size': 34, fill: PK });
+  }
+  T(v1, X[0], 380, '합계', { 'font-size': 34 }); T(v1, X[1], 380, tot, { 'font-size': 34 });
+  T(v1, X[2], 380, sum, { 'font-size': 36, fill: sum == 100 ? NV : '#c0392b' }); T(v1, X[3], 380, r1(sum / 5), { 'font-size': 34, fill: PK });
+  let msg = `전체 ${tot}개 가운데 가 ${c[0]}, 나 ${c[1]}, 다 ${c[2]}입니다. 눈금 한 칸은 5 %입니다.`;
+  msg += sum == 100 ? `\n반올림한 백분율의 합이 100 %입니다. 그대로 그립니다.` : `\n반올림한 합이 ${sum} %입니다. 가장 많이 ${sum > 100 ? '올라간' : '내려간'} 항목에서 1을 ${sum > 100 ? '빼어' : '더해'} 100 %로 맞춥니다.`;
+  $('#m1').textContent = msg; $('#m1').style.whiteSpace = 'pre-line';
+}
+$$('[data-k]').forEach(b => b.onclick = () => { const k = +b.dataset.k; c[k] = Math.max(0, Math.min(40, c[k] + +b.dataset.d)); if (c[0] + c[1] + c[2] == 0) c[k] = 1; draw(); });
+$('#b0').onclick = () => { c = [11, 13, 6]; draw(); };
+router({ 'd5b-1': () => draw() }); draw();
+}
+</script>
+</body></html>

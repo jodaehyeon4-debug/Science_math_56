@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 4-A 외항의 곱과 내항의 곱이 같은 까닭 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 2학기 비례식과 비례배분. 외항과 내항으로 직사각형을 만들어 칸 수를 비교하며 비례식의 성질을 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#7b6bd6}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2학기 4단원 비례식과 비례배분 · 끝까지 파기</p>
+<h1>외항의 곱과 내항의 곱이 같은 까닭</h1>
+<p>외항으로 한 직사각형, 내항으로 또 한 직사각형을 만들어 칸 수를 비교합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d4a-1"><b>4A</b>넓이로 보는 비례식</a></nav>
+<main class="wrap">
+<section class="sim" id="d4a-1">
+<h2>넓이로 보는 비례식</h2>
+<p class="book">책 6학년 2학기 4단원 개념 04 · 끝까지 파기 4-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="외항과 내항으로 만든 두 직사각형"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>식</b><span id="pick"></span></div>
+<div class="row"><button class="btn" id="b1">칸 세기</button><button class="btn" id="b0">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>비례식 2 : 3 = 4 : 6을 고르고 두 직사각형을 봅니다.</li><li>뒤의 비를 6 : 9로 바꾸어 칸 수가 어떻게 되는지 봅니다.</li><li>비례식이 아닌 2 : 3 = 4 : 7을 고르면 칸 수가 어떻게 다른가요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m02-04">성취기준 웹앱 [6수02-04]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#e8833a', OT = '#f6b98a', PU = '#7b6bd6', PT = '#e4e0fb';
+const SETS = [[2, 3, 4, 6], [2, 3, 6, 9], [2, 3, 4, 7], [1, 2, 3, 6], [3, 5, 6, 10], [3, 4, 6, 7]];
+let st = { k: 0, cnt: false };
+const v1 = $('#v1');
+function rectG(x0, y0, w, h, cell, fill, lab) {
+  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++)
+    S('rect', { x: x0 + c * cell, y: y0 + r * cell, width: cell, height: cell, fill, stroke: NV, 'stroke-width': 1.5 }, v1);
+  S('rect', { x: x0, y: y0, width: w * cell, height: h * cell, fill: 'none', stroke: NV, 'stroke-width': 4 }, v1);
+  T(v1, x0 + w * cell / 2, y0 - 18, lab, { 'font-size': 28, fill: NV });
+}
+function draw() {
+  const [a, b, c, d] = SETS[st.k]; v1.innerHTML = '';
+  T(v1, 500, 60, `${a} : ${b} = ${c} : ${d}`, { 'font-size': 40, fill: NV });
+  const cell = Math.min(44, 440 / Math.max(d, c, a, b));
+  rectG(120, 150, a, d, cell, OT, st.cnt ? `외항 ${a} × ${d} = ${a * d}칸` : `외항 ${a} × ${d}`);
+  rectG(560, 150, b, c, cell, PT, st.cnt ? `내항 ${b} × ${c} = ${b * c}칸` : `내항 ${b} × ${c}`);
+  let msg = `가로 ${a}, 세로 ${d}인 직사각형과 가로 ${b}, 세로 ${c}인 직사각형입니다. '칸 세기'를 눌러 보세요.`;
+  if (st.cnt) {
+    const ok = a * d == b * c;
+    msg = ok ? `두 직사각형의 칸 수가 ${a * d}로 같습니다. ${a}/${b} = ${c}/${d}이므로 비례식입니다.`
+             : `칸 수가 ${a * d}, ${b * c}로 다릅니다. 두 비율이 서로 다르므로(${a}/${b} ≠ ${c}/${d}) 비례식이 아닙니다.`;
+  }
+  $('#m1').textContent = msg;
+}
+const opts = SETS.map((s, i) => [i, `${s[0]} : ${s[1]} = ${s[2]} : ${s[3]}`]);
+const onP = v => { st.k = +v; st.cnt = false; sel($('#pick'), opts, st.k, onP); draw(); };
+sel($('#pick'), opts, 0, onP);
+$('#b1').onclick = () => { st.cnt = true; draw(); };
+$('#b0').onclick = () => { st.cnt = false; draw(); };
+router({ 'd4a-1': () => draw() }); draw();
+}
+</script>
+</body></html>

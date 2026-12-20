@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 5-A 띠그래프와 원그래프는 왜 전체를 100으로 볼까 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 1학기 여러 가지 그래프. 학생 수가 다른 두 반을 띠 길이로 비교하다가 전체를 100으로 맞추고 원으로 말아 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#d9577a}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 1학기 5단원 여러 가지 그래프 · 끝까지 파기</p>
+<h1>띠그래프와 원그래프는 왜 전체를 100으로 볼까</h1>
+<p>학생 수가 다른 두 반을 띠로 그리고, 전체를 100으로 맞추어 공정하게 비교합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d5a-1"><b>5A</b>띠를 말아 원으로</a></nav>
+<main class="wrap">
+<section class="sim" id="d5a-1">
+<h2>띠를 말아 원으로</h2>
+<p class="book">책 6학년 1학기 5단원 개념 02 · 끝까지 파기 5-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="가 반과 나 반의 축구 학생 수를 띠와 원으로 나타낸 그림"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>가 반</b><span id="ca"></span></div>
+<div class="row"><b>나 반</b><span id="cb"></span></div>
+<div class="row"><button class="btn" id="b1">100으로 맞추기</button><button class="btn" id="b2">말기</button><button class="btn" id="b0">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>두 반의 학생 수와 축구 학생 수를 바꾸어 봅니다.</li><li>'100으로 맞추기'를 눌러 두 띠의 길이를 같게 합니다.</li><li>'말기'를 눌러 띠가 원으로 바뀌어도 비율이 같은지 봅니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m04-02">성취기준 웹앱 [6수04-02]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', PK = '#d9577a', PT = '#f4b6c8', BT = '#d6dce3';
+const CA = [[20, 10], [20, 8], [25, 11], [16, 4]], CB = [[30, 12], [30, 15], [40, 14], [24, 9]];
+let st = { a: 0, b: 0, norm: false, roll: false };
+const v1 = $('#v1');
+const pct = ([t, s]) => s / t * 100;
+const fmt = x => (Math.round(x * 10) / 10).toString();
+function bandRow(y, label, d) {
+  const [t, s] = d, unit = st.norm ? 720 / t : 18, W = unit * t, x0 = 120;
+  T(v1, 60, y + 50, label, { 'font-size': 36, fill: NV });
+  for (let i = 0; i < t; i++) S('rect', { x: x0 + i * unit, y, width: unit, height: 80, fill: i < s ? PT : BT, stroke: '#fff', 'stroke-width': st.norm ? 0.6 : 1.5 }, v1);
+  S('rect', { x: x0, y, width: W, height: 80, fill: 'none', stroke: NV, 'stroke-width': 3 }, v1);
+  T(v1, x0 + s * unit / 2, y + 50, `축구 ${s}명`, { 'font-size': 34, fill: NV });
+  T(v1, x0 + W + 10, y + 50, st.norm ? `${fmt(pct(d))} %` : `${t}명`, { 'font-size': 28, fill: PK, 'text-anchor': 'start' });
+}
+function pieAt(cx, cy, r, d, label) {
+  const p = pct(d) / 100, a = p * 2 * Math.PI, x = cx + r * Math.sin(a), y = cy - r * Math.cos(a);
+  S('circle', { cx, cy, r, fill: BT, stroke: NV, 'stroke-width': 3 }, v1);
+  if (p >= 1) S('circle', { cx, cy, r, fill: PT, stroke: NV, 'stroke-width': 3 }, v1);
+  else if (p > 0) S('path', { d: `M${cx},${cy} L${cx},${cy - r} A${r},${r} 0 ${p > 0.5 ? 1 : 0} 1 ${x},${y} Z`, fill: PT, stroke: NV, 'stroke-width': 2 }, v1);
+  for (let k = 0; k < 20; k++) { const g = k / 20 * 2 * Math.PI; S('line', { x1: cx + r * Math.sin(g), y1: cy - r * Math.cos(g), x2: cx + (r + 10) * Math.sin(g), y2: cy - (r + 10) * Math.cos(g), stroke: '#8a94a3', 'stroke-width': 2 }, v1); }
+  T(v1, cx, cy + r + 44, `${label} 축구 ${fmt(pct(d))} %`, { 'font-size': 34, fill: NV });
+}
+function draw(msg) {
+  v1.innerHTML = '';
+  const a = CA[st.a], b = CB[st.b];
+  if (!st.roll) {
+    T(v1, 500, 60, st.norm ? '두 띠를 같은 길이(100 %)로 맞추었습니다' : '학생 한 명을 한 칸으로 그렸습니다', { 'font-size': 36, fill: NV });
+    bandRow(160, '가 반', a); bandRow(360, '나 반', b);
+  } else {
+    T(v1, 500, 60, '띠를 둥글게 말았습니다', { 'font-size': 36, fill: NV });
+    pieAt(280, 300, 150, a, '가 반'); pieAt(720, 300, 150, b, '나 반');
+  }
+  const pa = pct(a), pb = pct(b), who = pa > pb ? '가 반' : pa < pb ? '나 반' : '두 반이 같음';
+  $('#m1').textContent = msg || `가 반 ${a[0]}명 중 ${a[1]}명, 나 반 ${b[0]}명 중 ${b[1]}명입니다.\n수로는 ${a[1] > b[1] ? '가 반' : a[1] < b[1] ? '나 반' : '두 반'}이 많지만, 비율은 가 반 ${fmt(pa)} %, 나 반 ${fmt(pb)} %입니다. 비율이 높은 쪽: ${who}`;
+  $('#m1').style.whiteSpace = 'pre-line';
+}
+const optsA = CA.map((x, i) => [i, `${x[0]}명 중 ${x[1]}명`]), optsB = CB.map((x, i) => [i, `${x[0]}명 중 ${x[1]}명`]);
+const onA = v => { st.a = +v; sel($('#ca'), optsA, st.a, onA); draw(); };
+const onB = v => { st.b = +v; sel($('#cb'), optsB, st.b, onB); draw(); };
+sel($('#ca'), optsA, 0, onA); sel($('#cb'), optsB, 0, onB);
+$('#b1').onclick = () => { st.norm = true; st.roll = false; draw(); };
+$('#b2').onclick = () => { st.norm = true; st.roll = true; draw(); };
+$('#b0').onclick = () => { st.norm = false; st.roll = false; draw(); };
+router({ 'd5a-1': () => draw() }); draw();
+}
+</script>
+</body></html>

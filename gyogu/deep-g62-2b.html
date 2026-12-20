@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 2-B 가장 많을 때와 가장 적을 때 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 2학기 공간과 입체. 주어진 위·앞·옆 모양에 맞게 쌓기나무를 쌓고 가장 많을 때와 가장 적을 때를 찾는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2fa67a} .ed-row{display:flex;gap:6px;margin:3px 0} .btn.ed{width:52px;height:52px;font-size:24px;padding:0} .ed-lab{font-size:14px;color:#7a6f5c;margin:2px 0}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2학기 2단원 공간과 입체 · 끝까지 파기</p>
+<h1>가장 많을 때와 가장 적을 때</h1>
+<p>주어진 위·앞·옆 모양에 맞게 쌓고, 개수가 가장 많을 때와 가장 적을 때를 찾습니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d2b-1"><b>2B</b>조건 맞추어 쌓기</a></nav>
+<main class="wrap">
+<section class="sim" id="d2b-1">
+<h2>조건 맞추어 쌓기</h2>
+<p class="book">책 6학년 2학기 2단원 개념 07 · 끝까지 파기 2-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="맞추어야 할 세 방향 모양과 내가 쌓은 모양"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>문제</b><span id="pz"></span></div><div id="ed"></div><div class="row"><button class="btn" id="ans">답 보기</button><button class="btn" id="b0">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+<p class="msg" id="m2" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>문제를 고르고 칸을 눌러 쌓습니다. 칸을 누를 때마다 1개씩 늘고, 3개 다음은 0개입니다.</li><li>아래 줄이 모두 맞음이 되면 개수를 적어 둡니다.</li><li>가장 많을 때와 가장 적을 때를 각각 찾은 뒤 '답 보기'로 확인합니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-10">성취기준 웹앱 [6수03-10]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', GF = ['#bfe3c9', '#d6eedc', '#9fd2ae'], VIEWC = '#9fd2ae';
+const frontOf = H => H[0].map((_, c) => Math.max(...H.map(r => r[c])));
+const sideOf = H => H.map(r => Math.max(...r)).reverse();
+const countOf = H => H.flat().reduce((a, b) => a + b, 0);
+const topOf = H => H.map(r => r.map(v => v > 0 ? 1 : 0));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function iso(par, H, ox, oy, u, col = GF) {
+  const R = H.length, K = 0.5, CS = Math.cos(Math.PI * 35 / 180), SN = Math.sin(Math.PI * 35 / 180);
+  const P = (x, y, z) => [ox + (x + y * K * CS) * u, oy - (z + y * K * SN) * u];
+  const poly = (pts, f) => S('polygon', { points: pts.map(p => p.join(',')).join(' '), fill: f, stroke: NV, 'stroke-width': 1.6 }, par);
+  for (let x = 0; x < H[0].length; x++) for (let y = 0; y < R; y++) { const a = P(x, y, 0), b = P(x + 1, y, 0), c = P(x + 1, y + 1, 0), d = P(x, y + 1, 0); S('polygon', { points: [a, b, c, d].map(p => p.join(',')).join(' '), fill: 'none', stroke: '#c9c2b2', 'stroke-dasharray': '4 4' }, par); }
+  for (let r = 0; r < R; r++) { const y = R - 1 - r; for (let x = 0; x < H[r].length; x++) for (let z = 0; z < H[r][x]; z++) {
+    poly([P(x, y, z), P(x + 1, y, z), P(x + 1, y, z + 1), P(x, y, z + 1)], col[0]);
+    poly([P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], col[1]);
+    poly([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)], col[2]);
+  } }
+  const a = P(H[0].length / 2, -0.9, 0); T(par, a[0], a[1] + 30, '앞', { 'font-size': 24, fill: NV });
+}
+function gridV(par, M, x0, y0, u, f = VIEWC) { M.forEach((row, r) => row.forEach((v, c) => { S('rect', { x: x0 + c * u, y: y0 + r * u, width: u, height: u, fill: v ? f : '#fff', stroke: v ? NV : '#ddd6c6', 'stroke-width': v ? 1.6 : 1 }, par); })); }
+function barsV(par, hs, x0, yb, u, maxH, f = VIEWC) { hs.forEach((h, i) => { for (let z = 0; z < maxH; z++) S('rect', { x: x0 + i * u, y: yb - (z + 1) * u, width: u, height: u, fill: z < h ? f : '#fff', stroke: z < h ? NV : '#ece6d8', 'stroke-width': z < h ? 1.6 : 1 }, par); }); }
+function views(par, H, x0, y0, u, maxH, title, f) {
+  if (title) T(par, x0 + 170, y0 - 14, title, { 'font-size': 24, fill: NV });
+  const n = H[0].length, m = H.length;
+  gridV(par, topOf(H), x0, y0, u, f); T(par, x0 + n * u / 2, y0 + m * u + 30, '위', { 'font-size': 22 });
+  const x1 = x0 + n * u + 26, yb = y0 + maxH * u;
+  barsV(par, frontOf(H), x1, yb, u, maxH, f); T(par, x1 + n * u / 2, yb + 30, '앞', { 'font-size': 22 });
+  const x2 = x1 + n * u + 26;
+  barsV(par, sideOf(H), x2, yb, u, maxH, f); T(par, x2 + m * u / 2, yb + 30, '옆', { 'font-size': 22 });
+}
+function editor(el, H, maxH, on) {
+  el.innerHTML = '<div class="ed-lab">뒤</div>' + H.map((row, r) => '<div class="ed-row">' + row.map((v, c) => `<button class="btn ed" data-r="${r}" data-c="${c}" aria-label="${r === H.length - 1 ? '앞줄' : r === 0 ? '뒷줄' : '가운데 줄'} ${c + 1}번째 칸 ${v}개">${v || '·'}</button>`).join('') + '</div>').join('') + '<div class="ed-lab">앞</div>';
+  $$('button', el).forEach(b => b.onclick = () => { const r = +b.dataset.r, c = +b.dataset.c; H[r][c] = (H[r][c] + 1) % (maxH + 1); on(); });
+}
+function* tables(R, C, maxH, mask) { const n = R * C, cur = new Array(n).fill(0);
+  const lo = i => mask ? (mask[Math.floor(i / C)][i % C] ? 1 : 0) : 0, hi = i => mask ? (mask[Math.floor(i / C)][i % C] ? maxH : 0) : maxH;
+  for (let i = 0; i < n; i++) cur[i] = lo(i);
+  while (true) { const H = []; for (let r = 0; r < R; r++) H.push(cur.slice(r * C, r * C + C)); yield H;
+    let i = n - 1; while (i >= 0 && cur[i] === hi(i)) { cur[i] = lo(i); i--; } if (i < 0) return; cur[i]++; } }
+const PZ = [
+  { name: '바닥 4칸', top: [[1, 1], [1, 1]], f: [2, 3], s: [3, 2] },
+  { name: '모두 2층', top: [[1, 1], [1, 1]], f: [2, 2], s: [2, 2] },
+  { name: '바닥 6칸', top: [[1, 1, 1], [1, 1, 1]], f: [1, 3, 2], s: [3, 2] },
+  { name: 'ㄱ자 바닥', top: [[1, 1, 1], [1, 0, 0], [1, 0, 0]], f: [3, 1, 2], s: [1, 2, 3] },
+];
+let pi = 0, H, best = { lo: null, hi: null };
+const v1 = $('#v1'), MAXH = 3;
+function sol(p) { const cs = []; for (const G of tables(p.top.length, p.top[0].length, MAXH, p.top)) if (same(frontOf(G), p.f) && same(sideOf(G), p.s)) cs.push(countOf(G)); return cs; }
+function reset() { const p = PZ[pi]; H = p.top.map(r => r.map(v => v ? 1 : 0)); best = { lo: null, hi: null }; $('#m2').textContent = ''; draw(); }
+function draw() {
+  const p = PZ[pi]; v1.innerHTML = '';
+  iso(v1, H, 60, 580, 120);
+  const tgt = { top: p.top, f: p.f, s: p.s };
+  T(v1, 790, 40, '맞추어야 할 모양', { 'font-size': 24, fill: NV });
+  const R = p.top.length, C = p.top[0].length, u = 30, x0 = 590;
+  gridV(v1, p.top, x0, 70, u, '#f9d7a0'); T(v1, x0 + C * u / 2, 70 + R * u + 28, '위', { 'font-size': 22 });
+  barsV(v1, p.f, x0 + C * u + 24, 70 + MAXH * u, u, MAXH, '#f9d7a0'); T(v1, x0 + C * u + 24 + C * u / 2, 70 + MAXH * u + 28, '앞', { 'font-size': 22 });
+  barsV(v1, p.s, x0 + 2 * C * u + 48, 70 + MAXH * u, u, MAXH, '#f9d7a0'); T(v1, x0 + 2 * C * u + 48 + R * u / 2, 70 + MAXH * u + 28, '옆', { 'font-size': 22 });
+  views(v1, H, 590, 330, 30, MAXH, '내가 쌓은 모양');
+  const okT = same(topOf(H), p.top), okF = same(frontOf(H), p.f), okS = same(sideOf(H), p.s);
+  T(v1, 790, 590, `위 ${okT ? '맞음' : '다름'} · 앞 ${okF ? '맞음' : '다름'} · 옆 ${okS ? '맞음' : '다름'}`, { 'font-size': 24, fill: okT && okF && okS ? '#2f7e4b' : '#c0392b' });
+  editor($('#ed'), H, MAXH, () => { p.top.forEach((r, i) => r.forEach((v, j) => { if (!v) H[i][j] = 0; })); draw(); });
+  const n = countOf(H); let m = `쌓기나무 ${n}개`;
+  if (okT && okF && okS) { best.lo = best.lo === null ? n : Math.min(best.lo, n); best.hi = best.hi === null ? n : Math.max(best.hi, n); m += ' · 세 모양이 모두 맞습니다!'; }
+  if (best.lo !== null) m += `\n지금까지 찾은 것: 가장 적게 ${best.lo}개, 가장 많이 ${best.hi}개`;
+  $('#m1').textContent = m;
+}
+function onPz(v) { pi = +v; sel($('#pz'), PZ.map((p, i) => [i, p.name]), pi, onPz); reset(); }
+sel($('#pz'), PZ.map((p, i) => [i, p.name]), pi, onPz);
+$('#ans').onclick = () => { const cs = sol(PZ[pi]); $('#m2').textContent = `맞는 쌓기는 모두 ${cs.length}가지입니다. 가장 적게 ${Math.min(...cs)}개, 가장 많이 ${Math.max(...cs)}개입니다.\n가장 많을 때: 칸마다 앞 높이와 옆 높이 가운데 작은 수만큼 쌓습니다.`; };
+$('#b0').onclick = reset;
+$('#m1').style.whiteSpace = $('#m2').style.whiteSpace = 'pre-line';
+reset(); router({ 'd2b-1': () => draw() });
+}
+</script>
+</body></html>
