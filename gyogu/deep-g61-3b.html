@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 3-B 0을 내려 계속 나눌 수 있는 까닭 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 1학기 소수의 나눗셈. 남은 양을 10배 작은 단위로 쪼개며 소수점 아래 0을 내려 계속 나누는 까닭을 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#e8833a}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 1학기 3단원 소수의 나눗셈 · 끝까지 파기</p>
+<h1>0을 내려 계속 나눌 수 있는 까닭</h1>
+<p>나누고 남은 양을 10배 작은 단위로 쪼개면, 0을 하나 내린 것과 같아집니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d3b-1"><b>3B</b>단위 쪼개기</a></nav>
+<main class="wrap">
+<section class="sim" id="d3b-1">
+<h2>단위 쪼개기</h2>
+<p class="book">책 6학년 1학기 3단원 개념 04 · 끝까지 파기 3-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="남은 양을 10칸으로 쪼개어 다시 나누는 그림"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>나눗셈</b><span id="pr"></span></div>
+<div class="row"><button class="btn" id="b1">한 자리 나누기</button><button class="btn" id="b2">남은 것 쪼개기</button><button class="btn" id="b0">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>6.3 ÷ 5로 놓고 '한 자리 나누기'와 '남은 것 쪼개기'를 번갈아 눌러 봅니다.</li><li>나머지가 0이 될 때까지 몇 번 쪼갰는지 세어 봅니다.</li><li>1 ÷ 3으로 바꾸면 몇 번 쪼개도 끝나지 않나요?</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-14">성취기준 웹앱 [6수01-14]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#e8833a', OT = '#fbd3b0', GY = '#9aa3ad';
+const PR = [['6.3', 5], ['4.6', 4], ['3.4', 4], ['7', 4], ['2.1', 6], ['1', 3]];
+const UN = ['1', '0.1', '0.01', '0.001', '0.0001', '0.00001', '0.000001'];
+const MAXS = 5;
+let st = { p: 0 }, g;
+const v1 = $('#v1');
+function reset() {
+  const [s, n] = PR[st.p], [w, f = ''] = s.split('.');
+  // digits after the ones place that are given in the number
+  g = { n, digs: f.split('').map(Number), lv: 0, rem: 0, cur: +w, q: [], splits: 0, need: 'share', done: false, msg: '' };
+}
+const qStr = () => { if (!g.q.length) return '?'; const a = String(g.q[0]), b = g.q.slice(1).join(''); return b ? a + '.' + b : a; };
+function draw(msg) {
+  const [s, n] = PR[st.p]; v1.innerHTML = '';
+  T(v1, 500, 50, `${s} ÷ ${n}`, { 'font-size': 34, fill: NV });
+  // current amount to share, shown in units of UN[lv]
+  const u = UN[g.lv], c = (g.need == 'share' && !g.done) ? g.cur : g.rem;
+  T(v1, 500, 100, (g.need == 'share' && !g.done) ? `지금 나눌 양: ${u}이 ${c}개` : `남은 양: ${u}이 ${c}개`, { 'font-size': 26, fill: OR });
+  const shown = Math.min(c, 60), cols = 20;
+  for (let i = 0; i < shown; i++) {
+    const r = Math.floor(i / cols), k = i % cols;
+    S('rect', { x: 150 + k * 35, y: 125 + r * 40, width: 30, height: 32, rx: 4, fill: OT, stroke: OR, 'stroke-width': 2 }, v1);
+  }
+  if (c > 60) T(v1, 500, 270, `… 모두 ${c}개`, { 'font-size': 22 });
+  // the remainder being split into ten
+  if (g.need == 'split' && g.rem) {
+    T(v1, 500, 320, `남은 ${u} 하나를 10조각으로 쪼개면 ${UN[g.lv + 1] || '더 작은 단위'}이 10개`, { 'font-size': 22, fill: NV });
+    S('rect', { x: 250, y: 335, width: 500, height: 40, fill: '#fff', stroke: OR, 'stroke-width': 3 }, v1);
+    for (let i = 1; i < 10; i++) S('line', { x1: 250 + i * 50, y1: 335, x2: 250 + i * 50, y2: 375, stroke: OR, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, v1);
+  }
+  // quotient and remainder display
+  S('rect', { x: 150, y: 410, width: 700, height: 180, rx: 16, fill: '#fffaf3', stroke: '#e5d8c6', 'stroke-width': 2 }, v1);
+  T(v1, 500, 460, `몫: ${qStr()}`, { 'font-size': 34, fill: NV });
+  T(v1, 500, 510, `쪼갠 횟수(0을 내린 횟수): ${g.splits}번`, { 'font-size': 24, fill: GY });
+  T(v1, 500, 560, g.done ? (g.rem ? `여기서 멈춥니다. 나머지가 계속 남습니다.` : `나머지 0, 다 나누었습니다.`) : '', { 'font-size': 24, fill: OR });
+  $('#m1').textContent = msg || `${s}${['0','1','3','6','7','8'].includes(s.slice(-1)) ? '을' : '를'} ${n}명이 똑같이 나눕니다. '한 자리 나누기'부터 눌러 보세요.`;
+  $('#m1').style.whiteSpace = 'pre-line';
+}
+function share() {
+  if (g.done) return;
+  if (g.need != 'share') return draw(`남은 것이 있습니다. '남은 것 쪼개기'를 눌러 보세요.`);
+  const q = Math.floor(g.cur / g.n), r = g.cur - q * g.n, u = UN[g.lv];
+  g.q.push(q); g.rem = r;
+  let m = `${u}이 ${g.cur}개를 ${g.n}명에게 ${q}개씩 주면 ${r}개가 남습니다.`;
+  const more = g.lv < g.digs.length;
+  if (r == 0 && !more) { g.done = true; m += `\n다 나누었습니다. 몫은 ${qStr()}입니다.`; }
+  else if (g.splits >= MAXS && r) { g.done = true; m += `\n${g.splits}번 쪼개도 ${r}개가 또 남습니다. 이 나눗셈은 끝없이 이어집니다. 몫을 어림하여 나타냅니다.`; }
+  else { g.need = 'split'; m += r ? `\n남은 ${r}개를 더 작은 단위로 쪼개 봅니다.` : `\n다음 자리를 가져와 계속 나눕니다.`; }
+  draw(m);
+}
+function split() {
+  if (g.done) return;
+  if (g.need != 'split') return draw(`먼저 '한 자리 나누기'를 눌러 보세요.`);
+  const u = UN[g.lv], nu = UN[g.lv + 1], r = g.rem;
+  const given = g.lv < g.digs.length, add = given ? g.digs[g.lv] : 0;
+  if (!given && r) g.splits++;
+  g.lv++; g.cur = r * 10 + add; g.need = 'share';
+  let m = `${u}이 ${r}개는 ${nu}이 ${r * 10}개입니다.`;
+  m += given ? ` 원래 있던 ${nu} ${add}개를 더하면 ${g.cur}개입니다.` : ` 더할 수가 없으니 0을 하나 내린 것과 같습니다. 크기는 그대로입니다.`;
+  draw(m);
+}
+const lab = PR.map((x, i) => [i, `${x[0]} ÷ ${x[1]}`]);
+const onP = v => { st.p = +v; sel($('#pr'), lab, st.p, onP); reset(); draw(); };
+sel($('#pr'), lab, 0, onP);
+$('#b1').onclick = share; $('#b2').onclick = split; $('#b0').onclick = () => { reset(); draw(); };
+reset(); router({ 'd3b-1': () => draw() }); draw();
+}
+</script>
+</body></html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 2-A 전개도가 접히는 조건 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 각기둥과 각뿔 각기둥의 전개도에서 두 밑면을 붙이는 자리를 바꾸어 접히는지 확인하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2fa67a}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2단원 각기둥과 각뿔 · 끝까지 파기</p>
+<h1>전개도가 접히는 조건</h1>
+<p>옆면 띠에 밑면 두 개를 붙이는 자리를 바꾸어 보고, 접었을 때 각기둥이 되는지 확인합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d2a-1"><b>2-A</b>전개도 접기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d2a-1">
+<h2>전개도 접기</h2>
+<p class="book">책 6학년 2단원 개념 03 · 끝까지 파기 2-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="옆면 띠와 두 밑면으로 이루어진 각기둥 전개도"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>각기둥</b><span id="kind"></span></div>
+<div class="row"><b>밑면 ㉠</b><span id="pa"></span></div>
+<div class="row"><b>밑면 ㉡</b><span id="pb"></span></div>
+<div class="row"><button class="btn go" id="fold">접기</button><button class="btn" id="reset">펼치기</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+<p class="msg" id="found"></p>
+</div></div>
+<ol class="qs"><li>밑면 두 개의 자리를 바꾸어 봅니다. 띠 위쪽에 하나, 아래쪽에 하나 있으면 어떻게 되나요?</li><li>'접기'를 눌러 겹치는 면이 생기는 배치를 찾아봅니다.</li><li>접히는 배치를 세 가지 찾아 공책에 그려 봅니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-06">성취기준 웹앱 [6수03-06]으로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', BASE = '#bfe3d0', SIDE = '#ffffff', OR = '#e8833a', BAD = '#c94b4b';
+const NAME = { 3: '삼각기둥', 4: '사각기둥', 5: '오각기둥', 6: '육각기둥' };
+const EDGE = ['#e8833a', '#2f6fc9', '#8a58a8', '#d8a21c', '#c94b9b', '#2c9db0'];
+let st = { n: 4, a: [0, 'top'], b: [0, 'bottom'], folded: false, found: new Set() };
+const v1 = $('#v1');
+function polyOn(x0, x1, y, n, up) {
+  // 변 (x0,y)-(x1,y) 위(up) 또는 아래에 정n각형
+  const s = x1 - x0, R = s / (2 * Math.sin(Math.PI / n)), ap = s / (2 * Math.tan(Math.PI / n));
+  const cx = (x0 + x1) / 2, cy = y + (up ? -ap : ap), pts = [];
+  const a0 = Math.atan2(y - cy, x0 - cx);
+  for (let i = 0; i < n; i++) { const t = a0 + (up ? 1 : -1) * 2 * Math.PI * i / n; pts.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]); }
+  return pts;
+}
+function draw() {
+  const { n, a, b, folded } = st; v1.innerHTML = '';
+  const w = Math.min(130, 760 / n), H = 170, x0 = 500 - n * w / 2, y0 = 225;
+  const bad = a[1] == b[1];
+  // 옆면 띠
+  for (let i = 0; i < n; i++) {
+    S('rect', { x: x0 + i * w, y: y0, width: w, height: H, fill: SIDE, stroke: NV, 'stroke-width': 3 }, v1);
+    T(v1, x0 + i * w + w / 2, y0 + H / 2 + 8, `옆면 ${i + 1}`, { 'font-size': 20, fill: '#7a8699' });
+  }
+  // 밑면
+  [[a, '㉠'], [b, '㉡']].forEach(([[i, side], lab], k) => {
+    const up = side == 'top', y = up ? y0 : y0 + H;
+    const pts = polyOn(x0 + i * w, x0 + (i + 1) * w, y, n, up);
+    const red = folded && bad && k == 1;
+    S('polygon', { points: pts.map(p => p.join(',')).join(' '), fill: red ? '#f6d2d2' : BASE, stroke: red ? BAD : NV, 'stroke-width': 3 }, v1);
+    const cx = pts.reduce((s, p) => s + p[0], 0) / n, cy = pts.reduce((s, p) => s + p[1], 0) / n;
+    T(v1, cx, cy + 9, lab, { 'font-size': 26, fill: NV });
+  });
+  if (folded) {
+    // 만나는 변 짝: 띠 양 끝 세로 변
+    S('line', { x1: x0, y1: y0, x2: x0, y2: y0 + H, stroke: OR, 'stroke-width': 8 }, v1);
+    S('line', { x1: x0 + n * w, y1: y0, x2: x0 + n * w, y2: y0 + H, stroke: OR, 'stroke-width': 8 }, v1);
+    T(v1, 500, 600, '주황 변 두 개가 만나 세로 모서리 하나가 됩니다.', { 'font-size': 22, fill: OR });
+    if (!bad) {
+      for (let i = 0; i < n; i++) {
+        S('line', { x1: x0 + i * w + 4, y1: y0, x2: x0 + (i + 1) * w - 4, y2: y0, stroke: EDGE[i], 'stroke-width': 6 }, v1);
+        S('line', { x1: x0 + i * w + 4, y1: y0 + H, x2: x0 + (i + 1) * w - 4, y2: y0 + H, stroke: EDGE[i], 'stroke-width': 6 }, v1);
+      }
+    } else {
+      const [i] = b, up = b[1] == 'top';
+      const cx = x0 + i * w + w / 2, cy = up ? y0 - w * 0.55 : y0 + H + w * 0.55;
+      S('path', { d: `M${cx - 26},${cy - 26} L${cx + 26},${cy + 26} M${cx + 26},${cy - 26} L${cx - 26},${cy + 26}`, stroke: BAD, 'stroke-width': 7, 'stroke-linecap': 'round' }, v1);
+    }
+  }
+  const key = `${n}:${[a, b].map(x => x[1] == 'top' ? 't' + x[0] : 'b' + x[0]).sort().join(',')}`;
+  if (folded && !bad) st.found.add(key);
+  $('#m1').innerHTML = !folded ? `${NAME[n]} 전개도입니다. 밑면 ㉠, ㉡을 붙일 옆면과 위·아래를 고른 뒤 <b>접기</b>를 눌러 보세요.`
+    : bad ? `<span class="no">접히지 않습니다.</span> 두 밑면이 모두 띠의 ${a[1] == 'top' ? '위' : '아래'}쪽에 있어 같은 자리로 접혀 겹치고, 반대쪽은 뚫려 있습니다.`
+    : `<span class="ok">${NAME[n]}가 됩니다.</span> 밑면 하나는 띠 위쪽, 하나는 아래쪽에 있어 서로 마주 보는 자리로 접힙니다. 같은 색 변끼리 만나 모서리가 됩니다.`;
+  const mine = [...st.found].filter(k => k.startsWith(n + ':')).length;
+  $('#found').innerHTML = `찾은 접히는 배치(${NAME[n]}): <b>${mine}</b>가지`;
+}
+function controls() {
+  const n = st.n;
+  sel($('#kind'), [3, 4, 5, 6].map(k => [k, NAME[k]]), n, v => { st.n = +v; st.a = [0, 'top']; st.b = [0, 'bottom']; st.folded = false; controls(); draw(); });
+  ['a', 'b'].forEach(k => {
+    const opts = [];
+    for (let i = 0; i < n; i++) { opts.push([`${i}:top`, `${i + 1} 위`]); opts.push([`${i}:bottom`, `${i + 1} 아래`]); }
+    sel($('#p' + k), opts, st[k].join(':'), v => { const [i, s] = v.split(':'); st[k] = [+i, s]; st.folded = false; controls(); draw(); });
+  });
+}
+$('#fold').onclick = () => { st.folded = true; draw(); };
+$('#reset').onclick = () => { st.folded = false; draw(); };
+router({ 'd2a-1': () => { controls(); draw(); } });
+controls(); draw();
+}
+</script>
+</body></html>

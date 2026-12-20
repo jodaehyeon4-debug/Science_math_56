@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 2-B 각기둥의 모서리가 ■ × 3인 까닭 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 각기둥과 각뿔 각기둥의 모서리를 위 밑면, 아래 밑면, 세로 세 무리로 색칠하며 세는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2fa67a}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2단원 각기둥과 각뿔 · 끝까지 파기</p>
+<h1>각기둥의 모서리가 ■ × 3인 까닭</h1>
+<p>모서리를 하나씩 눌러 색칠하면 위 밑면, 아래 밑면, 세로 세 무리로 나뉩니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d2b-1"><b>2-B</b>모서리 색칠하기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d2b-1">
+<h2>모서리 색칠하기</h2>
+<p class="book">책 6학년 2단원 개념 07 · 끝까지 파기 2-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="모서리를 눌러 색칠하는 각기둥"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>밑면의 변</b><input type="range" id="n" min="3" max="10" value="5"><output id="on">5</output></div>
+<div class="row"><button class="btn" id="gt">위 밑면 모두</button><button class="btn" id="gb">아래 밑면 모두</button><button class="btn" id="gv">세로 모두</button></div>
+<div class="row"><button class="btn" id="reset">지우기</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>밑면의 변의 수를 3부터 10까지 바꾸어 봅니다.</li><li>위, 아래, 세로 모서리 단추를 하나씩 눌러 색칠해 봅니다. 모서리를 직접 눌러도 됩니다.</li><li>세 색의 모서리 수가 언제나 같은지 확인합니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-05">성취기준 웹앱 [6수03-05]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', GR = '#b7c0cc';
+const COL = { top: '#e8833a', bottom: '#2f6fc9', vert: '#2fa67a' };
+const LAB = { top: '위 밑면', bottom: '아래 밑면', vert: '세로' };
+const NAME = n => ({ 3: '삼', 4: '사', 5: '오', 6: '육', 7: '칠', 8: '팔', 9: '구', 10: '십' }[n] + '각기둥');
+let st = { n: 5, on: new Set() };
+const v1 = $('#v1');
+function draw() {
+  const { n, on } = st; v1.innerHTML = '';
+  const cx = 500, R = 230, ry = 0.32, yt = 150, yb = 470;
+  const ang = i => Math.PI / 2 + 2 * Math.PI * i / n + Math.PI / n + 0.3;
+  const P = (i, y) => { const t = ang(i); return [cx + R * Math.cos(t), y + R * ry * Math.sin(t)]; };
+  const back = i => Math.sin(ang(i)) < -1e-6;  // 뒤쪽 꼭짓점
+  const xs = Array.from({ length: n }, (_, i) => P(i, yt)[0]), xmin = Math.min(...xs), xmax = Math.max(...xs);
+  const side = i => Math.abs(xs[i] - xmin) < 1e-6 || Math.abs(xs[i] - xmax) < 1e-6;  // 옆 윤곽 꼭짓점은 보임
+  const edges = [];
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, hid = Math.sin(ang(i) + Math.PI / n) < 0;  // 밑면 변: 가운데가 뒤쪽이면 숨은 선
+    edges.push(['top', i, P(i, yt), P(j, yt), false]);
+    edges.push(['bottom', i, P(i, yb), P(j, yb), hid]);
+    edges.push(['vert', i, P(i, yt), P(i, yb), back(i) && !side(i)]);
+  }
+  S('polygon', { points: Array.from({ length: n }, (_, i) => P(i, yt).join(',')).join(' '), fill: '#e7f5ee' }, v1);
+  edges.forEach(([g, i, a, b, hid]) => {
+    const k = g + i, c = on.has(k);
+    S('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c ? COL[g] : (hid ? GR : NV), 'stroke-width': c ? 9 : 4, 'stroke-dasharray': hid ? '12 9' : 'none', 'stroke-linecap': 'round' }, v1);
+    const hit = S('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: 'transparent', 'stroke-width': 26, style: 'cursor:pointer' }, v1);
+    hit.onclick = () => { on.has(k) ? on.delete(k) : on.add(k); draw(); };
+  });
+  const cnt = g => [...on].filter(k => k.startsWith(g)).length;
+  const t = cnt('top'), b = cnt('bottom'), v = cnt('vert');
+  const all = t + b + v == 3 * n;
+  $('#m1').innerHTML = `${NAME(n)}: 밑면의 변 <b>${n}</b>개<br>` +
+    ['top', 'bottom', 'vert'].map(g => `<span style="color:${COL[g]}">■</span> ${LAB[g]} ${cnt(g)} / ${n}`).join('<br>') +
+    `<br>색칠한 모서리 ${t + b + v}개` + (all ? `<br><span class="ok">모서리 = ${n} + ${n} + ${n} = ${n} × 3 = ${3 * n}</span>` : '<br>보이지 않는 모서리(점선)도 빠뜨리지 말고 눌러 보세요.');
+}
+const group = g => { for (let i = 0; i < st.n; i++) st.on.add(g + i); draw(); };
+$('#gt').onclick = () => group('top'); $('#gb').onclick = () => group('bottom'); $('#gv').onclick = () => group('vert');
+$('#reset').onclick = () => { st.on.clear(); draw(); };
+$('#n').oninput = () => { st.n = +$('#n').value; $('#on').textContent = st.n; st.on.clear(); draw(); };
+router({ 'd2b-1': () => draw() });
+draw();
+}
+</script>
+</body></html>

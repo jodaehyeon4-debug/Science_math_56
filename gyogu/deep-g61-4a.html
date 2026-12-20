@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 4-A 몇 배로 비교해야 하는 까닭 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 비와 비율 레몬에이드 잔 수를 바꾸며 차와 몇 배 관계를 비교하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#7b6bd6}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 4단원 비와 비율 · 끝까지 파기</p>
+<h1>몇 배로 비교해야 하는 까닭</h1>
+<p>잔 수를 늘리며 레몬즙과 물을 섞어 봅니다. 맛을 지키는 것은 차일까요, 몇 배일까요?</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d4a-1"><b>4-A</b>레몬에이드 섞기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d4a-1">
+<h2>레몬에이드 섞기</h2>
+<p class="book">책 6학년 4단원 개념 01 · 끝까지 파기 4-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="잔 수에 따라 레몬즙과 물을 섞은 컵"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>잔 수</b><input type="range" id="k" min="1" max="5" value="1"><output id="ok">1</output></div>
+<div class="row"><b>물 넣는 법</b><span id="mode"></span></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>잔 수를 1, 2, 3으로 바꾸며 컵 색을 봅니다.</li><li>'차 지키기'를 켜고 같은 일을 해 봅니다. 색이 어떻게 달라지나요?</li><li>색이 그대로인 경우를 나눗셈 식으로 써 봅니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m02-02">성취기준 웹앱 [6수02-02]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', LJ = '#f6b98a', WB = '#bfdcf5';
+const fmtR = (a, b) => { const g = gcd(a, b); let d = b / g, n = a / g; let t = d; while (t % 2 == 0) t /= 2; while (t % 5 == 0) t /= 5;
+  return t == 1 ? String(Math.round(a / b * 1e6) / 1e6) : `${n}/${d}(약 ${(a / b).toFixed(2)})`; };
+let st = { k: 1, mode: 'mul' };
+const v1 = $('#v1');
+const mix = (j, w) => { const t = j / (j + w); const a = [255, 248, 225], b = [246, 200, 60]; const f = Math.min(1, t / 0.5); return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * f)).join(',')})`; };
+function cup(x, y, w, h, col, lab) {
+  S('path', { d: `M${x} ${y} L${x + w} ${y} L${x + w - 18} ${y + h} L${x + 18} ${y + h} Z`, fill: col, stroke: NV, 'stroke-width': 4 }, v1);
+  T(v1, x + w / 2, y + h + 40, lab, { 'font-size': 26 });
+}
+function bars(x, y, n, col, cell, lab) {
+  T(v1, x - 14, y + 26, lab, { 'text-anchor': 'end', 'font-size': 24 });
+  for (let i = 0; i < n; i++) S('rect', { x: x + i * cell, y, width: cell, height: 36, fill: col, stroke: NV, 'stroke-width': 1.5 }, v1);
+  T(v1, x + n * cell + 30, y + 27, String(n), { 'font-size': 26, fill: NV });
+}
+function draw() {
+  const { k, mode } = st; v1.innerHTML = '';
+  const j = 2 * k, w = mode == 'mul' ? 6 * k : 2 * k + 4;
+  cup(90, 60, 170, 210, mix(2, 6), '한 잔(2 : 6)');
+  cup(320, 60, 170, 210, mix(j, w), `${k}잔 분량`);
+  const cell = Math.min(26, 760 / 30);
+  bars(150, 380, j, LJ, cell, '레몬즙'); bars(150, 440, w, WB, cell, '물');
+  T(v1, 560, 120, `레몬즙 ${j}스푼, 물 ${w}스푼`, { 'text-anchor': 'start', 'font-size': 30, fill: NV });
+  T(v1, 560, 175, `차: ${w} − ${j} = ${w - j}`, { 'text-anchor': 'start', 'font-size': 28 });
+  const r = w / j, rs = fmtR(w, j);
+  T(v1, 560, 225, `몇 배: ${w} ÷ ${j} = ${rs}`, { 'text-anchor': 'start', 'font-size': 28, fill: r == 3 ? '#3f9e5a' : '#d0582a' });
+  const same = r == 3;
+  $('#m1').textContent = same ? `물이 레몬즙의 3배라서 한 잔과 맛(색)이 같습니다.` : `차는 4로 그대로지만 물이 레몬즙의 ${rs}배라서 한 잔보다 진하고 시큼합니다.`;
+}
+$('#k').oninput = e => { st.k = +e.target.value; $('#ok').textContent = st.k; draw(); };
+const OPTS = [['mul', '몇 배 지키기'], ['sub', '차 지키기']];
+const onMode = v => { st.mode = v; sel($('#mode'), OPTS, v, onMode); draw(); };
+sel($('#mode'), OPTS, st.mode, onMode);
+router({}); draw();
+}
+</script>
+</body></html>

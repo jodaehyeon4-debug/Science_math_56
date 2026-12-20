@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 1-B ÷ 3을 × 1/3로 바꿔도 되는 까닭 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 분수의 나눗셈 (분수)÷(자연수)를 분수의 곱셈으로 바꾸는 까닭을 넓이 띠를 가로로 잘라 확인하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2f6fc9}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 1단원 분수의 나눗셈 · 끝까지 파기</p>
+<h1>÷ 3을 × 1/3로 바꿔도 되는 까닭</h1>
+<p>색칠한 분수를 가로로 똑같이 잘라 한 줄만 가지면, 그 양은 처음 분수의 (1/나누는 수)입니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d1b-1"><b>1-B</b>분수 띠 나누기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d1b-1">
+<h2>분수 띠 나누기</h2>
+<p class="book">책 6학년 1단원 개념 05 · 끝까지 파기 1-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="넓이가 1인 띠에 분수를 칠하고 가로로 잘라 나누는 판"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<p class="note">나누어지는 분수</p>
+<div class="row"><b>분자</b><input type="range" id="n" min="1" max="9" value="3"><output id="on">3</output></div>
+<div class="row"><b>분모</b><input type="range" id="d" min="2" max="10" value="4"><output id="od">4</output></div>
+<div class="row"><b>나누는 수</b><input type="range" id="k" min="2" max="6" value="2"><output id="ok">2</output></div>
+<div class="row"><button class="btn go" id="step">다음 단계</button><button class="btn" id="reset">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>{{3/4}}, 나누는 수 2로 놓고 끝까지 해 보세요. 진한 칸은 전체 몇 칸 중 몇 칸인가요?</li><li>나누는 수만 바꿔 보세요. 1 전체의 칸 수는 어떻게 바뀌나요?</li><li>진한 칸 수와 전체 칸 수로 곱셈식을 써 보세요.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-11">성취기준 웹앱 [6수01-11]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', FILL = '#f6b98a', DARK = '#e8833a';
+let st = { n: 3, d: 4, k: 2, s: 0 };
+const v1 = $('#v1');
+function draw() {
+  const { n, d, k, s } = st; v1.innerHTML = '';
+  const X = 120, Y = 70, W = 760, H = 420, cw = W / d, rh = H / k;
+  for (let i = 0; i < d; i++) for (let j = 0; j < (s >= 1 ? k : 1); j++) {
+    const h = s >= 1 ? rh : H, y = Y + j * h;
+    const col = i < n, dark = s >= 2 && col && j == 0;
+    S('rect', { x: X + i * cw, y, width: cw, height: h, fill: dark ? DARK : col ? FILL : '#fff', stroke: NV, 'stroke-width': 1.5 }, v1);
+  }
+  S('rect', { x: X, y: Y, width: W, height: H, fill: 'none', stroke: NV, 'stroke-width': 4 }, v1);
+  T(v1, X + W / 2, Y + H + 40, '1 전체', { fill: '#7a6450' });
+  S('line', { x1: X, y1: Y - 20, x2: X + n * cw, y2: Y - 20, stroke: DARK, 'stroke-width': 3 }, v1);
+  T(v1, X + n * cw / 2, Y - 30, `${n}/${d}`, { fill: DARK, 'font-size': 26 });
+  if (s >= 1) T(v1, X + W + 55, Y + rh / 2 + 8, `${k}줄`, { fill: '#2c9db0', 'font-size': 24 });
+  const tot = d * k, g = gcd(n, tot);
+  const red = g > 1 ? ` = ${fracH(n / g, tot / g)}` : '';
+  $('#m1').innerHTML = [
+    `1 전체를 ${d}칸으로 나누어 ${n}칸을 칠했습니다. 칠한 부분이 ${fracH(n, d)}입니다. <b>다음 단계</b>를 눌러 ${k}로 나누어 보세요.`,
+    `가로로 ${k}줄로 똑같이 잘랐습니다. 이제 1 전체는 ${d} × ${k} = <b>${tot}칸</b>입니다.`,
+    `칠한 부분을 ${k}묶음으로 나눈 한 묶음(맨 윗줄)을 진하게 칠했습니다. 진한 칸은 ${n}칸입니다.<br>` +
+      `<span class="ok">${fracH(n, d)} ÷ ${k} = ${fracH(n, d)} × ${fracH(1, k)} = ${fracH(n, d + '×' + k)} = ${fracH(n, tot)}${red}</span><br>` +
+      `${k}로 나누기는 ${k}묶음 가운데 한 묶음, 곧 ${fracH(1, k)}을 가지는 것과 같습니다.`][s];
+  $('#step').disabled = s == 2;
+}
+function setv() { st.d = +$('#d').value; st.n = Math.min(+$('#n').value, st.d); $('#n').max = st.d; $('#n').value = st.n; st.k = +$('#k').value;
+  $('#on').textContent = st.n; $('#od').textContent = st.d; $('#ok').textContent = st.k; st.s = 0; draw(); }
+['#n', '#d', '#k'].forEach(q => $(q).oninput = setv);
+$('#step').onclick = () => { if (st.s < 2) { st.s++; draw(); } };
+$('#reset').onclick = () => { st.s = 0; draw(); };
+qsFrac();
+router({ 'd1b-1': () => draw() });
+draw();
+}
+</script>
+</body></html>

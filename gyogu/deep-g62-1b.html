@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 1-B 1보다 작은 수로 나누면 몫이 커지는 까닭 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 2학기 분수의 나눗셈 물을 여러 크기의 컵으로 떠내며 나누는 수와 몫의 크기를 비교하는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#3c8ddb}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2학기 1단원 분수의 나눗셈 · 끝까지 파기</p>
+<h1>1보다 작은 수로 나누면 몫이 커지는 까닭</h1>
+<p>컵 크기를 바꾸며 물을 떠냅니다. 컵이 작을수록 더 여러 번 떠야 합니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션">
+<a href="#d1b-1"><b>1B</b>컵으로 떠내기</a>
+</nav>
+<main class="wrap">
+<section class="sim" id="d1b-1">
+<h2>컵으로 떠내기</h2>
+<p class="book">책 6학년 2학기 1단원 개념 07 · 끝까지 파기 1-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 620" role="img" aria-label="물을 컵으로 떠내는 횟수를 보여 주는 수직선"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>물</b><span id="tot"></span></div>
+<div class="row"><b>컵 크기</b><span id="cup"></span></div>
+<div class="row"><button class="btn" id="go">떠내기</button><button class="btn" id="b0">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>물 2 L, 컵 1/2 L로 놓고 '떠내기'를 눌러 봅니다.</li><li>컵 크기를 1 L, 3/2 L로 바꾸며 횟수를 봅니다.</li><li>횟수가 2보다 많아지는 컵 크기는 언제인지 말해 봅니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m01-11">성취기준 웹앱 [6수01-11]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#e8833a', BT = '#bfdcf5', BD = '#3c8ddb';
+const fr = (n, d) => { const g = gcd(n, d); n /= g; d /= g; return d == 1 ? `${n}` : `${n}/${d}`; };
+const TOT = [2, 3, 6], CUPS = [[1, 4], [1, 2], [3, 4], [1, 1], [3, 2], [2, 1]];
+let st = { t: 0, c: 1, k: 0 };
+const v1 = $('#v1');
+function draw() {
+  const T0 = TOT[st.t], [cn, cd] = CUPS[st.c]; v1.innerHTML = '';
+  const x0 = 70, W = 860, y = 330, unit = W / T0, step = unit * cn / cd;
+  S('line', { x1: x0, y1: y, x2: x0 + W, y2: y, stroke: NV, 'stroke-width': 4 }, v1);
+  for (let i = 0; i <= T0; i++) { S('line', { x1: x0 + i * unit, y1: y - 14, x2: x0 + i * unit, y2: y + 14, stroke: NV, 'stroke-width': 3 }, v1); T(v1, x0 + i * unit, y + 48, `${i} L`, { 'font-size': 24 }); }
+  const full = Math.floor(T0 * cd / cn + 1e-9), shown = Math.min(st.k, full);
+  for (let j = 0; j < shown; j++) {
+    const xa = x0 + j * step;
+    S('path', { d: `M${xa + 3} ${y - 6} Q${xa + step / 2} ${y - 90} ${xa + step - 3} ${y - 6}`, fill: 'none', stroke: OR, 'stroke-width': 4 }, v1);
+    if (step > 30) T(v1, xa + step / 2, y - 60, String(j + 1), { 'font-size': 22, fill: OR });
+  }
+  // 컵
+  const ch = 70 + 60 * cn / cd;
+  S('path', { d: `M820 ${150 - ch} L900 ${150 - ch} L890 150 L830 150 Z`, fill: BT, stroke: NV, 'stroke-width': 3 }, v1);
+  T(v1, 860, 186, `${fr(cn, cd)} L 컵`, { 'font-size': 24 });
+  const q = fr(T0 * cd, cn);
+  let msg = `물 ${T0} L를 ${fr(cn, cd)} L 컵으로 떠냅니다. '떠내기'를 눌러 보세요.`;
+  if (st.k > 0) msg = `${shown}번 떠냈습니다.`;
+  if (st.k >= full) msg = `${T0} ÷ ${fr(cn, cd)} = ${q}. ` + (cn < cd ? `컵이 1 L보다 작아서 ${T0}번보다 많이 떠야 합니다.` : cn == cd ? `컵이 1 L라서 ${T0}번입니다.` : `컵이 1 L보다 커서 ${T0}번보다 적게 뜹니다.`) + (T0 * cd % cn ? ' (마지막 한 번은 컵을 다 채우지 못합니다.)' : '');
+  $('#m1').textContent = msg;
+}
+const onT = v => { st.t = +v; st.k = 0; sel($('#tot'), TOT.map((x, i) => [i, `${x} L`]), st.t, onT); draw(); };
+const onC = v => { st.c = +v; st.k = 0; sel($('#cup'), CUPS.map((x, i) => [i, `${fr(x[0], x[1])} L`]), st.c, onC); draw(); };
+onT(0); onC(1);
+let timer = null;
+$('#go').onclick = () => { clearInterval(timer); st.k = 0; const [cn, cd] = CUPS[st.c], full = Math.floor(TOT[st.t] * cd / cn + 1e-9); timer = setInterval(() => { st.k++; draw(); if (st.k >= full) clearInterval(timer); }, 260); };
+$('#b0').onclick = () => { clearInterval(timer); st.k = 0; draw(); };
+router({ 'd1b-1': () => draw() }); draw();
+}
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 6-B 1 m³는 왜 1000000 cm³일까 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 1학기 직육면체의 겉넓이와 부피. 한 모서리를 1 cm, 10 cm, 1 m로 키우며 1 cm³가 몇 개 들어가는지 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2c9db0}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 1학기 6단원 직육면체의 겉넓이와 부피 · 끝까지 파기</p>
+<h1>1 m³는 왜 1000000 cm³일까</h1>
+<p>정육면체의 한 모서리를 키우며 1 cm³ 쌓기나무가 한 줄, 한 층, 전체에 몇 개 들어가는지 셉니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d6b-1"><b>6B</b>단위 키우기</a></nav>
+<main class="wrap">
+<section class="sim" id="d6b-1">
+<h2>단위 키우기</h2>
+<p class="book">책 6학년 1학기 6단원 개념 07 · 끝까지 파기 6-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 640" role="img" aria-label="한 모서리의 길이에 따른 정육면체와 1 cm³ 개수"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>한 모서리</b><span id="cs"></span></div>
+<div class="row"><button class="btn" id="bx">10배 키우기</button><button class="btn" id="b0">처음부터</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>한 모서리의 길이를 1 cm, 10 cm, 1 m로 바꾸어 봅니다.</li><li>줄, 층, 전체의 쌓기나무 개수가 어떻게 바뀌는지 봅니다.</li><li>길이가 10배가 될 때 부피가 몇 배가 되는지 확인합니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-18">성취기준 웹앱 [6수03-18]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', UC = '#2c9db0', OR = '#e8833a';
+const SIDES = [[1, '1 cm'], [2, '2 cm'], [5, '5 cm'], [10, '10 cm'], [100, '1 m (100 cm)']];
+let st = { i: 0 };
+const v1 = $('#v1');
+const K = 0.5, CS = Math.cos(Math.PI * 35 / 180), SN = Math.sin(Math.PI * 35 / 180);
+const fmt = n => String(n);
+function draw() {
+  v1.innerHTML = '';
+  const n = SIDES[st.i][0], g = Math.min(n, 10);      // 그리는 칸 수(100 cm는 10 cm 블록 10칸)
+  const u = 400 / (g * (1 + K * CS)), ox = 80, oy = 560;
+  const P = (x, y, z) => [ox + (x + y * K * CS) * u, oy - (z + y * K * SN) * u];
+  const poly = (pts, f, sw) => S('polygon', { points: pts.map(p => p.join(',')).join(' '), fill: f, stroke: NV, 'stroke-width': sw || 1.2 }, v1);
+  poly([P(0, 0, 0), P(g, 0, 0), P(g, 0, g), P(0, 0, g)], '#e3f5f8', 2.5);
+  poly([P(0, 0, g), P(g, 0, g), P(g, g, g), P(0, g, g)], '#c6eaf0', 2.5);
+  poly([P(g, 0, 0), P(g, g, 0), P(g, g, g), P(g, 0, g)], '#a9dce6', 2.5);
+  const ln = (p, q) => S('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: '#8a94a3', 'stroke-width': 1 }, v1);
+  for (let k = 1; k < g; k++) {
+    ln(P(k, 0, 0), P(k, 0, g)); ln(P(0, 0, k), P(g, 0, k));
+    ln(P(0, 0, g).map((v, j) => v), P(0, 0, g)); ln(P(k, 0, g), P(k, g, g)); ln(P(0, k, g), P(g, k, g));
+    ln(P(g, k, 0), P(g, k, g)); ln(P(g, 0, k), P(g, g, k));
+  }
+  // 1 cm³ 한 칸 강조
+  const c = n >= 10 ? 1 / (n / 10) : 1;   // 그림 칸 하나 = (n/g) cm
+  poly([P(0, 0, 0), P(c, 0, 0), P(c, 0, c), P(0, 0, c)], OR, 1);
+  const p0 = P(c, 0, c);
+  S('line', { x1: p0[0], y1: p0[1], x2: p0[0] + 60, y2: p0[1] - 60, stroke: OR, 'stroke-width': 2 }, v1);
+  T(v1, p0[0] + 64, p0[1] - 64, '1 cm³', { 'font-size': 28, fill: OR, 'text-anchor': 'start' });
+  const b = P(g / 2, 0, 0); T(v1, b[0], b[1] + 44, `한 모서리 ${SIDES[st.i][1]}`, { 'font-size': 30, fill: NV });
+  if (n === 100) T(v1, b[0], b[1] + 78, '그림의 한 칸은 10 cm (1000 cm³)', { 'font-size': 24, fill: '#8a94a3' });
+  // 오른쪽 계산
+  const tx = 640, rows = [['한 줄', `${n}`, n], ['한 층', `${n} × ${n}`, n * n], ['전체', `${n} × ${n} × ${n}`, n * n * n]];
+  rows.forEach(([a, e, v], k) => {
+    const y = 120 + k * 120;
+    S('rect', { x: tx, y: y - 60, width: 330, height: 100, rx: 10, fill: k === 2 ? '#c6eaf0' : '#f2f6f9', stroke: UC, 'stroke-width': 2 }, v1);
+    T(v1, tx + 165, y - 22, `${a}: ${e}`, { 'font-size': 26, fill: NV });
+    T(v1, tx + 165, y + 22, `${fmt(v)}개`, { 'font-size': 34, fill: k === 2 ? UC : NV });
+  });
+  $('#m1').textContent = `한 모서리 ${SIDES[st.i][1]}인 정육면체에는 1 cm³가 ${fmt(n * n * n)}개 들어갑니다.` +
+    (n === 1 ? '' : `\n한 모서리가 ${n}배이면 부피는 ${n} × ${n} × ${n} = ${fmt(n * n * n)}배입니다.`) + (n === 100 ? '\n그래서 1 m³ = 1000000 cm³입니다.' : '');
+  $('#m1').style.whiteSpace = 'pre-line';
+}
+const os = SIDES.map((s, i) => [i, s[1]]);
+const onS = v => { st.i = +v; sel($('#cs'), os, st.i, onS); draw(); };
+sel($('#cs'), os, 0, onS);
+$('#bx').onclick = () => { st.i = st.i === 0 ? 3 : st.i < 3 ? 3 : 4; sel($('#cs'), os, st.i, onS); draw(); };
+$('#b0').onclick = () => { st.i = 0; sel($('#cs'), os, st.i, onS); draw(); };
+router({ 'd6b-1': () => draw() }); draw();
+}
+</script>
+</body></html>
