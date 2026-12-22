@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 5-A 원주율은 왜 원마다 같을까 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 2학기 원의 둘레와 넓이. 원을 한 바퀴 굴려 원주를 재고 정다각형으로 원주율에 가까워지는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#d9577a} input[type=range]{width:100%;accent-color:var(--u);min-height:32px} .msg{white-space:pre-line}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2학기 5단원 원의 둘레와 넓이 · 끝까지 파기</p>
+<h1>원주율은 왜 원마다 같을까</h1>
+<p>원을 한 바퀴 굴리고, 정다각형의 변을 늘려 원주율에 다가갑니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d5a-1"><b>5A</b>굴려서 원주율 찾기</a></nav>
+<main class="wrap">
+<section class="sim" id="d5a-1">
+<h2>굴려서 원주율 찾기</h2>
+<p class="book">책 6학년 2학기 5단원 개념 02 · 끝까지 파기 5-A ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 640" role="img" aria-label="자 위에서 한 바퀴 구르는 원과 원 안의 정다각형 그림"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>지름</b><span id="di"></span></div>
+<div class="row"><button class="btn" id="b1">한 바퀴 굴리기</button><button class="btn" id="b0">되돌리기</button></div>
+<div class="row"><b>정다각형의 변</b><span id="ng"></span></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>지름을 고르고 '한 바퀴 굴리기'를 눌러 굴러간 거리를 봅니다.</li><li>지름을 바꾸어도 (원주) ÷ (지름)이 그대로인지 확인합니다.</li><li>정다각형의 변의 수를 늘려 3.14에 가까워지는 것을 봅니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-15">성취기준 웹앱 [6수03-15]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#e8833a', OT = '#fbd3b0', BL = '#2f6fc9', BT = '#cfe0f7', GR = '#2f9e6a', GT = '#cdeedd', PK = '#d6568a', PT = '#f7c9dc', TL = '#1f8597', TT = '#bfe3e9', TB = '#e6f5f8', GY = '#8a8f99';
+const v1 = $('#v1'), say = s => { $('#m1').textContent = s; };
+const L = (x1, y1, x2, y2, c = NV, w = 3, d) => S('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w, ...(d ? { 'stroke-dasharray': d } : {}) }, v1);
+const R = (x, y, w, h, f, s = NV, sw = 3) => S('rect', { x, y, width: Math.max(0, w), height: h, fill: f, stroke: s, 'stroke-width': sw }, v1);
+const P = (d, f = 'none', s = NV, w = 3, da) => S('path', { d, fill: f, stroke: s, 'stroke-width': w, 'stroke-linejoin': 'round', ...(da ? { 'stroke-dasharray': da } : {}) }, v1);
+const num = (x, k = 2) => String(+x.toFixed(k));
+
+const DI = [4, 6, 8, 10], NG = [6, 12, 24, 48, 96]; let st = { d: 0, n: 0, t: 0 }, raf = 0;
+function draw() {
+  v1.innerHTML = ''; const d = DI[st.d], u = 22, r = d * u / 2, gy = 260, x0 = 130, len = Math.PI * d * u, cx = x0 + len * st.t;
+  L(20, gy, 985, gy, NV, 4);
+  for (let i = 0; i <= 33; i++) { L(x0 + i * u, gy, x0 + i * u, gy + (i % 5 ? 10 : 18), GY, 2); if (i % 5 == 0) T(v1, x0 + i * u, gy + 42, i, { 'font-size': 20, fill: '#5a4a3a' }); }
+  S('circle', { cx, cy: gy - r, r, fill: PT, stroke: NV, 'stroke-width': 4 }, v1);
+  const a = Math.PI / 2 + 2 * Math.PI * st.t; L(cx, gy - r, cx + r * Math.cos(a), gy - r + r * Math.sin(a), OR, 5); S('circle', { cx: cx + r * Math.cos(a), cy: gy - r + r * Math.sin(a), r: 8, fill: OR }, v1);
+  L(x0, gy, cx, gy, PK, 9);
+  const nd = st.t * Math.PI, y = gy + 58;
+  for (let i = 0; i < Math.ceil(nd - 1e-9); i++) { const w = Math.min(1, nd - i) * d * u; R(x0 + i * d * u, y, w, 30, i < 3 ? (i % 2 ? '#fff' : BT) : OT, BL, 2); if (w > 60) T(v1, x0 + i * d * u + w / 2, y + 22, '지름', { 'font-size': 18, fill: NV }); }
+  T(v1, 640, 425, st.t >= 1 ? `원주 약 ${num(3.14 * d)} cm` : '아직 굴리는 중', { 'font-size': 28, fill: PK });
+  T(v1, 640, 468, st.t >= 1 ? `${num(3.14 * d)} ÷ ${d} = 3.14` : `지름 ${d} cm`, { 'font-size': 32, fill: NV });
+  const n = NG[st.n], X = 160, Y = 520, q = 100, pt = [...Array(n)].map((_, i) => { const b = 2 * Math.PI * i / n; return `${X + q * Math.cos(b)},${Y + q * Math.sin(b)}`; });
+  S('circle', { cx: X, cy: Y, r: q, fill: '#fff', stroke: NV, 'stroke-width': 2 }, v1); S('polygon', { points: pt.join(' '), fill: BT, stroke: BL, 'stroke-width': 3 }, v1); L(X - q, Y, X + q, Y, OR, 3);
+  const k = n * Math.sin(Math.PI / n); T(v1, 640, 545, `정${{ 6: '육', 12: '십이', 24: '이십사', 48: '사십팔', 96: '구십육' }[n]}각형의 둘레 ÷ 지름`, { 'font-size': 24, fill: BL }); T(v1, 640, 592, `= ${n == 6 ? 3 : String(Math.floor(k * 1000) / 1000) + '…'}`, { 'font-size': 32, fill: NV });
+  say(st.t >= 1 ? `지름 ${d} cm인 원이 한 바퀴에 약 ${num(3.14 * d)} cm를 갔습니다.\n지름 3개보다 조금 더 깁니다. 다른 지름으로도 굴려 보세요.` : `지름 ${d} cm인 원입니다. '한 바퀴 굴리기'를 눌러 보세요.\n아래 정다각형은 변이 많아질수록 원에 가까워집니다.`);
+}
+const oD = x => { cancelAnimationFrame(raf); st.d = +x; st.t = 0; sel($('#di'), DI.map((y, i) => [i, y + ' cm']), st.d, oD); draw(); }, oN = x => { st.n = +x; sel($('#ng'), NG.map((y, i) => [i, y + '개']), st.n, oN); draw(); };
+sel($('#di'), DI.map((y, i) => [i, y + ' cm']), 0, oD); sel($('#ng'), NG.map((y, i) => [i, y + '개']), 0, oN);
+$('#b1').onclick = () => { cancelAnimationFrame(raf); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.t = 1; return draw(); } const s = performance.now(); const f = now => { st.t = Math.max(0, Math.min(1, (now - s) / 1800)); draw(); if (st.t < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+$('#b0').onclick = () => { cancelAnimationFrame(raf); st.t = 0; draw(); };
+
+router({ 'd5a-1': () => draw() });
+}
+</script>
+</body></html>
