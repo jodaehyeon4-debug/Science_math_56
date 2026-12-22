@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 6-B 돌리면 왜 둥글어질까 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 2학기 원기둥, 원뿔, 구. 직사각형, 직각삼각형, 반원을 돌려 원기둥, 원뿔, 구를 만들고 자른 면을 보는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#2c9db0} input[type=range]{width:100%;accent-color:var(--u);min-height:32px} .msg{white-space:pre-line}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2학기 6단원 원기둥, 원뿔, 구 · 끝까지 파기</p>
+<h1>돌리면 왜 둥글어질까</h1>
+<p>평면도형을 기준선 둘레로 돌리고 원하는 높이에서 잘라 봅니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d6b-1"><b>6B</b>도형 돌리기</a></nav>
+<main class="wrap">
+<section class="sim" id="d6b-1">
+<h2>도형 돌리기</h2>
+<p class="book">책 6학년 2학기 6단원 개념 07 · 끝까지 파기 6-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 600" role="img" aria-label="기준선 둘레로 돌아가는 평면도형과 자른 면"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>도형</b><span id="sh"></span></div>
+<label class="row"><b>돌리기</b><input type="range" id="an" min="0" max="360" value="0" aria-label="돌리기"></label>
+<label class="row"><b>자르는 높이</b><input type="range" id="cu" min="0" max="8" step="1" value="4" aria-label="자르는 높이"></label>
+<div class="row" id="wr"><b>가로</b><span id="wi"></span></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>도형을 고르고 '돌리기' 막대를 밀어 봅니다.</li><li>자르는 높이를 바꾸며 자른 면의 반지름을 읽습니다.</li><li>가로를 바꾸어 밑면의 지름이 어떻게 변하는지 적습니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-07">성취기준 웹앱 [6수03-07]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#e8833a', OT = '#fbd3b0', BL = '#2f6fc9', BT = '#cfe0f7', GR = '#2f9e6a', GT = '#cdeedd', PK = '#d6568a', PT = '#f7c9dc', TL = '#1f8597', TT = '#bfe3e9', TB = '#e6f5f8', GY = '#8a8f99';
+const v1 = $('#v1'), say = s => { $('#m1').textContent = s; };
+const L = (x1, y1, x2, y2, c = NV, w = 3, d) => S('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w, ...(d ? { 'stroke-dasharray': d } : {}) }, v1);
+const R = (x, y, w, h, f, s = NV, sw = 3) => S('rect', { x, y, width: Math.max(0, w), height: h, fill: f, stroke: s, 'stroke-width': sw }, v1);
+const P = (d, f = 'none', s = NV, w = 3, da) => S('path', { d, fill: f, stroke: s, 'stroke-width': w, 'stroke-linejoin': 'round', ...(da ? { 'stroke-dasharray': da } : {}) }, v1);
+const num = (x, k = 2) => String(+x.toFixed(k));
+
+const SH = ['직사각형', '직각삼각형', '반원'], NM = ['원기둥', '원뿔', '구'], WI = [3, 4, 5]; let st = { s: 0, a: 0, c: 4, w: 1 };
+const H8 = 8, u = 42, k = .3, X = 330, Y0 = 440;
+const rad = y => st.s == 0 ? WI[st.w] : st.s == 1 ? WI[st.w] * (H8 - y) / H8 : Math.sqrt(Math.max(0, 16 - (y - 4) ** 2));
+const at = (y, a) => [X + rad(y) * u * Math.cos(a), Y0 - y * u + rad(y) * u * k * Math.sin(a)];
+function draw() {
+  v1.innerHTML = ''; const A = st.a * Math.PI / 180, N = 48, M = st.s == 0 ? 1 : 32, f = [];
+  for (let i = 0; i < Math.round(N * st.a / 360); i++) for (let j = 0; j < M; j++) { const a0 = 2 * Math.PI * i / N, a1 = 2 * Math.PI * (i + 1) / N, y0 = H8 * j / M, y1 = H8 * (j + 1) / M; f.push({ z: Math.sin((a0 + a1) / 2) * (rad(y0) + rad(y1)), p: [at(y0, a0), at(y0, a1), at(y1, a1), at(y1, a0)] }); }
+  f.sort((a, b) => a.z - b.z); for (const { z, p } of f) S('polygon', { points: p.map(q => q.map(e => e.toFixed(1)).join(',')).join(' '), fill: z < 0 ? '#d3e8ec' : TT, 'fill-opacity': .75, stroke: z < 0 ? '#d3e8ec' : TT, 'stroke-width': .6 }, v1);
+  const ring = (y, a, c, w, fill = 'none') => { const n = 60, q = [...Array(n + 1)].map((_, i) => at(y, a * i / n)); P('M' + q.map(e => e.map(z => z.toFixed(1)).join(',')).join(' L') + (fill != 'none' && a < 6.28 ? ` L${X},${Y0 - y * u}Z` : ''), fill, c, w); };
+  if (st.a) { ring(0, A, NV, 3); if (st.s == 0) ring(H8, A, NV, 3); }
+  const face = a => { const q = [...Array(121)].map((_, i) => at(4 - 4 * Math.cos(Math.PI * i / 120), a)); return `M${X},${Y0} L` + q.map(e => e.map(z => z.toFixed(1)).join(',')).join(' L') + ` L${X},${Y0 - H8 * u}Z`; };
+  ring(st.c, st.a ? A : .001, OR, 4, st.a ? '#fbd3b0aa' : 'none');
+  P(face(A), '#7cc3d0aa', NV, 3); L(X, Y0 - H8 * u - 40, X, Y0 + 60, PK, 3, '12 6 3 6');
+  const e = at(st.c, A); L(X, Y0 - st.c * u, e[0], e[1], OR, 6);
+  T(v1, 330, 560, st.a >= 360 ? `${SH[st.s]} → ${NM[st.s]}` : `${st.a}° 돌림`, { 'font-size': 28, fill: NV });
+  const rr = rad(st.c), cy = 240, cx = 790;
+  T(v1, cx, 40, `높이 ${st.c} cm에서 자른 면`, { 'font-size': 26, fill: NV });
+  if (rr > .01) { const q = rr * 30; if (st.a >= 360) S('circle', { cx, cy, r: q, fill: OT, stroke: OR, 'stroke-width': 4 }, v1); else { S('circle', { cx, cy, r: q, fill: '#fff', stroke: '#c9c2b6', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, v1); if (st.a) P(`M${cx},${cy} L${cx + q},${cy} A${q},${q} 0 ${st.a > 180 ? 1 : 0} 1 ${cx + q * Math.cos(A)},${cy + q * Math.sin(A)}Z`, OT, OR, 4); } L(cx, cy, cx + q, cy, OR, 6); }
+  S('circle', { cx, cy, r: 7, fill: PK }, v1);
+  const ex = Number.isInteger(+num(rr, 6)) || String(num(rr, 6)).length < 6, tx = (ex ? '' : '약 ') + num(rr, ex ? 3 : 1);
+  T(v1, cx, 450, rr > .01 ? `기준선까지의 거리(반지름) ${tx} cm` : '기준선 위의 점: 거리 0', { 'font-size': 24, fill: OR });
+  if (rr > .01) T(v1, cx, 490, `지름 ${(ex ? '' : '약 ') + num(rr * 2, ex ? 3 : 1)} cm`, { 'font-size': 24, fill: NV });
+  say(st.a >= 360 ? `한 바퀴 돌아 ${NM[st.s]}${st.s == 1 ? '이' : st.s == 2 ? '가' : '이'} 되었습니다. 어느 높이에서 잘라도 자른 면은 원입니다.\n${['높이가 달라도 원의 크기가 같습니다.', '위로 갈수록 기준선에 가까워져 원이 작아집니다.', '한가운데에서 기준선과 가장 멀어 원이 가장 큽니다.'][st.s]}` : '도형 위의 점은 기준선에서 같은 거리를 지키며 돕니다.\n막대를 끝까지 밀어 한 바퀴를 채워 보세요.');
+  $('#wr').style.display = st.s == 2 ? 'none' : '';
+}
+const oS = x => { st.s = +x; sel($('#sh'), SH.map((y, i) => [i, y]), st.s, oS); draw(); }, oW = x => { st.w = +x; sel($('#wi'), WI.map((y, i) => [i, y + ' cm']), st.w, oW); draw(); };
+sel($('#sh'), SH.map((y, i) => [i, y]), 0, oS); sel($('#wi'), WI.map((y, i) => [i, y + ' cm']), 1, oW);
+$('#an').oninput = e => { st.a = +e.target.value; draw(); }; $('#cu').oninput = e => { st.c = +e.target.value; draw(); };
+
+router({ 'd6b-1': () => draw() });
+}
+</script>
+</body></html>

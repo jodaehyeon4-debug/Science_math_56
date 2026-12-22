@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 파기 5-B 굽은 원이 어떻게 직사각형이 될까 (6학년)</title>
+<meta name="claude:search" content="초등 6학년 2학기 원의 둘레와 넓이. 원을 여러 조각으로 잘라 엇갈려 붙여 직사각형 넓이로 바꾸는 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="gyogu.css">
+<style>:root{--u:#d9577a} input[type=range]{width:100%;accent-color:var(--u);min-height:32px} .msg{white-space:pre-line}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<p class="crumb"><a href="index.html">깊이 보는 교구실</a> · 6학년 · 2학기 5단원 원의 둘레와 넓이 · 끝까지 파기</p>
+<h1>굽은 원이 어떻게 직사각형이 될까</h1>
+<p>원을 잘게 잘라 엇갈려 붙이며 직사각형에 가까워지는 것을 봅니다.</p>
+</div></header>
+<nav class="sims" aria-label="시뮬레이션"><a href="#d5b-1"><b>5B</b>원을 잘라 붙이기</a></nav>
+<main class="wrap">
+<section class="sim" id="d5b-1">
+<h2>원을 잘라 붙이기</h2>
+<p class="book">책 6학년 2학기 5단원 개념 06 · 끝까지 파기 5-B ⑦ 웹앱으로 해 보기</p>
+<div class="grid">
+<div class="stage"><svg id="v1" viewBox="0 0 1000 600" role="img" aria-label="여러 조각으로 자른 원과 엇갈려 붙인 모양"></svg></div>
+<div class="pn">
+<h4>직접 해 보기</h4>
+<div class="row"><b>조각 수</b><span id="ng"></span></div>
+<div class="row"><b>반지름</b><span id="ra"></span></div>
+<div class="row"><button class="btn" id="b1" aria-pressed="false">직사각형 겹쳐 보기</button></div>
+<p class="msg" id="m1" aria-live="polite"></p>
+</div></div>
+<ol class="qs"><li>조각 수를 4, 8, 16, 32, 64로 늘려 봅니다.</li><li>붙인 모양의 가로가 원주의 절반에 가까워지는 것을 봅니다.</li><li>반지름을 바꾸어 가로 × 세로와 넓이 식을 비교합니다.</li></ol>
+<a class="back" href="https://jodaehyeon4-debug.github.io/Science_math_56/#s6-m03-16">성취기준 웹앱 [6수03-16]로 가기</a>
+</section>
+</main>
+<footer><div class="wrap">「깊이 보는 초등수학」 6학년 끝까지 파기 코너와 함께 쓰는 시뮬레이션입니다.</div></footer>
+<script src="gyogu.js"></script>
+<script>
+{
+const NV = '#1f3a5f', OR = '#e8833a', OT = '#fbd3b0', BL = '#2f6fc9', BT = '#cfe0f7', GR = '#2f9e6a', GT = '#cdeedd', PK = '#d6568a', PT = '#f7c9dc', TL = '#1f8597', TT = '#bfe3e9', TB = '#e6f5f8', GY = '#8a8f99';
+const v1 = $('#v1'), say = s => { $('#m1').textContent = s; };
+const L = (x1, y1, x2, y2, c = NV, w = 3, d) => S('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w, ...(d ? { 'stroke-dasharray': d } : {}) }, v1);
+const R = (x, y, w, h, f, s = NV, sw = 3) => S('rect', { x, y, width: Math.max(0, w), height: h, fill: f, stroke: s, 'stroke-width': sw }, v1);
+const P = (d, f = 'none', s = NV, w = 3, da) => S('path', { d, fill: f, stroke: s, 'stroke-width': w, 'stroke-linejoin': 'round', ...(da ? { 'stroke-dasharray': da } : {}) }, v1);
+const num = (x, k = 2) => String(+x.toFixed(k));
+
+const NG = [4, 8, 16, 32, 64], RA = [3, 5, 8, 10]; let st = { n: 1, r: 1, box: false };
+function sector(x, y, r, a0, a1, f) { P(`M${x},${y} L${x + r * Math.cos(a0)},${y + r * Math.sin(a0)} A${r},${r} 0 0 1 ${x + r * Math.cos(a1)},${y + r * Math.sin(a1)}Z`, f, NV, NG[st.n] > 32 ? 1 : 2); }
+function draw() {
+  v1.innerHTML = ''; const n = NG[st.n], r = RA[st.r], q = 135, t = 2 * Math.PI / n;
+  for (let i = 0; i < n; i++) sector(170, 180, q, i * t - Math.PI, (i + 1) * t - Math.PI, i < n / 2 ? BT : PT);
+  T(v1, 170, 360, `반지름 ${r} cm`, { 'font-size': 26, fill: OR }); L(170, 180, 305, 180, OR, 6);
+  T(v1, 340, 190, '→', { 'font-size': 44, fill: OR });
+  const c = 2 * q * Math.sin(t / 2), hh = q * Math.cos(t / 2), x0 = 400, y0 = 110;
+  for (let i = 0; i < n / 2; i++) { const ax = x0 + c / 2 + i * c; sector(ax, y0, q, Math.PI / 2 - t / 2, Math.PI / 2 + t / 2, PT); const bx = x0 + c + i * c; sector(bx, y0 + hh, q, -Math.PI / 2 - t / 2, -Math.PI / 2 + t / 2, BT); }
+  if (st.box) S('rect', { x: x0 + c / 4, y: y0, width: Math.PI * q, height: q, fill: 'none', stroke: PK, 'stroke-width': 4, 'stroke-dasharray': '10 6' }, v1);
+  const wd = n / 2 * 2 * r * Math.sin(t / 2);
+  T(v1, 620, 320, `붙인 모양의 곧은 가로: ${num(wd)} cm`, { 'font-size': 26, fill: NV });
+  T(v1, 620, 358, `원주의 절반: ${r} × 3.14 = ${num(r * 3.14)} cm`, { 'font-size': 26, fill: PK });
+  T(v1, 500, 450, `가로 × 세로 = ${num(r * 3.14)} × ${r} = ${num(r * r * 3.14)} (cm²)`, { 'font-size': 32, fill: NV });
+  T(v1, 500, 505, `반지름 × 반지름 × 3.14 = ${r} × ${r} × 3.14 = ${num(r * r * 3.14)} (cm²)`, { 'font-size': 28, fill: '#5a4a3a' });
+  say(n <= 8 ? `${n}조각입니다. 위아래가 눈에 띄게 굽어 있습니다.\n조각 수를 더 늘려 보세요.` : `${n}조각입니다. 위아래의 굽은 선이 곧아져 직사각형에 가까워집니다.\n가로는 원주의 절반, 세로는 반지름에 가깝습니다.`);
+}
+const oN = x => { st.n = +x; sel($('#ng'), NG.map((y, i) => [i, y + '조각']), st.n, oN); draw(); }, oR = x => { st.r = +x; sel($('#ra'), RA.map((y, i) => [i, y + ' cm']), st.r, oR); draw(); };
+sel($('#ng'), NG.map((y, i) => [i, y + '조각']), 1, oN); sel($('#ra'), RA.map((y, i) => [i, y + ' cm']), 1, oR);
+$('#b1').onclick = () => { st.box = !st.box; $('#b1').setAttribute('aria-pressed', st.box); draw(); };
+
+router({ 'd5b-1': () => draw() });
+}
+</script>
+</body></html>
